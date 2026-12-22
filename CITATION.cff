@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Bu yazılımı kullanır, anlatır veya ondan yararlanırsanız lütfen şu bilgiyle anın."
+title: "hukuk-mcp"
+abstract: "Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MCP): olaydan karar arama, resmi metinden künye ve alıntı teyidi, mevzuat."
+type: software
+authors:
+  - given-names: "Bayram Can"
+    family-names: "Çapar"
+version: "0.1.1"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/bcancapar-spec/hukuk-mcp"

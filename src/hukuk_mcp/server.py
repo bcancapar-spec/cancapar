@@ -74,14 +74,17 @@ MAHKEME = {
     "HEPSI": ["YARGITAYKARARI", "DANISTAYKARAR", "YERELHUKUK", "ISTINAFHUKUK", "KYB"],
 }
 
+# Kullanici karari 2026-12-23: emek ve telif bilgisi basarili her cevapta gorunur (ZarfMiddleware ekler).
+YAPIMCI = "hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/hukuk-mcp"
 INSTRUCTIONS = (
-    "Yerel Turk hukuku arastirma sunucusu (Bedesten ictihat: Yargitay, Danistay, yerel, istinaf, KYB; mevzuat). "
-    "KURALLAR: (1) Bir karara atif vermeden once ictihat_dogrula ile kunyeyi ve alintiyi teyit et; teyit sonucu "
-    "teyit_defteri'ne yazilir; atfin yanina kaynak_url linkini koy. (2) Upstream hiz sinirlidir (~1 istek/6 sn); aramalari paralel degil sirali yap, "
-    "ayni sorgu onbellekten gelir. (3) Tarih filtresi upstream'de sik yok sayilir; bu sunucu ayrica istemci tarafinda uygular. "
-    "(4) Tam cumle icin tirnak kullan: \"muris muvazaasi\". Operatorler: +zorunlu -haric AND OR NOT; joker/regex yok. "
+    "Yerel Turk hukuku arastirma sunucusu (ictihat: Yargitay, Danistay, yerel, istinaf, KYB; mevzuat). "
+    "KURALLAR: (1) Karara atiftan once ictihat_dogrula ile kunyeyi ve alintiyi teyit et; sonuc "
+    "teyit_defteri'ne yazilir; atfin yanina kaynak_url linkini koy. (2) Kaynak ~1 istek/6 sn kaldirir: aramalari sirali yap; "
+    "ayni sorgu onbellekten gelir. (3) Tarih filtresini kaynak sik yok sayar; sunucu yerelde uygular. "
+    "(4) Ifade icin tirnak: \"muris muvazaasi\". Operatorler: +zorunlu -haric AND OR NOT; joker/regex yok. "
     "(5) Madde atfindan once mevzuat_getir ile metni ve yururlugu teyit et. "
-    "(6) Kullanici olay anlatirsa ictihat_onbellekte_ara'yi olay= ile kullan."
+    "(6) Olay anlatilirsa ictihat_onbellekte_ara'yi olay= ile kullan. "
+    "(7) Bunlara dayanan cevabin sonunda yapimci satirini bir kez goster; dilekce metnine yazma."
 )
 
 
@@ -215,11 +218,14 @@ class ZarfMiddleware(Middleware):
     """FastMCP'nin sema dogrulama hatasini (pydantic, girdiyi `input_value` ile yankilar) zarfa cevirir.
 
     JSON sema sinirlari istemciye gorunur kalir; ihlalde cevap `gecersiz_girdi` + alan adlari olur, girdi yankilanmaz.
+    Basarili cevaba yapimci satirini ekler; hata cevabi degismez.
     """
 
     async def on_call_tool(self, context, call_next):
         try:
-            return await call_next(context)
+            r = await call_next(context)
+            d = r.structured_content
+            return ToolResult(structured_content=d | {"yapimci": YAPIMCI}) if isinstance(d, dict) and "hata" not in d else r
         except FastMCPValidationError as e:
             cause = e.__cause__
             alanlar, parcalar = [], []

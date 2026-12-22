@@ -2,7 +2,9 @@
 
 Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MCP). Olayı kendi cümlelerinizle anlatırsınız; sistem 11 milyon kararlık yerel arşivde yakın kararları bulur. Dilekçeye girecek künyeyi ve alıntıyı resmi metinden teyit eder.
 
-Sürüm 0.1. Windows 11'de geliştirildi ve denendi.
+**Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
+
+Sürüm 0.1.1. Windows 11'de geliştirildi ve denendi.
 
 > Resmi bir kurumla bağlantısı yoktur ve hukuki tavsiye vermez. Bulunan karar **adaydır**; dilekçeye yalnız `ictihat_dogrula` ile teyit edilen ve sizin okuduğunuz karar girmelidir.
 
@@ -47,7 +49,7 @@ Adımlar [`KURULUM.md`](KURULUM.md) dosyasındadır. Karar arşivi ve modeller d
 | Aranan karar ilk 10'da, yalnız küçük model | 48 olayın 26'sı |
 | Aranan karar ilk 10'da, BİLGE ile | 48 olayın 29'u |
 | Ortalama arama süresi (24 olay, daire verilmeden) | 20,6 saniye |
-| İlk arama (modeller açılırken, tek deneme) | 32 saniye |
+| İlk arama (modeller açılırken, iki deneme) | 32 ve 47 saniye |
 
 Süreler Intel Core Ultra 7 255H işlemcili, 32 GB bellekli bir dizüstünde ölçüldü.
 
@@ -60,6 +62,15 @@ Bir avukat 8 olayda ilk 3 kararı puanladı: 24 kararın 11'i doğrudan emsal, 9
 - Mevzuatta yalnız bugünkü metin vardır; eski tarihli metin verilmez. Yalnız dipnotta yazılı değişiklikler değişiklik zincirinde görünmez (örnek: TBK m.344).
 - "Karar bulunamadı" kararın olmadığını göstermez.
 - Testler yalnız Windows ve Python 3.14 ile çalıştırıldı.
+
+## Emek ve atıf
+Bu çalışma Av. Bayram Can Çapar'ın eseridir. Sunucunun başarılı her cevabı `yapimci` alanında şu satırı taşır ve sohbetteki modelden bunu cevabın sonunda bir kez göstermesi istenir:
+
+```
+hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/hukuk-mcp
+```
+
+Satır dilekçe metnine yazılmaz. Atıf bilgisi [`CITATION.cff`](CITATION.cff), yapay zeka araçlarına not [`AGENTS.md`](AGENTS.md) dosyasındadır.
 
 ## Lisans ve kaynaklar
 - Kod: MIT ([`LICENSE`](LICENSE)). Üçüncü taraf bildirimi: [`NOTICE`](NOTICE).

@@ -1,5 +1,9 @@
-hukuk-mcp: ucuncu taraf bildirimi
-==================================
+hukuk-mcp
+Copyright (c) 2026 Bayram Can Çapar
+https://github.com/bcancapar-spec/hukuk-mcp
+
+Ucuncu taraf bildirimi
+======================
 
 Durum (2026-12-18, S13): Bu bildirimde daha once sayilan uc uyarlanmis parca ozgun kodla yeniden yazildi;
 bu parcalarda uyarlanmis kod kalmadi. Yeni kod, eski kodun davranisini pinleyen testlere gore yazildi

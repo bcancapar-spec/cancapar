@@ -1,5 +1,8 @@
 {
-  "surum": 2,
+  "surum": 3,
+  "basarili_cevap_ortak_alanlari": [
+    "yapimci"
+  ],
   "arac_tavani": 11,
   "aciklama_butcesi_karakter": 3600,
   "araclar": {
