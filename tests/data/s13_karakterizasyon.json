@@ -1,0 +1,8572 @@
+{
+ "birim": {
+  "birim_adlari": {
+   "H1": "1. Hukuk Dairesi",
+   "H2": "2. Hukuk Dairesi",
+   "H3": "3. Hukuk Dairesi",
+   "H4": "4. Hukuk Dairesi",
+   "H5": "5. Hukuk Dairesi",
+   "H6": "6. Hukuk Dairesi",
+   "H7": "7. Hukuk Dairesi",
+   "H8": "8. Hukuk Dairesi",
+   "H9": "9. Hukuk Dairesi",
+   "H10": "10. Hukuk Dairesi",
+   "H11": "11. Hukuk Dairesi",
+   "H12": "12. Hukuk Dairesi",
+   "H13": "13. Hukuk Dairesi",
+   "H14": "14. Hukuk Dairesi",
+   "H15": "15. Hukuk Dairesi",
+   "H16": "16. Hukuk Dairesi",
+   "H17": "17. Hukuk Dairesi",
+   "H18": "18. Hukuk Dairesi",
+   "H19": "19. Hukuk Dairesi",
+   "H20": "20. Hukuk Dairesi",
+   "H21": "21. Hukuk Dairesi",
+   "H22": "22. Hukuk Dairesi",
+   "H23": "23. Hukuk Dairesi",
+   "C1": "1. Ceza Dairesi",
+   "C2": "2. Ceza Dairesi",
+   "C3": "3. Ceza Dairesi",
+   "C4": "4. Ceza Dairesi",
+   "C5": "5. Ceza Dairesi",
+   "C6": "6. Ceza Dairesi",
+   "C7": "7. Ceza Dairesi",
+   "C8": "8. Ceza Dairesi",
+   "C9": "9. Ceza Dairesi",
+   "C10": "10. Ceza Dairesi",
+   "C11": "11. Ceza Dairesi",
+   "C12": "12. Ceza Dairesi",
+   "C13": "13. Ceza Dairesi",
+   "C14": "14. Ceza Dairesi",
+   "C15": "15. Ceza Dairesi",
+   "C16": "16. Ceza Dairesi",
+   "C17": "17. Ceza Dairesi",
+   "C18": "18. Ceza Dairesi",
+   "C19": "19. Ceza Dairesi",
+   "C20": "20. Ceza Dairesi",
+   "C21": "21. Ceza Dairesi",
+   "C22": "22. Ceza Dairesi",
+   "C23": "23. Ceza Dairesi",
+   "D1": "1. Daire",
+   "D2": "2. Daire",
+   "D3": "3. Daire",
+   "D4": "4. Daire",
+   "D5": "5. Daire",
+   "D6": "6. Daire",
+   "D7": "7. Daire",
+   "D8": "8. Daire",
+   "D9": "9. Daire",
+   "D10": "10. Daire",
+   "D11": "11. Daire",
+   "D12": "12. Daire",
+   "D13": "13. Daire",
+   "D14": "14. Daire",
+   "D15": "15. Daire",
+   "D16": "16. Daire",
+   "D17": "17. Daire",
+   "HGK": "Hukuk Genel Kurulu",
+   "CGK": "Ceza Genel Kurulu",
+   "BGK": "Büyük Genel Kurulu",
+   "HBK": "Hukuk Daireleri Başkanlar Kurulu",
+   "CBK": "Ceza Daireleri Başkanlar Kurulu",
+   "DBGK": "Büyük Gen.Kur.",
+   "IDDK": "İdare Dava Daireleri Kurulu",
+   "VDDK": "Vergi Dava Daireleri Kurulu",
+   "IBK": "İçtihatları Birleştirme Kurulu",
+   "IIK": "İdari İşler Kurulu",
+   "DBK": "Başkanlar Kurulu",
+   "AYIM": "Askeri Yüksek İdare Mahkemesi",
+   "AYIMDK": "Askeri Yüksek İdare Mahkemesi Daireler Kurulu",
+   "AYIMB": "Askeri Yüksek İdare Mahkemesi Başsavcılığı",
+   "AYIM1": "Askeri Yüksek İdare Mahkemesi 1. Daire",
+   "AYIM2": "Askeri Yüksek İdare Mahkemesi 2. Daire",
+   "AYIM3": "Askeri Yüksek İdare Mahkemesi 3. Daire"
+  },
+  "canonical_birim": [
+   [
+    "",
+    null
+   ],
+   [
+    "   ",
+    null
+   ],
+   [
+    "foo",
+    null
+   ],
+   [
+    "ALL",
+    null
+   ],
+   [
+    "H",
+    null
+   ],
+   [
+    "D",
+    null
+   ],
+   [
+    "X1",
+    null
+   ],
+   [
+    "H0",
+    null
+   ],
+   [
+    "H24",
+    null
+   ],
+   [
+    "C24",
+    null
+   ],
+   [
+    "D18",
+    null
+   ],
+   [
+    "D0",
+    null
+   ],
+   [
+    "AYIM4",
+    null
+   ],
+   [
+    "H1",
+    "H1"
+   ],
+   [
+    "h1",
+    "H1"
+   ],
+   [
+    " H1 ",
+    "H1"
+   ],
+   [
+    "H 1",
+    "H1"
+   ],
+   [
+    "1. Hukuk Dairesi",
+    "H1"
+   ],
+   [
+    "1. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "1. hukuk dairesi",
+    "H1"
+   ],
+   [
+    "    1.  Hukuk  Dairesi    ",
+    "H1"
+   ],
+   [
+    "Yargıtay 1. Hukuk Dairesi",
+    "H1"
+   ],
+   [
+    "Danıştay 1. Hukuk Dairesi",
+    null
+   ],
+   [
+    "1. Hukuk Dairesi Kararı",
+    "H1"
+   ],
+   [
+    "1. Hukuk Dairesi'nin",
+    "H1"
+   ],
+   [
+    "H2",
+    "H2"
+   ],
+   [
+    "h2",
+    "H2"
+   ],
+   [
+    " H2 ",
+    "H2"
+   ],
+   [
+    "H 2",
+    "H2"
+   ],
+   [
+    "2. Hukuk Dairesi",
+    "H2"
+   ],
+   [
+    "2. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "2. hukuk dairesi",
+    "H2"
+   ],
+   [
+    "    2.  Hukuk  Dairesi    ",
+    "H2"
+   ],
+   [
+    "Yargıtay 2. Hukuk Dairesi",
+    "H2"
+   ],
+   [
+    "Danıştay 2. Hukuk Dairesi",
+    null
+   ],
+   [
+    "2. Hukuk Dairesi Kararı",
+    "H2"
+   ],
+   [
+    "2. Hukuk Dairesi'nin",
+    "H2"
+   ],
+   [
+    "H3",
+    "H3"
+   ],
+   [
+    "h3",
+    "H3"
+   ],
+   [
+    " H3 ",
+    "H3"
+   ],
+   [
+    "H 3",
+    "H3"
+   ],
+   [
+    "3. Hukuk Dairesi",
+    "H3"
+   ],
+   [
+    "3. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "3. hukuk dairesi",
+    "H3"
+   ],
+   [
+    "    3.  Hukuk  Dairesi    ",
+    "H3"
+   ],
+   [
+    "Yargıtay 3. Hukuk Dairesi",
+    "H3"
+   ],
+   [
+    "Danıştay 3. Hukuk Dairesi",
+    null
+   ],
+   [
+    "3. Hukuk Dairesi Kararı",
+    "H3"
+   ],
+   [
+    "3. Hukuk Dairesi'nin",
+    "H3"
+   ],
+   [
+    "H4",
+    "H4"
+   ],
+   [
+    "h4",
+    "H4"
+   ],
+   [
+    " H4 ",
+    "H4"
+   ],
+   [
+    "H 4",
+    "H4"
+   ],
+   [
+    "4. Hukuk Dairesi",
+    "H4"
+   ],
+   [
+    "4. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "4. hukuk dairesi",
+    "H4"
+   ],
+   [
+    "    4.  Hukuk  Dairesi    ",
+    "H4"
+   ],
+   [
+    "Yargıtay 4. Hukuk Dairesi",
+    "H4"
+   ],
+   [
+    "Danıştay 4. Hukuk Dairesi",
+    null
+   ],
+   [
+    "4. Hukuk Dairesi Kararı",
+    "H4"
+   ],
+   [
+    "4. Hukuk Dairesi'nin",
+    "H4"
+   ],
+   [
+    "H5",
+    "H5"
+   ],
+   [
+    "h5",
+    "H5"
+   ],
+   [
+    " H5 ",
+    "H5"
+   ],
+   [
+    "H 5",
+    "H5"
+   ],
+   [
+    "5. Hukuk Dairesi",
+    "H5"
+   ],
+   [
+    "5. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "5. hukuk dairesi",
+    "H5"
+   ],
+   [
+    "    5.  Hukuk  Dairesi    ",
+    "H5"
+   ],
+   [
+    "Yargıtay 5. Hukuk Dairesi",
+    "H5"
+   ],
+   [
+    "Danıştay 5. Hukuk Dairesi",
+    null
+   ],
+   [
+    "5. Hukuk Dairesi Kararı",
+    "H5"
+   ],
+   [
+    "5. Hukuk Dairesi'nin",
+    "H5"
+   ],
+   [
+    "H6",
+    "H6"
+   ],
+   [
+    "h6",
+    "H6"
+   ],
+   [
+    " H6 ",
+    "H6"
+   ],
+   [
+    "H 6",
+    "H6"
+   ],
+   [
+    "6. Hukuk Dairesi",
+    "H6"
+   ],
+   [
+    "6. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "6. hukuk dairesi",
+    "H6"
+   ],
+   [
+    "    6.  Hukuk  Dairesi    ",
+    "H6"
+   ],
+   [
+    "Yargıtay 6. Hukuk Dairesi",
+    "H6"
+   ],
+   [
+    "Danıştay 6. Hukuk Dairesi",
+    null
+   ],
+   [
+    "6. Hukuk Dairesi Kararı",
+    "H6"
+   ],
+   [
+    "6. Hukuk Dairesi'nin",
+    "H6"
+   ],
+   [
+    "H7",
+    "H7"
+   ],
+   [
+    "h7",
+    "H7"
+   ],
+   [
+    " H7 ",
+    "H7"
+   ],
+   [
+    "H 7",
+    "H7"
+   ],
+   [
+    "7. Hukuk Dairesi",
+    "H7"
+   ],
+   [
+    "7. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "7. hukuk dairesi",
+    "H7"
+   ],
+   [
+    "    7.  Hukuk  Dairesi    ",
+    "H7"
+   ],
+   [
+    "Yargıtay 7. Hukuk Dairesi",
+    "H7"
+   ],
+   [
+    "Danıştay 7. Hukuk Dairesi",
+    null
+   ],
+   [
+    "7. Hukuk Dairesi Kararı",
+    "H7"
+   ],
+   [
+    "7. Hukuk Dairesi'nin",
+    "H7"
+   ],
+   [
+    "H8",
+    "H8"
+   ],
+   [
+    "h8",
+    "H8"
+   ],
+   [
+    " H8 ",
+    "H8"
+   ],
+   [
+    "H 8",
+    "H8"
+   ],
+   [
+    "8. Hukuk Dairesi",
+    "H8"
+   ],
+   [
+    "8. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "8. hukuk dairesi",
+    "H8"
+   ],
+   [
+    "    8.  Hukuk  Dairesi    ",
+    "H8"
+   ],
+   [
+    "Yargıtay 8. Hukuk Dairesi",
+    "H8"
+   ],
+   [
+    "Danıştay 8. Hukuk Dairesi",
+    null
+   ],
+   [
+    "8. Hukuk Dairesi Kararı",
+    "H8"
+   ],
+   [
+    "8. Hukuk Dairesi'nin",
+    "H8"
+   ],
+   [
+    "H9",
+    "H9"
+   ],
+   [
+    "h9",
+    "H9"
+   ],
+   [
+    " H9 ",
+    "H9"
+   ],
+   [
+    "H 9",
+    "H9"
+   ],
+   [
+    "9. Hukuk Dairesi",
+    "H9"
+   ],
+   [
+    "9. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "9. hukuk dairesi",
+    "H9"
+   ],
+   [
+    "    9.  Hukuk  Dairesi    ",
+    "H9"
+   ],
+   [
+    "Yargıtay 9. Hukuk Dairesi",
+    "H9"
+   ],
+   [
+    "Danıştay 9. Hukuk Dairesi",
+    null
+   ],
+   [
+    "9. Hukuk Dairesi Kararı",
+    "H9"
+   ],
+   [
+    "9. Hukuk Dairesi'nin",
+    "H9"
+   ],
+   [
+    "H10",
+    "H10"
+   ],
+   [
+    "h10",
+    "H10"
+   ],
+   [
+    " H10 ",
+    "H10"
+   ],
+   [
+    "H 10",
+    "H10"
+   ],
+   [
+    "10. Hukuk Dairesi",
+    "H10"
+   ],
+   [
+    "10. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "10. hukuk dairesi",
+    "H10"
+   ],
+   [
+    "    10.  Hukuk  Dairesi    ",
+    "H10"
+   ],
+   [
+    "Yargıtay 10. Hukuk Dairesi",
+    "H10"
+   ],
+   [
+    "Danıştay 10. Hukuk Dairesi",
+    null
+   ],
+   [
+    "10. Hukuk Dairesi Kararı",
+    "H10"
+   ],
+   [
+    "10. Hukuk Dairesi'nin",
+    "H10"
+   ],
+   [
+    "H11",
+    "H11"
+   ],
+   [
+    "h11",
+    "H11"
+   ],
+   [
+    " H11 ",
+    "H11"
+   ],
+   [
+    "H 11",
+    "H11"
+   ],
+   [
+    "11. Hukuk Dairesi",
+    "H11"
+   ],
+   [
+    "11. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "11. hukuk dairesi",
+    "H11"
+   ],
+   [
+    "    11.  Hukuk  Dairesi    ",
+    "H11"
+   ],
+   [
+    "Yargıtay 11. Hukuk Dairesi",
+    "H11"
+   ],
+   [
+    "Danıştay 11. Hukuk Dairesi",
+    null
+   ],
+   [
+    "11. Hukuk Dairesi Kararı",
+    "H11"
+   ],
+   [
+    "11. Hukuk Dairesi'nin",
+    "H11"
+   ],
+   [
+    "H12",
+    "H12"
+   ],
+   [
+    "h12",
+    "H12"
+   ],
+   [
+    " H12 ",
+    "H12"
+   ],
+   [
+    "H 12",
+    "H12"
+   ],
+   [
+    "12. Hukuk Dairesi",
+    "H12"
+   ],
+   [
+    "12. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "12. hukuk dairesi",
+    "H12"
+   ],
+   [
+    "    12.  Hukuk  Dairesi    ",
+    "H12"
+   ],
+   [
+    "Yargıtay 12. Hukuk Dairesi",
+    "H12"
+   ],
+   [
+    "Danıştay 12. Hukuk Dairesi",
+    null
+   ],
+   [
+    "12. Hukuk Dairesi Kararı",
+    "H12"
+   ],
+   [
+    "12. Hukuk Dairesi'nin",
+    "H12"
+   ],
+   [
+    "H13",
+    "H13"
+   ],
+   [
+    "h13",
+    "H13"
+   ],
+   [
+    " H13 ",
+    "H13"
+   ],
+   [
+    "H 13",
+    "H13"
+   ],
+   [
+    "13. Hukuk Dairesi",
+    "H13"
+   ],
+   [
+    "13. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "13. hukuk dairesi",
+    "H13"
+   ],
+   [
+    "    13.  Hukuk  Dairesi    ",
+    "H13"
+   ],
+   [
+    "Yargıtay 13. Hukuk Dairesi",
+    "H13"
+   ],
+   [
+    "Danıştay 13. Hukuk Dairesi",
+    null
+   ],
+   [
+    "13. Hukuk Dairesi Kararı",
+    "H13"
+   ],
+   [
+    "13. Hukuk Dairesi'nin",
+    "H13"
+   ],
+   [
+    "H14",
+    "H14"
+   ],
+   [
+    "h14",
+    "H14"
+   ],
+   [
+    " H14 ",
+    "H14"
+   ],
+   [
+    "H 14",
+    "H14"
+   ],
+   [
+    "14. Hukuk Dairesi",
+    "H14"
+   ],
+   [
+    "14. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "14. hukuk dairesi",
+    "H14"
+   ],
+   [
+    "    14.  Hukuk  Dairesi    ",
+    "H14"
+   ],
+   [
+    "Yargıtay 14. Hukuk Dairesi",
+    "H14"
+   ],
+   [
+    "Danıştay 14. Hukuk Dairesi",
+    null
+   ],
+   [
+    "14. Hukuk Dairesi Kararı",
+    "H14"
+   ],
+   [
+    "14. Hukuk Dairesi'nin",
+    "H14"
+   ],
+   [
+    "H15",
+    "H15"
+   ],
+   [
+    "h15",
+    "H15"
+   ],
+   [
+    " H15 ",
+    "H15"
+   ],
+   [
+    "H 15",
+    "H15"
+   ],
+   [
+    "15. Hukuk Dairesi",
+    "H15"
+   ],
+   [
+    "15. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "15. hukuk dairesi",
+    "H15"
+   ],
+   [
+    "    15.  Hukuk  Dairesi    ",
+    "H15"
+   ],
+   [
+    "Yargıtay 15. Hukuk Dairesi",
+    "H15"
+   ],
+   [
+    "Danıştay 15. Hukuk Dairesi",
+    null
+   ],
+   [
+    "15. Hukuk Dairesi Kararı",
+    "H15"
+   ],
+   [
+    "15. Hukuk Dairesi'nin",
+    "H15"
+   ],
+   [
+    "H16",
+    "H16"
+   ],
+   [
+    "h16",
+    "H16"
+   ],
+   [
+    " H16 ",
+    "H16"
+   ],
+   [
+    "H 16",
+    "H16"
+   ],
+   [
+    "16. Hukuk Dairesi",
+    "H16"
+   ],
+   [
+    "16. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "16. hukuk dairesi",
+    "H16"
+   ],
+   [
+    "    16.  Hukuk  Dairesi    ",
+    "H16"
+   ],
+   [
+    "Yargıtay 16. Hukuk Dairesi",
+    "H16"
+   ],
+   [
+    "Danıştay 16. Hukuk Dairesi",
+    null
+   ],
+   [
+    "16. Hukuk Dairesi Kararı",
+    "H16"
+   ],
+   [
+    "16. Hukuk Dairesi'nin",
+    "H16"
+   ],
+   [
+    "H17",
+    "H17"
+   ],
+   [
+    "h17",
+    "H17"
+   ],
+   [
+    " H17 ",
+    "H17"
+   ],
+   [
+    "H 17",
+    "H17"
+   ],
+   [
+    "17. Hukuk Dairesi",
+    "H17"
+   ],
+   [
+    "17. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "17. hukuk dairesi",
+    "H17"
+   ],
+   [
+    "    17.  Hukuk  Dairesi    ",
+    "H17"
+   ],
+   [
+    "Yargıtay 17. Hukuk Dairesi",
+    "H17"
+   ],
+   [
+    "Danıştay 17. Hukuk Dairesi",
+    null
+   ],
+   [
+    "17. Hukuk Dairesi Kararı",
+    "H17"
+   ],
+   [
+    "17. Hukuk Dairesi'nin",
+    "H17"
+   ],
+   [
+    "H18",
+    "H18"
+   ],
+   [
+    "h18",
+    "H18"
+   ],
+   [
+    " H18 ",
+    "H18"
+   ],
+   [
+    "H 18",
+    "H18"
+   ],
+   [
+    "18. Hukuk Dairesi",
+    "H18"
+   ],
+   [
+    "18. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "18. hukuk dairesi",
+    "H18"
+   ],
+   [
+    "    18.  Hukuk  Dairesi    ",
+    "H18"
+   ],
+   [
+    "Yargıtay 18. Hukuk Dairesi",
+    "H18"
+   ],
+   [
+    "Danıştay 18. Hukuk Dairesi",
+    null
+   ],
+   [
+    "18. Hukuk Dairesi Kararı",
+    "H18"
+   ],
+   [
+    "18. Hukuk Dairesi'nin",
+    "H18"
+   ],
+   [
+    "H19",
+    "H19"
+   ],
+   [
+    "h19",
+    "H19"
+   ],
+   [
+    " H19 ",
+    "H19"
+   ],
+   [
+    "H 19",
+    "H19"
+   ],
+   [
+    "19. Hukuk Dairesi",
+    "H19"
+   ],
+   [
+    "19. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "19. hukuk dairesi",
+    "H19"
+   ],
+   [
+    "    19.  Hukuk  Dairesi    ",
+    "H19"
+   ],
+   [
+    "Yargıtay 19. Hukuk Dairesi",
+    "H19"
+   ],
+   [
+    "Danıştay 19. Hukuk Dairesi",
+    null
+   ],
+   [
+    "19. Hukuk Dairesi Kararı",
+    "H19"
+   ],
+   [
+    "19. Hukuk Dairesi'nin",
+    "H19"
+   ],
+   [
+    "H20",
+    "H20"
+   ],
+   [
+    "h20",
+    "H20"
+   ],
+   [
+    " H20 ",
+    "H20"
+   ],
+   [
+    "H 20",
+    "H20"
+   ],
+   [
+    "20. Hukuk Dairesi",
+    "H20"
+   ],
+   [
+    "20. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "20. hukuk dairesi",
+    "H20"
+   ],
+   [
+    "    20.  Hukuk  Dairesi    ",
+    "H20"
+   ],
+   [
+    "Yargıtay 20. Hukuk Dairesi",
+    "H20"
+   ],
+   [
+    "Danıştay 20. Hukuk Dairesi",
+    null
+   ],
+   [
+    "20. Hukuk Dairesi Kararı",
+    "H20"
+   ],
+   [
+    "20. Hukuk Dairesi'nin",
+    "H20"
+   ],
+   [
+    "H21",
+    "H21"
+   ],
+   [
+    "h21",
+    "H21"
+   ],
+   [
+    " H21 ",
+    "H21"
+   ],
+   [
+    "H 21",
+    "H21"
+   ],
+   [
+    "21. Hukuk Dairesi",
+    "H21"
+   ],
+   [
+    "21. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "21. hukuk dairesi",
+    "H21"
+   ],
+   [
+    "    21.  Hukuk  Dairesi    ",
+    "H21"
+   ],
+   [
+    "Yargıtay 21. Hukuk Dairesi",
+    "H21"
+   ],
+   [
+    "Danıştay 21. Hukuk Dairesi",
+    null
+   ],
+   [
+    "21. Hukuk Dairesi Kararı",
+    "H21"
+   ],
+   [
+    "21. Hukuk Dairesi'nin",
+    "H21"
+   ],
+   [
+    "H22",
+    "H22"
+   ],
+   [
+    "h22",
+    "H22"
+   ],
+   [
+    " H22 ",
+    "H22"
+   ],
+   [
+    "H 22",
+    "H22"
+   ],
+   [
+    "22. Hukuk Dairesi",
+    "H22"
+   ],
+   [
+    "22. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "22. hukuk dairesi",
+    "H22"
+   ],
+   [
+    "    22.  Hukuk  Dairesi    ",
+    "H22"
+   ],
+   [
+    "Yargıtay 22. Hukuk Dairesi",
+    "H22"
+   ],
+   [
+    "Danıştay 22. Hukuk Dairesi",
+    null
+   ],
+   [
+    "22. Hukuk Dairesi Kararı",
+    "H22"
+   ],
+   [
+    "22. Hukuk Dairesi'nin",
+    "H22"
+   ],
+   [
+    "H23",
+    "H23"
+   ],
+   [
+    "h23",
+    "H23"
+   ],
+   [
+    " H23 ",
+    "H23"
+   ],
+   [
+    "H 23",
+    "H23"
+   ],
+   [
+    "23. Hukuk Dairesi",
+    "H23"
+   ],
+   [
+    "23. HUKUK DAIRESI",
+    null
+   ],
+   [
+    "23. hukuk dairesi",
+    "H23"
+   ],
+   [
+    "    23.  Hukuk  Dairesi    ",
+    "H23"
+   ],
+   [
+    "Yargıtay 23. Hukuk Dairesi",
+    "H23"
+   ],
+   [
+    "Danıştay 23. Hukuk Dairesi",
+    null
+   ],
+   [
+    "23. Hukuk Dairesi Kararı",
+    "H23"
+   ],
+   [
+    "23. Hukuk Dairesi'nin",
+    "H23"
+   ],
+   [
+    "C1",
+    "C1"
+   ],
+   [
+    "c1",
+    "C1"
+   ],
+   [
+    " C1 ",
+    "C1"
+   ],
+   [
+    "C 1",
+    "C1"
+   ],
+   [
+    "1. Ceza Dairesi",
+    "C1"
+   ],
+   [
+    "1. CEZA DAIRESI",
+    null
+   ],
+   [
+    "1. ceza dairesi",
+    "C1"
+   ],
+   [
+    "    1.  Ceza  Dairesi    ",
+    "C1"
+   ],
+   [
+    "Yargıtay 1. Ceza Dairesi",
+    "C1"
+   ],
+   [
+    "Danıştay 1. Ceza Dairesi",
+    null
+   ],
+   [
+    "1. Ceza Dairesi Kararı",
+    "C1"
+   ],
+   [
+    "1. Ceza Dairesi'nin",
+    "C1"
+   ],
+   [
+    "C2",
+    "C2"
+   ],
+   [
+    "c2",
+    "C2"
+   ],
+   [
+    " C2 ",
+    "C2"
+   ],
+   [
+    "C 2",
+    "C2"
+   ],
+   [
+    "2. Ceza Dairesi",
+    "C2"
+   ],
+   [
+    "2. CEZA DAIRESI",
+    null
+   ],
+   [
+    "2. ceza dairesi",
+    "C2"
+   ],
+   [
+    "    2.  Ceza  Dairesi    ",
+    "C2"
+   ],
+   [
+    "Yargıtay 2. Ceza Dairesi",
+    "C2"
+   ],
+   [
+    "Danıştay 2. Ceza Dairesi",
+    null
+   ],
+   [
+    "2. Ceza Dairesi Kararı",
+    "C2"
+   ],
+   [
+    "2. Ceza Dairesi'nin",
+    "C2"
+   ],
+   [
+    "C3",
+    "C3"
+   ],
+   [
+    "c3",
+    "C3"
+   ],
+   [
+    " C3 ",
+    "C3"
+   ],
+   [
+    "C 3",
+    "C3"
+   ],
+   [
+    "3. Ceza Dairesi",
+    "C3"
+   ],
+   [
+    "3. CEZA DAIRESI",
+    null
+   ],
+   [
+    "3. ceza dairesi",
+    "C3"
+   ],
+   [
+    "    3.  Ceza  Dairesi    ",
+    "C3"
+   ],
+   [
+    "Yargıtay 3. Ceza Dairesi",
+    "C3"
+   ],
+   [
+    "Danıştay 3. Ceza Dairesi",
+    null
+   ],
+   [
+    "3. Ceza Dairesi Kararı",
+    "C3"
+   ],
+   [
+    "3. Ceza Dairesi'nin",
+    "C3"
+   ],
+   [
+    "C4",
+    "C4"
+   ],
+   [
+    "c4",
+    "C4"
+   ],
+   [
+    " C4 ",
+    "C4"
+   ],
+   [
+    "C 4",
+    "C4"
+   ],
+   [
+    "4. Ceza Dairesi",
+    "C4"
+   ],
+   [
+    "4. CEZA DAIRESI",
+    null
+   ],
+   [
+    "4. ceza dairesi",
+    "C4"
+   ],
+   [
+    "    4.  Ceza  Dairesi    ",
+    "C4"
+   ],
+   [
+    "Yargıtay 4. Ceza Dairesi",
+    "C4"
+   ],
+   [
+    "Danıştay 4. Ceza Dairesi",
+    null
+   ],
+   [
+    "4. Ceza Dairesi Kararı",
+    "C4"
+   ],
+   [
+    "4. Ceza Dairesi'nin",
+    "C4"
+   ],
+   [
+    "C5",
+    "C5"
+   ],
+   [
+    "c5",
+    "C5"
+   ],
+   [
+    " C5 ",
+    "C5"
+   ],
+   [
+    "C 5",
+    "C5"
+   ],
+   [
+    "5. Ceza Dairesi",
+    "C5"
+   ],
+   [
+    "5. CEZA DAIRESI",
+    null
+   ],
+   [
+    "5. ceza dairesi",
+    "C5"
+   ],
+   [
+    "    5.  Ceza  Dairesi    ",
+    "C5"
+   ],
+   [
+    "Yargıtay 5. Ceza Dairesi",
+    "C5"
+   ],
+   [
+    "Danıştay 5. Ceza Dairesi",
+    null
+   ],
+   [
+    "5. Ceza Dairesi Kararı",
+    "C5"
+   ],
+   [
+    "5. Ceza Dairesi'nin",
+    "C5"
+   ],
+   [
+    "C6",
+    "C6"
+   ],
+   [
+    "c6",
+    "C6"
+   ],
+   [
+    " C6 ",
+    "C6"
+   ],
+   [
+    "C 6",
+    "C6"
+   ],
+   [
+    "6. Ceza Dairesi",
+    "C6"
+   ],
+   [
+    "6. CEZA DAIRESI",
+    null
+   ],
+   [
+    "6. ceza dairesi",
+    "C6"
+   ],
+   [
+    "    6.  Ceza  Dairesi    ",
+    "C6"
+   ],
+   [
+    "Yargıtay 6. Ceza Dairesi",
+    "C6"
+   ],
+   [
+    "Danıştay 6. Ceza Dairesi",
+    null
+   ],
+   [
+    "6. Ceza Dairesi Kararı",
+    "C6"
+   ],
+   [
+    "6. Ceza Dairesi'nin",
+    "C6"
+   ],
+   [
+    "C7",
+    "C7"
+   ],
+   [
+    "c7",
+    "C7"
+   ],
+   [
+    " C7 ",
+    "C7"
+   ],
+   [
+    "C 7",
+    "C7"
+   ],
+   [
+    "7. Ceza Dairesi",
+    "C7"
+   ],
+   [
+    "7. CEZA DAIRESI",
+    null
+   ],
+   [
+    "7. ceza dairesi",
+    "C7"
+   ],
+   [
+    "    7.  Ceza  Dairesi    ",
+    "C7"
+   ],
+   [
+    "Yargıtay 7. Ceza Dairesi",
+    "C7"
+   ],
+   [
+    "Danıştay 7. Ceza Dairesi",
+    null
+   ],
+   [
+    "7. Ceza Dairesi Kararı",
+    "C7"
+   ],
+   [
+    "7. Ceza Dairesi'nin",
+    "C7"
+   ],
+   [
+    "C8",
+    "C8"
+   ],
+   [
+    "c8",
+    "C8"
+   ],
+   [
+    " C8 ",
+    "C8"
+   ],
+   [
+    "C 8",
+    "C8"
+   ],
+   [
+    "8. Ceza Dairesi",
+    "C8"
+   ],
+   [
+    "8. CEZA DAIRESI",
+    null
+   ],
+   [
+    "8. ceza dairesi",
+    "C8"
+   ],
+   [
+    "    8.  Ceza  Dairesi    ",
+    "C8"
+   ],
+   [
+    "Yargıtay 8. Ceza Dairesi",
+    "C8"
+   ],
+   [
+    "Danıştay 8. Ceza Dairesi",
+    null
+   ],
+   [
+    "8. Ceza Dairesi Kararı",
+    "C8"
+   ],
+   [
+    "8. Ceza Dairesi'nin",
+    "C8"
+   ],
+   [
+    "C9",
+    "C9"
+   ],
+   [
+    "c9",
+    "C9"
+   ],
+   [
+    " C9 ",
+    "C9"
+   ],
+   [
+    "C 9",
+    "C9"
+   ],
+   [
+    "9. Ceza Dairesi",
+    "C9"
+   ],
+   [
+    "9. CEZA DAIRESI",
+    null
+   ],
+   [
+    "9. ceza dairesi",
+    "C9"
+   ],
+   [
+    "    9.  Ceza  Dairesi    ",
+    "C9"
+   ],
+   [
+    "Yargıtay 9. Ceza Dairesi",
+    "C9"
+   ],
+   [
+    "Danıştay 9. Ceza Dairesi",
+    null
+   ],
+   [
+    "9. Ceza Dairesi Kararı",
+    "C9"
+   ],
+   [
+    "9. Ceza Dairesi'nin",
+    "C9"
+   ],
+   [
+    "C10",
+    "C10"
+   ],
+   [
+    "c10",
+    "C10"
+   ],
+   [
+    " C10 ",
+    "C10"
+   ],
+   [
+    "C 10",
+    "C10"
+   ],
+   [
+    "10. Ceza Dairesi",
+    "C10"
+   ],
+   [
+    "10. CEZA DAIRESI",
+    null
+   ],
+   [
+    "10. ceza dairesi",
+    "C10"
+   ],
+   [
+    "    10.  Ceza  Dairesi    ",
+    "C10"
+   ],
+   [
+    "Yargıtay 10. Ceza Dairesi",
+    "C10"
+   ],
+   [
+    "Danıştay 10. Ceza Dairesi",
+    null
+   ],
+   [
+    "10. Ceza Dairesi Kararı",
+    "C10"
+   ],
+   [
+    "10. Ceza Dairesi'nin",
+    "C10"
+   ],
+   [
+    "C11",
+    "C11"
+   ],
+   [
+    "c11",
+    "C11"
+   ],
+   [
+    " C11 ",
+    "C11"
+   ],
+   [
+    "C 11",
+    "C11"
+   ],
+   [
+    "11. Ceza Dairesi",
+    "C11"
+   ],
+   [
+    "11. CEZA DAIRESI",
+    null
+   ],
+   [
+    "11. ceza dairesi",
+    "C11"
+   ],
+   [
+    "    11.  Ceza  Dairesi    ",
+    "C11"
+   ],
+   [
+    "Yargıtay 11. Ceza Dairesi",
+    "C11"
+   ],
+   [
+    "Danıştay 11. Ceza Dairesi",
+    null
+   ],
+   [
+    "11. Ceza Dairesi Kararı",
+    "C11"
+   ],
+   [
+    "11. Ceza Dairesi'nin",
+    "C11"
+   ],
+   [
+    "C12",
+    "C12"
+   ],
+   [
+    "c12",
+    "C12"
+   ],
+   [
+    " C12 ",
+    "C12"
+   ],
+   [
+    "C 12",
+    "C12"
+   ],
+   [
+    "12. Ceza Dairesi",
+    "C12"
+   ],
+   [
+    "12. CEZA DAIRESI",
+    null
+   ],
+   [
+    "12. ceza dairesi",
+    "C12"
+   ],
+   [
+    "    12.  Ceza  Dairesi    ",
+    "C12"
+   ],
+   [
+    "Yargıtay 12. Ceza Dairesi",
+    "C12"
+   ],
+   [
+    "Danıştay 12. Ceza Dairesi",
+    null
+   ],
+   [
+    "12. Ceza Dairesi Kararı",
+    "C12"
+   ],
+   [
+    "12. Ceza Dairesi'nin",
+    "C12"
+   ],
+   [
+    "C13",
+    "C13"
+   ],
+   [
+    "c13",
+    "C13"
+   ],
+   [
+    " C13 ",
+    "C13"
+   ],
+   [
+    "C 13",
+    "C13"
+   ],
+   [
+    "13. Ceza Dairesi",
+    "C13"
+   ],
+   [
+    "13. CEZA DAIRESI",
+    null
+   ],
+   [
+    "13. ceza dairesi",
+    "C13"
+   ],
+   [
+    "    13.  Ceza  Dairesi    ",
+    "C13"
+   ],
+   [
+    "Yargıtay 13. Ceza Dairesi",
+    "C13"
+   ],
+   [
+    "Danıştay 13. Ceza Dairesi",
+    null
+   ],
+   [
+    "13. Ceza Dairesi Kararı",
+    "C13"
+   ],
+   [
+    "13. Ceza Dairesi'nin",
+    "C13"
+   ],
+   [
+    "C14",
+    "C14"
+   ],
+   [
+    "c14",
+    "C14"
+   ],
+   [
+    " C14 ",
+    "C14"
+   ],
+   [
+    "C 14",
+    "C14"
+   ],
+   [
+    "14. Ceza Dairesi",
+    "C14"
+   ],
+   [
+    "14. CEZA DAIRESI",
+    null
+   ],
+   [
+    "14. ceza dairesi",
+    "C14"
+   ],
+   [
+    "    14.  Ceza  Dairesi    ",
+    "C14"
+   ],
+   [
+    "Yargıtay 14. Ceza Dairesi",
+    "C14"
+   ],
+   [
+    "Danıştay 14. Ceza Dairesi",
+    null
+   ],
+   [
+    "14. Ceza Dairesi Kararı",
+    "C14"
+   ],
+   [
+    "14. Ceza Dairesi'nin",
+    "C14"
+   ],
+   [
+    "C15",
+    "C15"
+   ],
+   [
+    "c15",
+    "C15"
+   ],
+   [
+    " C15 ",
+    "C15"
+   ],
+   [
+    "C 15",
+    "C15"
+   ],
+   [
+    "15. Ceza Dairesi",
+    "C15"
+   ],
+   [
+    "15. CEZA DAIRESI",
+    null
+   ],
+   [
+    "15. ceza dairesi",
+    "C15"
+   ],
+   [
+    "    15.  Ceza  Dairesi    ",
+    "C15"
+   ],
+   [
+    "Yargıtay 15. Ceza Dairesi",
+    "C15"
+   ],
+   [
+    "Danıştay 15. Ceza Dairesi",
+    null
+   ],
+   [
+    "15. Ceza Dairesi Kararı",
+    "C15"
+   ],
+   [
+    "15. Ceza Dairesi'nin",
+    "C15"
+   ],
+   [
+    "C16",
+    "C16"
+   ],
+   [
+    "c16",
+    "C16"
+   ],
+   [
+    " C16 ",
+    "C16"
+   ],
+   [
+    "C 16",
+    "C16"
+   ],
+   [
+    "16. Ceza Dairesi",
+    "C16"
+   ],
+   [
+    "16. CEZA DAIRESI",
+    null
+   ],
+   [
+    "16. ceza dairesi",
+    "C16"
+   ],
+   [
+    "    16.  Ceza  Dairesi    ",
+    "C16"
+   ],
+   [
+    "Yargıtay 16. Ceza Dairesi",
+    "C16"
+   ],
+   [
+    "Danıştay 16. Ceza Dairesi",
+    null
+   ],
+   [
+    "16. Ceza Dairesi Kararı",
+    "C16"
+   ],
+   [
+    "16. Ceza Dairesi'nin",
+    "C16"
+   ],
+   [
+    "C17",
+    "C17"
+   ],
+   [
+    "c17",
+    "C17"
+   ],
+   [
+    " C17 ",
+    "C17"
+   ],
+   [
+    "C 17",
+    "C17"
+   ],
+   [
+    "17. Ceza Dairesi",
+    "C17"
+   ],
+   [
+    "17. CEZA DAIRESI",
+    null
+   ],
+   [
+    "17. ceza dairesi",
+    "C17"
+   ],
+   [
+    "    17.  Ceza  Dairesi    ",
+    "C17"
+   ],
+   [
+    "Yargıtay 17. Ceza Dairesi",
+    "C17"
+   ],
+   [
+    "Danıştay 17. Ceza Dairesi",
+    null
+   ],
+   [
+    "17. Ceza Dairesi Kararı",
+    "C17"
+   ],
+   [
+    "17. Ceza Dairesi'nin",
+    "C17"
+   ],
+   [
+    "C18",
+    "C18"
+   ],
+   [
+    "c18",
+    "C18"
+   ],
+   [
+    " C18 ",
+    "C18"
+   ],
+   [
+    "C 18",
+    "C18"
+   ],
+   [
+    "18. Ceza Dairesi",
+    "C18"
+   ],
+   [
+    "18. CEZA DAIRESI",
+    null
+   ],
+   [
+    "18. ceza dairesi",
+    "C18"
+   ],
+   [
+    "    18.  Ceza  Dairesi    ",
+    "C18"
+   ],
+   [
+    "Yargıtay 18. Ceza Dairesi",
+    "C18"
+   ],
+   [
+    "Danıştay 18. Ceza Dairesi",
+    null
+   ],
+   [
+    "18. Ceza Dairesi Kararı",
+    "C18"
+   ],
+   [
+    "18. Ceza Dairesi'nin",
+    "C18"
+   ],
+   [
+    "C19",
+    "C19"
+   ],
+   [
+    "c19",
+    "C19"
+   ],
+   [
+    " C19 ",
+    "C19"
+   ],
+   [
+    "C 19",
+    "C19"
+   ],
+   [
+    "19. Ceza Dairesi",
+    "C19"
+   ],
+   [
+    "19. CEZA DAIRESI",
+    null
+   ],
+   [
+    "19. ceza dairesi",
+    "C19"
+   ],
+   [
+    "    19.  Ceza  Dairesi    ",
+    "C19"
+   ],
+   [
+    "Yargıtay 19. Ceza Dairesi",
+    "C19"
+   ],
+   [
+    "Danıştay 19. Ceza Dairesi",
+    null
+   ],
+   [
+    "19. Ceza Dairesi Kararı",
+    "C19"
+   ],
+   [
+    "19. Ceza Dairesi'nin",
+    "C19"
+   ],
+   [
+    "C20",
+    "C20"
+   ],
+   [
+    "c20",
+    "C20"
+   ],
+   [
+    " C20 ",
+    "C20"
+   ],
+   [
+    "C 20",
+    "C20"
+   ],
+   [
+    "20. Ceza Dairesi",
+    "C20"
+   ],
+   [
+    "20. CEZA DAIRESI",
+    null
+   ],
+   [
+    "20. ceza dairesi",
+    "C20"
+   ],
+   [
+    "    20.  Ceza  Dairesi    ",
+    "C20"
+   ],
+   [
+    "Yargıtay 20. Ceza Dairesi",
+    "C20"
+   ],
+   [
+    "Danıştay 20. Ceza Dairesi",
+    null
+   ],
+   [
+    "20. Ceza Dairesi Kararı",
+    "C20"
+   ],
+   [
+    "20. Ceza Dairesi'nin",
+    "C20"
+   ],
+   [
+    "C21",
+    "C21"
+   ],
+   [
+    "c21",
+    "C21"
+   ],
+   [
+    " C21 ",
+    "C21"
+   ],
+   [
+    "C 21",
+    "C21"
+   ],
+   [
+    "21. Ceza Dairesi",
+    "C21"
+   ],
+   [
+    "21. CEZA DAIRESI",
+    null
+   ],
+   [
+    "21. ceza dairesi",
+    "C21"
+   ],
+   [
+    "    21.  Ceza  Dairesi    ",
+    "C21"
+   ],
+   [
+    "Yargıtay 21. Ceza Dairesi",
+    "C21"
+   ],
+   [
+    "Danıştay 21. Ceza Dairesi",
+    null
+   ],
+   [
+    "21. Ceza Dairesi Kararı",
+    "C21"
+   ],
+   [
+    "21. Ceza Dairesi'nin",
+    "C21"
+   ],
+   [
+    "C22",
+    "C22"
+   ],
+   [
+    "c22",
+    "C22"
+   ],
+   [
+    " C22 ",
+    "C22"
+   ],
+   [
+    "C 22",
+    "C22"
+   ],
+   [
+    "22. Ceza Dairesi",
+    "C22"
+   ],
+   [
+    "22. CEZA DAIRESI",
+    null
+   ],
+   [
+    "22. ceza dairesi",
+    "C22"
+   ],
+   [
+    "    22.  Ceza  Dairesi    ",
+    "C22"
+   ],
+   [
+    "Yargıtay 22. Ceza Dairesi",
+    "C22"
+   ],
+   [
+    "Danıştay 22. Ceza Dairesi",
+    null
+   ],
+   [
+    "22. Ceza Dairesi Kararı",
+    "C22"
+   ],
+   [
+    "22. Ceza Dairesi'nin",
+    "C22"
+   ],
+   [
+    "C23",
+    "C23"
+   ],
+   [
+    "c23",
+    "C23"
+   ],
+   [
+    " C23 ",
+    "C23"
+   ],
+   [
+    "C 23",
+    "C23"
+   ],
+   [
+    "23. Ceza Dairesi",
+    "C23"
+   ],
+   [
+    "23. CEZA DAIRESI",
+    null
+   ],
+   [
+    "23. ceza dairesi",
+    "C23"
+   ],
+   [
+    "    23.  Ceza  Dairesi    ",
+    "C23"
+   ],
+   [
+    "Yargıtay 23. Ceza Dairesi",
+    "C23"
+   ],
+   [
+    "Danıştay 23. Ceza Dairesi",
+    null
+   ],
+   [
+    "23. Ceza Dairesi Kararı",
+    "C23"
+   ],
+   [
+    "23. Ceza Dairesi'nin",
+    "C23"
+   ],
+   [
+    "D1",
+    "D1"
+   ],
+   [
+    "d1",
+    "D1"
+   ],
+   [
+    " D1 ",
+    "D1"
+   ],
+   [
+    "D 1",
+    "D1"
+   ],
+   [
+    "1. Daire",
+    "D1"
+   ],
+   [
+    "1. DAIRE",
+    null
+   ],
+   [
+    "1. daire",
+    "D1"
+   ],
+   [
+    "    1.  Daire    ",
+    "D1"
+   ],
+   [
+    "Yargıtay 1. Daire",
+    null
+   ],
+   [
+    "Danıştay 1. Daire",
+    "D1"
+   ],
+   [
+    "1. Daire Kararı",
+    "D1"
+   ],
+   [
+    "1. Daire'nin",
+    "D1"
+   ],
+   [
+    "D2",
+    "D2"
+   ],
+   [
+    "d2",
+    "D2"
+   ],
+   [
+    " D2 ",
+    "D2"
+   ],
+   [
+    "D 2",
+    "D2"
+   ],
+   [
+    "2. Daire",
+    "D2"
+   ],
+   [
+    "2. DAIRE",
+    null
+   ],
+   [
+    "2. daire",
+    "D2"
+   ],
+   [
+    "    2.  Daire    ",
+    "D2"
+   ],
+   [
+    "Yargıtay 2. Daire",
+    null
+   ],
+   [
+    "Danıştay 2. Daire",
+    "D2"
+   ],
+   [
+    "2. Daire Kararı",
+    "D2"
+   ],
+   [
+    "2. Daire'nin",
+    "D2"
+   ],
+   [
+    "D3",
+    "D3"
+   ],
+   [
+    "d3",
+    "D3"
+   ],
+   [
+    " D3 ",
+    "D3"
+   ],
+   [
+    "D 3",
+    "D3"
+   ],
+   [
+    "3. Daire",
+    "D3"
+   ],
+   [
+    "3. DAIRE",
+    null
+   ],
+   [
+    "3. daire",
+    "D3"
+   ],
+   [
+    "    3.  Daire    ",
+    "D3"
+   ],
+   [
+    "Yargıtay 3. Daire",
+    null
+   ],
+   [
+    "Danıştay 3. Daire",
+    "D3"
+   ],
+   [
+    "3. Daire Kararı",
+    "D3"
+   ],
+   [
+    "3. Daire'nin",
+    "D3"
+   ],
+   [
+    "D4",
+    "D4"
+   ],
+   [
+    "d4",
+    "D4"
+   ],
+   [
+    " D4 ",
+    "D4"
+   ],
+   [
+    "D 4",
+    "D4"
+   ],
+   [
+    "4. Daire",
+    "D4"
+   ],
+   [
+    "4. DAIRE",
+    null
+   ],
+   [
+    "4. daire",
+    "D4"
+   ],
+   [
+    "    4.  Daire    ",
+    "D4"
+   ],
+   [
+    "Yargıtay 4. Daire",
+    null
+   ],
+   [
+    "Danıştay 4. Daire",
+    "D4"
+   ],
+   [
+    "4. Daire Kararı",
+    "D4"
+   ],
+   [
+    "4. Daire'nin",
+    "D4"
+   ],
+   [
+    "D5",
+    "D5"
+   ],
+   [
+    "d5",
+    "D5"
+   ],
+   [
+    " D5 ",
+    "D5"
+   ],
+   [
+    "D 5",
+    "D5"
+   ],
+   [
+    "5. Daire",
+    "D5"
+   ],
+   [
+    "5. DAIRE",
+    null
+   ],
+   [
+    "5. daire",
+    "D5"
+   ],
+   [
+    "    5.  Daire    ",
+    "D5"
+   ],
+   [
+    "Yargıtay 5. Daire",
+    null
+   ],
+   [
+    "Danıştay 5. Daire",
+    "D5"
+   ],
+   [
+    "5. Daire Kararı",
+    "D5"
+   ],
+   [
+    "5. Daire'nin",
+    "D5"
+   ],
+   [
+    "D6",
+    "D6"
+   ],
+   [
+    "d6",
+    "D6"
+   ],
+   [
+    " D6 ",
+    "D6"
+   ],
+   [
+    "D 6",
+    "D6"
+   ],
+   [
+    "6. Daire",
+    "D6"
+   ],
+   [
+    "6. DAIRE",
+    null
+   ],
+   [
+    "6. daire",
+    "D6"
+   ],
+   [
+    "    6.  Daire    ",
+    "D6"
+   ],
+   [
+    "Yargıtay 6. Daire",
+    null
+   ],
+   [
+    "Danıştay 6. Daire",
+    "D6"
+   ],
+   [
+    "6. Daire Kararı",
+    "D6"
+   ],
+   [
+    "6. Daire'nin",
+    "D6"
+   ],
+   [
+    "D7",
+    "D7"
+   ],
+   [
+    "d7",
+    "D7"
+   ],
+   [
+    " D7 ",
+    "D7"
+   ],
+   [
+    "D 7",
+    "D7"
+   ],
+   [
+    "7. Daire",
+    "D7"
+   ],
+   [
+    "7. DAIRE",
+    null
+   ],
+   [
+    "7. daire",
+    "D7"
+   ],
+   [
+    "    7.  Daire    ",
+    "D7"
+   ],
+   [
+    "Yargıtay 7. Daire",
+    null
+   ],
+   [
+    "Danıştay 7. Daire",
+    "D7"
+   ],
+   [
+    "7. Daire Kararı",
+    "D7"
+   ],
+   [
+    "7. Daire'nin",
+    "D7"
+   ],
+   [
+    "D8",
+    "D8"
+   ],
+   [
+    "d8",
+    "D8"
+   ],
+   [
+    " D8 ",
+    "D8"
+   ],
+   [
+    "D 8",
+    "D8"
+   ],
+   [
+    "8. Daire",
+    "D8"
+   ],
+   [
+    "8. DAIRE",
+    null
+   ],
+   [
+    "8. daire",
+    "D8"
+   ],
+   [
+    "    8.  Daire    ",
+    "D8"
+   ],
+   [
+    "Yargıtay 8. Daire",
+    null
+   ],
+   [
+    "Danıştay 8. Daire",
+    "D8"
+   ],
+   [
+    "8. Daire Kararı",
+    "D8"
+   ],
+   [
+    "8. Daire'nin",
+    "D8"
+   ],
+   [
+    "D9",
+    "D9"
+   ],
+   [
+    "d9",
+    "D9"
+   ],
+   [
+    " D9 ",
+    "D9"
+   ],
+   [
+    "D 9",
+    "D9"
+   ],
+   [
+    "9. Daire",
+    "D9"
+   ],
+   [
+    "9. DAIRE",
+    null
+   ],
+   [
+    "9. daire",
+    "D9"
+   ],
+   [
+    "    9.  Daire    ",
+    "D9"
+   ],
+   [
+    "Yargıtay 9. Daire",
+    null
+   ],
+   [
+    "Danıştay 9. Daire",
+    "D9"
+   ],
+   [
+    "9. Daire Kararı",
+    "D9"
+   ],
+   [
+    "9. Daire'nin",
+    "D9"
+   ],
+   [
+    "D10",
+    "D10"
+   ],
+   [
+    "d10",
+    "D10"
+   ],
+   [
+    " D10 ",
+    "D10"
+   ],
+   [
+    "D 10",
+    "D10"
+   ],
+   [
+    "10. Daire",
+    "D10"
+   ],
+   [
+    "10. DAIRE",
+    null
+   ],
+   [
+    "10. daire",
+    "D10"
+   ],
+   [
+    "    10.  Daire    ",
+    "D10"
+   ],
+   [
+    "Yargıtay 10. Daire",
+    null
+   ],
+   [
+    "Danıştay 10. Daire",
+    "D10"
+   ],
+   [
+    "10. Daire Kararı",
+    "D10"
+   ],
+   [
+    "10. Daire'nin",
+    "D10"
+   ],
+   [
+    "D11",
+    "D11"
+   ],
+   [
+    "d11",
+    "D11"
+   ],
+   [
+    " D11 ",
+    "D11"
+   ],
+   [
+    "D 11",
+    "D11"
+   ],
+   [
+    "11. Daire",
+    "D11"
+   ],
+   [
+    "11. DAIRE",
+    null
+   ],
+   [
+    "11. daire",
+    "D11"
+   ],
+   [
+    "    11.  Daire    ",
+    "D11"
+   ],
+   [
+    "Yargıtay 11. Daire",
+    null
+   ],
+   [
+    "Danıştay 11. Daire",
+    "D11"
+   ],
+   [
+    "11. Daire Kararı",
+    "D11"
+   ],
+   [
+    "11. Daire'nin",
+    "D11"
+   ],
+   [
+    "D12",
+    "D12"
+   ],
+   [
+    "d12",
+    "D12"
+   ],
+   [
+    " D12 ",
+    "D12"
+   ],
+   [
+    "D 12",
+    "D12"
+   ],
+   [
+    "12. Daire",
+    "D12"
+   ],
+   [
+    "12. DAIRE",
+    null
+   ],
+   [
+    "12. daire",
+    "D12"
+   ],
+   [
+    "    12.  Daire    ",
+    "D12"
+   ],
+   [
+    "Yargıtay 12. Daire",
+    null
+   ],
+   [
+    "Danıştay 12. Daire",
+    "D12"
+   ],
+   [
+    "12. Daire Kararı",
+    "D12"
+   ],
+   [
+    "12. Daire'nin",
+    "D12"
+   ],
+   [
+    "D13",
+    "D13"
+   ],
+   [
+    "d13",
+    "D13"
+   ],
+   [
+    " D13 ",
+    "D13"
+   ],
+   [
+    "D 13",
+    "D13"
+   ],
+   [
+    "13. Daire",
+    "D13"
+   ],
+   [
+    "13. DAIRE",
+    null
+   ],
+   [
+    "13. daire",
+    "D13"
+   ],
+   [
+    "    13.  Daire    ",
+    "D13"
+   ],
+   [
+    "Yargıtay 13. Daire",
+    null
+   ],
+   [
+    "Danıştay 13. Daire",
+    "D13"
+   ],
+   [
+    "13. Daire Kararı",
+    "D13"
+   ],
+   [
+    "13. Daire'nin",
+    "D13"
+   ],
+   [
+    "D14",
+    "D14"
+   ],
+   [
+    "d14",
+    "D14"
+   ],
+   [
+    " D14 ",
+    "D14"
+   ],
+   [
+    "D 14",
+    "D14"
+   ],
+   [
+    "14. Daire",
+    "D14"
+   ],
+   [
+    "14. DAIRE",
+    null
+   ],
+   [
+    "14. daire",
+    "D14"
+   ],
+   [
+    "    14.  Daire    ",
+    "D14"
+   ],
+   [
+    "Yargıtay 14. Daire",
+    null
+   ],
+   [
+    "Danıştay 14. Daire",
+    "D14"
+   ],
+   [
+    "14. Daire Kararı",
+    "D14"
+   ],
+   [
+    "14. Daire'nin",
+    "D14"
+   ],
+   [
+    "D15",
+    "D15"
+   ],
+   [
+    "d15",
+    "D15"
+   ],
+   [
+    " D15 ",
+    "D15"
+   ],
+   [
+    "D 15",
+    "D15"
+   ],
+   [
+    "15. Daire",
+    "D15"
+   ],
+   [
+    "15. DAIRE",
+    null
+   ],
+   [
+    "15. daire",
+    "D15"
+   ],
+   [
+    "    15.  Daire    ",
+    "D15"
+   ],
+   [
+    "Yargıtay 15. Daire",
+    null
+   ],
+   [
+    "Danıştay 15. Daire",
+    "D15"
+   ],
+   [
+    "15. Daire Kararı",
+    "D15"
+   ],
+   [
+    "15. Daire'nin",
+    "D15"
+   ],
+   [
+    "D16",
+    "D16"
+   ],
+   [
+    "d16",
+    "D16"
+   ],
+   [
+    " D16 ",
+    "D16"
+   ],
+   [
+    "D 16",
+    "D16"
+   ],
+   [
+    "16. Daire",
+    "D16"
+   ],
+   [
+    "16. DAIRE",
+    null
+   ],
+   [
+    "16. daire",
+    "D16"
+   ],
+   [
+    "    16.  Daire    ",
+    "D16"
+   ],
+   [
+    "Yargıtay 16. Daire",
+    null
+   ],
+   [
+    "Danıştay 16. Daire",
+    "D16"
+   ],
+   [
+    "16. Daire Kararı",
+    "D16"
+   ],
+   [
+    "16. Daire'nin",
+    "D16"
+   ],
+   [
+    "D17",
+    "D17"
+   ],
+   [
+    "d17",
+    "D17"
+   ],
+   [
+    " D17 ",
+    "D17"
+   ],
+   [
+    "D 17",
+    "D17"
+   ],
+   [
+    "17. Daire",
+    "D17"
+   ],
+   [
+    "17. DAIRE",
+    null
+   ],
+   [
+    "17. daire",
+    "D17"
+   ],
+   [
+    "    17.  Daire    ",
+    "D17"
+   ],
+   [
+    "Yargıtay 17. Daire",
+    null
+   ],
+   [
+    "Danıştay 17. Daire",
+    "D17"
+   ],
+   [
+    "17. Daire Kararı",
+    "D17"
+   ],
+   [
+    "17. Daire'nin",
+    "D17"
+   ],
+   [
+    "HGK",
+    "HGK"
+   ],
+   [
+    "hgk",
+    "HGK"
+   ],
+   [
+    " HGK ",
+    "HGK"
+   ],
+   [
+    "H GK",
+    "HGK"
+   ],
+   [
+    "Hukuk Genel Kurulu",
+    "HGK"
+   ],
+   [
+    "HUKUK GENEL KURULU",
+    "HGK"
+   ],
+   [
+    "hukuk genel kurulu",
+    "HGK"
+   ],
+   [
+    "    Hukuk  Genel  Kurulu    ",
+    "HGK"
+   ],
+   [
+    "Yargıtay Hukuk Genel Kurulu",
+    "HGK"
+   ],
+   [
+    "Danıştay Hukuk Genel Kurulu",
+    null
+   ],
+   [
+    "Hukuk Genel Kurulu Kararı",
+    "HGK"
+   ],
+   [
+    "Hukuk Genel Kurulu'nin",
+    "HGK"
+   ],
+   [
+    "CGK",
+    "CGK"
+   ],
+   [
+    "cgk",
+    "CGK"
+   ],
+   [
+    " CGK ",
+    "CGK"
+   ],
+   [
+    "C GK",
+    "CGK"
+   ],
+   [
+    "Ceza Genel Kurulu",
+    "CGK"
+   ],
+   [
+    "CEZA GENEL KURULU",
+    "CGK"
+   ],
+   [
+    "ceza genel kurulu",
+    "CGK"
+   ],
+   [
+    "    Ceza  Genel  Kurulu    ",
+    "CGK"
+   ],
+   [
+    "Yargıtay Ceza Genel Kurulu",
+    "CGK"
+   ],
+   [
+    "Danıştay Ceza Genel Kurulu",
+    null
+   ],
+   [
+    "Ceza Genel Kurulu Kararı",
+    "CGK"
+   ],
+   [
+    "Ceza Genel Kurulu'nin",
+    "CGK"
+   ],
+   [
+    "BGK",
+    "BGK"
+   ],
+   [
+    "bgk",
+    "BGK"
+   ],
+   [
+    " BGK ",
+    "BGK"
+   ],
+   [
+    "B GK",
+    "BGK"
+   ],
+   [
+    "Büyük Genel Kurulu",
+    "BGK"
+   ],
+   [
+    "BÜYÜK GENEL KURULU",
+    "BGK"
+   ],
+   [
+    "büyük genel kurulu",
+    "BGK"
+   ],
+   [
+    "    Büyük  Genel  Kurulu    ",
+    "BGK"
+   ],
+   [
+    "Yargıtay Büyük Genel Kurulu",
+    "BGK"
+   ],
+   [
+    "Danıştay Büyük Genel Kurulu",
+    "DBGK"
+   ],
+   [
+    "Büyük Genel Kurulu Kararı",
+    "BGK"
+   ],
+   [
+    "Büyük Genel Kurulu'nin",
+    "BGK"
+   ],
+   [
+    "HBK",
+    "HBK"
+   ],
+   [
+    "hbk",
+    "HBK"
+   ],
+   [
+    " HBK ",
+    "HBK"
+   ],
+   [
+    "H BK",
+    "HBK"
+   ],
+   [
+    "Hukuk Daireleri Başkanlar Kurulu",
+    "HBK"
+   ],
+   [
+    "HUKUK DAIRELERI BAŞKANLAR KURULU",
+    "DBK"
+   ],
+   [
+    "hukuk daireleri başkanlar kurulu",
+    "HBK"
+   ],
+   [
+    "    Hukuk  Daireleri  Başkanlar  Kurulu    ",
+    "HBK"
+   ],
+   [
+    "Yargıtay Hukuk Daireleri Başkanlar Kurulu",
+    "HBK"
+   ],
+   [
+    "Danıştay Hukuk Daireleri Başkanlar Kurulu",
+    "DBK"
+   ],
+   [
+    "Hukuk Daireleri Başkanlar Kurulu Kararı",
+    "HBK"
+   ],
+   [
+    "Hukuk Daireleri Başkanlar Kurulu'nin",
+    "HBK"
+   ],
+   [
+    "CBK",
+    "CBK"
+   ],
+   [
+    "cbk",
+    "CBK"
+   ],
+   [
+    " CBK ",
+    "CBK"
+   ],
+   [
+    "C BK",
+    "CBK"
+   ],
+   [
+    "Ceza Daireleri Başkanlar Kurulu",
+    "CBK"
+   ],
+   [
+    "CEZA DAIRELERI BAŞKANLAR KURULU",
+    "DBK"
+   ],
+   [
+    "ceza daireleri başkanlar kurulu",
+    "CBK"
+   ],
+   [
+    "    Ceza  Daireleri  Başkanlar  Kurulu    ",
+    "CBK"
+   ],
+   [
+    "Yargıtay Ceza Daireleri Başkanlar Kurulu",
+    "CBK"
+   ],
+   [
+    "Danıştay Ceza Daireleri Başkanlar Kurulu",
+    "DBK"
+   ],
+   [
+    "Ceza Daireleri Başkanlar Kurulu Kararı",
+    "CBK"
+   ],
+   [
+    "Ceza Daireleri Başkanlar Kurulu'nin",
+    "CBK"
+   ],
+   [
+    "DBGK",
+    "DBGK"
+   ],
+   [
+    "dbgk",
+    "DBGK"
+   ],
+   [
+    " DBGK ",
+    "DBGK"
+   ],
+   [
+    "D BGK",
+    "DBGK"
+   ],
+   [
+    "Büyük Gen.Kur.",
+    "DBGK"
+   ],
+   [
+    "BÜYÜK GEN.KUR.",
+    "DBGK"
+   ],
+   [
+    "büyük gen.kur.",
+    "DBGK"
+   ],
+   [
+    "    Büyük  Gen.Kur.    ",
+    "DBGK"
+   ],
+   [
+    "Yargıtay Büyük Gen.Kur.",
+    null
+   ],
+   [
+    "Danıştay Büyük Gen.Kur.",
+    "DBGK"
+   ],
+   [
+    "Büyük Gen.Kur. Kararı",
+    "DBGK"
+   ],
+   [
+    "Büyük Gen.Kur.'nin",
+    "DBGK"
+   ],
+   [
+    "IDDK",
+    "IDDK"
+   ],
+   [
+    "iddk",
+    "IDDK"
+   ],
+   [
+    " IDDK ",
+    "IDDK"
+   ],
+   [
+    "I DDK",
+    "IDDK"
+   ],
+   [
+    "İdare Dava Daireleri Kurulu",
+    "IDDK"
+   ],
+   [
+    "İDARE DAVA DAIRELERI KURULU",
+    null
+   ],
+   [
+    "idare dava daireleri kurulu",
+    "IDDK"
+   ],
+   [
+    "    İdare  Dava  Daireleri  Kurulu    ",
+    "IDDK"
+   ],
+   [
+    "Yargıtay İdare Dava Daireleri Kurulu",
+    null
+   ],
+   [
+    "Danıştay İdare Dava Daireleri Kurulu",
+    "IDDK"
+   ],
+   [
+    "İdare Dava Daireleri Kurulu Kararı",
+    "IDDK"
+   ],
+   [
+    "İdare Dava Daireleri Kurulu'nin",
+    "IDDK"
+   ],
+   [
+    "VDDK",
+    "VDDK"
+   ],
+   [
+    "vddk",
+    "VDDK"
+   ],
+   [
+    " VDDK ",
+    "VDDK"
+   ],
+   [
+    "V DDK",
+    "VDDK"
+   ],
+   [
+    "Vergi Dava Daireleri Kurulu",
+    "VDDK"
+   ],
+   [
+    "VERGI DAVA DAIRELERI KURULU",
+    null
+   ],
+   [
+    "vergi dava daireleri kurulu",
+    "VDDK"
+   ],
+   [
+    "    Vergi  Dava  Daireleri  Kurulu    ",
+    "VDDK"
+   ],
+   [
+    "Yargıtay Vergi Dava Daireleri Kurulu",
+    null
+   ],
+   [
+    "Danıştay Vergi Dava Daireleri Kurulu",
+    "VDDK"
+   ],
+   [
+    "Vergi Dava Daireleri Kurulu Kararı",
+    "VDDK"
+   ],
+   [
+    "Vergi Dava Daireleri Kurulu'nin",
+    "VDDK"
+   ],
+   [
+    "IBK",
+    "IBK"
+   ],
+   [
+    "ibk",
+    "IBK"
+   ],
+   [
+    " IBK ",
+    "IBK"
+   ],
+   [
+    "I BK",
+    "IBK"
+   ],
+   [
+    "İçtihatları Birleştirme Kurulu",
+    "IBK"
+   ],
+   [
+    "İÇTIHATLARI BIRLEŞTIRME KURULU",
+    null
+   ],
+   [
+    "içtihatları birleştirme kurulu",
+    "IBK"
+   ],
+   [
+    "    İçtihatları  Birleştirme  Kurulu    ",
+    "IBK"
+   ],
+   [
+    "Yargıtay İçtihatları Birleştirme Kurulu",
+    null
+   ],
+   [
+    "Danıştay İçtihatları Birleştirme Kurulu",
+    "IBK"
+   ],
+   [
+    "İçtihatları Birleştirme Kurulu Kararı",
+    "IBK"
+   ],
+   [
+    "İçtihatları Birleştirme Kurulu'nin",
+    "IBK"
+   ],
+   [
+    "IIK",
+    "IIK"
+   ],
+   [
+    "iik",
+    "IIK"
+   ],
+   [
+    " IIK ",
+    "IIK"
+   ],
+   [
+    "I IK",
+    "IIK"
+   ],
+   [
+    "İdari İşler Kurulu",
+    "IIK"
+   ],
+   [
+    "İDARI İŞLER KURULU",
+    null
+   ],
+   [
+    "idari işler kurulu",
+    "IIK"
+   ],
+   [
+    "    İdari  İşler  Kurulu    ",
+    "IIK"
+   ],
+   [
+    "Yargıtay İdari İşler Kurulu",
+    null
+   ],
+   [
+    "Danıştay İdari İşler Kurulu",
+    "IIK"
+   ],
+   [
+    "İdari İşler Kurulu Kararı",
+    "IIK"
+   ],
+   [
+    "İdari İşler Kurulu'nin",
+    "IIK"
+   ],
+   [
+    "DBK",
+    "DBK"
+   ],
+   [
+    "dbk",
+    "DBK"
+   ],
+   [
+    " DBK ",
+    "DBK"
+   ],
+   [
+    "D BK",
+    "DBK"
+   ],
+   [
+    "Başkanlar Kurulu",
+    "DBK"
+   ],
+   [
+    "BAŞKANLAR KURULU",
+    "DBK"
+   ],
+   [
+    "başkanlar kurulu",
+    "DBK"
+   ],
+   [
+    "    Başkanlar  Kurulu    ",
+    "DBK"
+   ],
+   [
+    "Yargıtay Başkanlar Kurulu",
+    null
+   ],
+   [
+    "Danıştay Başkanlar Kurulu",
+    "DBK"
+   ],
+   [
+    "Başkanlar Kurulu Kararı",
+    "DBK"
+   ],
+   [
+    "Başkanlar Kurulu'nin",
+    "DBK"
+   ],
+   [
+    "AYIM",
+    "AYIM"
+   ],
+   [
+    "ayim",
+    "AYIM"
+   ],
+   [
+    " AYIM ",
+    "AYIM"
+   ],
+   [
+    "A YIM",
+    "AYIM"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi",
+    "AYIM"
+   ],
+   [
+    "ASKERI YÜKSEK İDARE MAHKEMESI",
+    null
+   ],
+   [
+    "askeri yüksek idare mahkemesi",
+    "AYIM"
+   ],
+   [
+    "    Askeri  Yüksek  İdare  Mahkemesi    ",
+    "AYIM"
+   ],
+   [
+    "Yargıtay Askeri Yüksek İdare Mahkemesi",
+    null
+   ],
+   [
+    "Danıştay Askeri Yüksek İdare Mahkemesi",
+    "AYIM"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi Kararı",
+    "AYIM"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi'nin",
+    "AYIM"
+   ],
+   [
+    "AYIMDK",
+    "AYIMDK"
+   ],
+   [
+    "ayimdk",
+    "AYIMDK"
+   ],
+   [
+    " AYIMDK ",
+    "AYIMDK"
+   ],
+   [
+    "A YIMDK",
+    "AYIMDK"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi Daireler Kurulu",
+    "AYIMDK"
+   ],
+   [
+    "ASKERI YÜKSEK İDARE MAHKEMESI DAIRELER KURULU",
+    null
+   ],
+   [
+    "askeri yüksek idare mahkemesi daireler kurulu",
+    "AYIMDK"
+   ],
+   [
+    "    Askeri  Yüksek  İdare  Mahkemesi  Daireler  Kurulu    ",
+    "AYIMDK"
+   ],
+   [
+    "Yargıtay Askeri Yüksek İdare Mahkemesi Daireler Kurulu",
+    null
+   ],
+   [
+    "Danıştay Askeri Yüksek İdare Mahkemesi Daireler Kurulu",
+    "AYIMDK"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi Daireler Kurulu Kararı",
+    "AYIMDK"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi Daireler Kurulu'nin",
+    "AYIMDK"
+   ],
+   [
+    "AYIMB",
+    "AYIMB"
+   ],
+   [
+    "ayimb",
+    "AYIMB"
+   ],
+   [
+    " AYIMB ",
+    "AYIMB"
+   ],
+   [
+    "A YIMB",
+    "AYIMB"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi Başsavcılığı",
+    "AYIMB"
+   ],
+   [
+    "ASKERI YÜKSEK İDARE MAHKEMESI BAŞSAVCILIĞI",
+    null
+   ],
+   [
+    "askeri yüksek idare mahkemesi başsavcılığı",
+    "AYIMB"
+   ],
+   [
+    "    Askeri  Yüksek  İdare  Mahkemesi  Başsavcılığı    ",
+    "AYIMB"
+   ],
+   [
+    "Yargıtay Askeri Yüksek İdare Mahkemesi Başsavcılığı",
+    null
+   ],
+   [
+    "Danıştay Askeri Yüksek İdare Mahkemesi Başsavcılığı",
+    "AYIMB"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi Başsavcılığı Kararı",
+    "AYIMB"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi Başsavcılığı'nin",
+    "AYIMB"
+   ],
+   [
+    "AYIM1",
+    "AYIM1"
+   ],
+   [
+    "ayim1",
+    "AYIM1"
+   ],
+   [
+    " AYIM1 ",
+    "AYIM1"
+   ],
+   [
+    "A YIM1",
+    "AYIM1"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 1. Daire",
+    "AYIM1"
+   ],
+   [
+    "ASKERI YÜKSEK İDARE MAHKEMESI 1. DAIRE",
+    null
+   ],
+   [
+    "askeri yüksek idare mahkemesi 1. daire",
+    "AYIM1"
+   ],
+   [
+    "    Askeri  Yüksek  İdare  Mahkemesi  1.  Daire    ",
+    "AYIM1"
+   ],
+   [
+    "Yargıtay Askeri Yüksek İdare Mahkemesi 1. Daire",
+    null
+   ],
+   [
+    "Danıştay Askeri Yüksek İdare Mahkemesi 1. Daire",
+    "AYIM1"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 1. Daire Kararı",
+    "AYIM1"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 1. Daire'nin",
+    "AYIM1"
+   ],
+   [
+    "AYIM2",
+    "AYIM2"
+   ],
+   [
+    "ayim2",
+    "AYIM2"
+   ],
+   [
+    " AYIM2 ",
+    "AYIM2"
+   ],
+   [
+    "A YIM2",
+    "AYIM2"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 2. Daire",
+    "AYIM2"
+   ],
+   [
+    "ASKERI YÜKSEK İDARE MAHKEMESI 2. DAIRE",
+    null
+   ],
+   [
+    "askeri yüksek idare mahkemesi 2. daire",
+    "AYIM2"
+   ],
+   [
+    "    Askeri  Yüksek  İdare  Mahkemesi  2.  Daire    ",
+    "AYIM2"
+   ],
+   [
+    "Yargıtay Askeri Yüksek İdare Mahkemesi 2. Daire",
+    null
+   ],
+   [
+    "Danıştay Askeri Yüksek İdare Mahkemesi 2. Daire",
+    "AYIM2"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 2. Daire Kararı",
+    "AYIM2"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 2. Daire'nin",
+    "AYIM2"
+   ],
+   [
+    "AYIM3",
+    "AYIM3"
+   ],
+   [
+    "ayim3",
+    "AYIM3"
+   ],
+   [
+    " AYIM3 ",
+    "AYIM3"
+   ],
+   [
+    "A YIM3",
+    "AYIM3"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 3. Daire",
+    "AYIM3"
+   ],
+   [
+    "ASKERI YÜKSEK İDARE MAHKEMESI 3. DAIRE",
+    null
+   ],
+   [
+    "askeri yüksek idare mahkemesi 3. daire",
+    "AYIM3"
+   ],
+   [
+    "    Askeri  Yüksek  İdare  Mahkemesi  3.  Daire    ",
+    "AYIM3"
+   ],
+   [
+    "Yargıtay Askeri Yüksek İdare Mahkemesi 3. Daire",
+    null
+   ],
+   [
+    "Danıştay Askeri Yüksek İdare Mahkemesi 3. Daire",
+    "AYIM3"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 3. Daire Kararı",
+    "AYIM3"
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 3. Daire'nin",
+    "AYIM3"
+   ],
+   [
+    "0. HD",
+    null
+   ],
+   [
+    "0.HD",
+    null
+   ],
+   [
+    "0 HD",
+    null
+   ],
+   [
+    "0. H.D.",
+    null
+   ],
+   [
+    "0.hd",
+    null
+   ],
+   [
+    "0. Hukuk D.",
+    null
+   ],
+   [
+    "0. Hukuk Daireleri",
+    null
+   ],
+   [
+    "0. CD",
+    null
+   ],
+   [
+    "0. C.D.",
+    null
+   ],
+   [
+    "0.cd",
+    null
+   ],
+   [
+    "0. Ceza D.",
+    null
+   ],
+   [
+    "0. Daire",
+    null
+   ],
+   [
+    "0 Daire",
+    null
+   ],
+   [
+    "0.Daire",
+    null
+   ],
+   [
+    "0. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 0. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 0. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 0. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 0. Daire",
+    "AYIM"
+   ],
+   [
+    "0. HDY",
+    null
+   ],
+   [
+    "0. HDS",
+    null
+   ],
+   [
+    "0. H.D.si",
+    null
+   ],
+   [
+    "0. CDE",
+    null
+   ],
+   [
+    "1. HD",
+    "H1"
+   ],
+   [
+    "1.HD",
+    "H1"
+   ],
+   [
+    "1 HD",
+    "H1"
+   ],
+   [
+    "1. H.D.",
+    "H1"
+   ],
+   [
+    "1.hd",
+    "H1"
+   ],
+   [
+    "1. Hukuk D.",
+    null
+   ],
+   [
+    "1. Hukuk Daireleri",
+    "H1"
+   ],
+   [
+    "1. CD",
+    "C1"
+   ],
+   [
+    "1. C.D.",
+    "C1"
+   ],
+   [
+    "1.cd",
+    "C1"
+   ],
+   [
+    "1. Ceza D.",
+    null
+   ],
+   [
+    "1 Daire",
+    "D1"
+   ],
+   [
+    "1.Daire",
+    "D1"
+   ],
+   [
+    "1. daire başkanlığı",
+    "D1"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 1. Hukuk Dairesi",
+    "H1"
+   ],
+   [
+    "Ankara BAM 1. Ceza Dairesi",
+    "C1"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 1. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "1. HDY",
+    null
+   ],
+   [
+    "1. HDS",
+    null
+   ],
+   [
+    "1. H.D.si",
+    "H1"
+   ],
+   [
+    "1. CDE",
+    null
+   ],
+   [
+    "2. HD",
+    "H2"
+   ],
+   [
+    "2.HD",
+    "H2"
+   ],
+   [
+    "2 HD",
+    "H2"
+   ],
+   [
+    "2. H.D.",
+    "H2"
+   ],
+   [
+    "2.hd",
+    "H2"
+   ],
+   [
+    "2. Hukuk D.",
+    null
+   ],
+   [
+    "2. Hukuk Daireleri",
+    "H2"
+   ],
+   [
+    "2. CD",
+    "C2"
+   ],
+   [
+    "2. C.D.",
+    "C2"
+   ],
+   [
+    "2.cd",
+    "C2"
+   ],
+   [
+    "2. Ceza D.",
+    null
+   ],
+   [
+    "2 Daire",
+    "D2"
+   ],
+   [
+    "2.Daire",
+    "D2"
+   ],
+   [
+    "2. daire başkanlığı",
+    "D2"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 2. Hukuk Dairesi",
+    "H2"
+   ],
+   [
+    "Ankara BAM 2. Ceza Dairesi",
+    "C2"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 2. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "2. HDY",
+    null
+   ],
+   [
+    "2. HDS",
+    null
+   ],
+   [
+    "2. H.D.si",
+    "H2"
+   ],
+   [
+    "2. CDE",
+    null
+   ],
+   [
+    "3. HD",
+    "H3"
+   ],
+   [
+    "3.HD",
+    "H3"
+   ],
+   [
+    "3 HD",
+    "H3"
+   ],
+   [
+    "3. H.D.",
+    "H3"
+   ],
+   [
+    "3.hd",
+    "H3"
+   ],
+   [
+    "3. Hukuk D.",
+    null
+   ],
+   [
+    "3. Hukuk Daireleri",
+    "H3"
+   ],
+   [
+    "3. CD",
+    "C3"
+   ],
+   [
+    "3. C.D.",
+    "C3"
+   ],
+   [
+    "3.cd",
+    "C3"
+   ],
+   [
+    "3. Ceza D.",
+    null
+   ],
+   [
+    "3 Daire",
+    "D3"
+   ],
+   [
+    "3.Daire",
+    "D3"
+   ],
+   [
+    "3. daire başkanlığı",
+    "D3"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 3. Hukuk Dairesi",
+    "H3"
+   ],
+   [
+    "Ankara BAM 3. Ceza Dairesi",
+    "C3"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 3. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "3. HDY",
+    null
+   ],
+   [
+    "3. HDS",
+    null
+   ],
+   [
+    "3. H.D.si",
+    "H3"
+   ],
+   [
+    "3. CDE",
+    null
+   ],
+   [
+    "4. HD",
+    "H4"
+   ],
+   [
+    "4.HD",
+    "H4"
+   ],
+   [
+    "4 HD",
+    "H4"
+   ],
+   [
+    "4. H.D.",
+    "H4"
+   ],
+   [
+    "4.hd",
+    "H4"
+   ],
+   [
+    "4. Hukuk D.",
+    null
+   ],
+   [
+    "4. Hukuk Daireleri",
+    "H4"
+   ],
+   [
+    "4. CD",
+    "C4"
+   ],
+   [
+    "4. C.D.",
+    "C4"
+   ],
+   [
+    "4.cd",
+    "C4"
+   ],
+   [
+    "4. Ceza D.",
+    null
+   ],
+   [
+    "4 Daire",
+    "D4"
+   ],
+   [
+    "4.Daire",
+    "D4"
+   ],
+   [
+    "4. daire başkanlığı",
+    "D4"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 4. Hukuk Dairesi",
+    "H4"
+   ],
+   [
+    "Ankara BAM 4. Ceza Dairesi",
+    "C4"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 4. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 4. Daire",
+    "AYIM"
+   ],
+   [
+    "4. HDY",
+    null
+   ],
+   [
+    "4. HDS",
+    null
+   ],
+   [
+    "4. H.D.si",
+    "H4"
+   ],
+   [
+    "4. CDE",
+    null
+   ],
+   [
+    "5. HD",
+    "H5"
+   ],
+   [
+    "5.HD",
+    "H5"
+   ],
+   [
+    "5 HD",
+    "H5"
+   ],
+   [
+    "5. H.D.",
+    "H5"
+   ],
+   [
+    "5.hd",
+    "H5"
+   ],
+   [
+    "5. Hukuk D.",
+    null
+   ],
+   [
+    "5. Hukuk Daireleri",
+    "H5"
+   ],
+   [
+    "5. CD",
+    "C5"
+   ],
+   [
+    "5. C.D.",
+    "C5"
+   ],
+   [
+    "5.cd",
+    "C5"
+   ],
+   [
+    "5. Ceza D.",
+    null
+   ],
+   [
+    "5 Daire",
+    "D5"
+   ],
+   [
+    "5.Daire",
+    "D5"
+   ],
+   [
+    "5. daire başkanlığı",
+    "D5"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 5. Hukuk Dairesi",
+    "H5"
+   ],
+   [
+    "Ankara BAM 5. Ceza Dairesi",
+    "C5"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 5. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 5. Daire",
+    "AYIM"
+   ],
+   [
+    "5. HDY",
+    null
+   ],
+   [
+    "5. HDS",
+    null
+   ],
+   [
+    "5. H.D.si",
+    "H5"
+   ],
+   [
+    "5. CDE",
+    null
+   ],
+   [
+    "6. HD",
+    "H6"
+   ],
+   [
+    "6.HD",
+    "H6"
+   ],
+   [
+    "6 HD",
+    "H6"
+   ],
+   [
+    "6. H.D.",
+    "H6"
+   ],
+   [
+    "6.hd",
+    "H6"
+   ],
+   [
+    "6. Hukuk D.",
+    null
+   ],
+   [
+    "6. Hukuk Daireleri",
+    "H6"
+   ],
+   [
+    "6. CD",
+    "C6"
+   ],
+   [
+    "6. C.D.",
+    "C6"
+   ],
+   [
+    "6.cd",
+    "C6"
+   ],
+   [
+    "6. Ceza D.",
+    null
+   ],
+   [
+    "6 Daire",
+    "D6"
+   ],
+   [
+    "6.Daire",
+    "D6"
+   ],
+   [
+    "6. daire başkanlığı",
+    "D6"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 6. Hukuk Dairesi",
+    "H6"
+   ],
+   [
+    "Ankara BAM 6. Ceza Dairesi",
+    "C6"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 6. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 6. Daire",
+    "AYIM"
+   ],
+   [
+    "6. HDY",
+    null
+   ],
+   [
+    "6. HDS",
+    null
+   ],
+   [
+    "6. H.D.si",
+    "H6"
+   ],
+   [
+    "6. CDE",
+    null
+   ],
+   [
+    "7. HD",
+    "H7"
+   ],
+   [
+    "7.HD",
+    "H7"
+   ],
+   [
+    "7 HD",
+    "H7"
+   ],
+   [
+    "7. H.D.",
+    "H7"
+   ],
+   [
+    "7.hd",
+    "H7"
+   ],
+   [
+    "7. Hukuk D.",
+    null
+   ],
+   [
+    "7. Hukuk Daireleri",
+    "H7"
+   ],
+   [
+    "7. CD",
+    "C7"
+   ],
+   [
+    "7. C.D.",
+    "C7"
+   ],
+   [
+    "7.cd",
+    "C7"
+   ],
+   [
+    "7. Ceza D.",
+    null
+   ],
+   [
+    "7 Daire",
+    "D7"
+   ],
+   [
+    "7.Daire",
+    "D7"
+   ],
+   [
+    "7. daire başkanlığı",
+    "D7"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 7. Hukuk Dairesi",
+    "H7"
+   ],
+   [
+    "Ankara BAM 7. Ceza Dairesi",
+    "C7"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 7. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 7. Daire",
+    "AYIM"
+   ],
+   [
+    "7. HDY",
+    null
+   ],
+   [
+    "7. HDS",
+    null
+   ],
+   [
+    "7. H.D.si",
+    "H7"
+   ],
+   [
+    "7. CDE",
+    null
+   ],
+   [
+    "8. HD",
+    "H8"
+   ],
+   [
+    "8.HD",
+    "H8"
+   ],
+   [
+    "8 HD",
+    "H8"
+   ],
+   [
+    "8. H.D.",
+    "H8"
+   ],
+   [
+    "8.hd",
+    "H8"
+   ],
+   [
+    "8. Hukuk D.",
+    null
+   ],
+   [
+    "8. Hukuk Daireleri",
+    "H8"
+   ],
+   [
+    "8. CD",
+    "C8"
+   ],
+   [
+    "8. C.D.",
+    "C8"
+   ],
+   [
+    "8.cd",
+    "C8"
+   ],
+   [
+    "8. Ceza D.",
+    null
+   ],
+   [
+    "8 Daire",
+    "D8"
+   ],
+   [
+    "8.Daire",
+    "D8"
+   ],
+   [
+    "8. daire başkanlığı",
+    "D8"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 8. Hukuk Dairesi",
+    "H8"
+   ],
+   [
+    "Ankara BAM 8. Ceza Dairesi",
+    "C8"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 8. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 8. Daire",
+    "AYIM"
+   ],
+   [
+    "8. HDY",
+    null
+   ],
+   [
+    "8. HDS",
+    null
+   ],
+   [
+    "8. H.D.si",
+    "H8"
+   ],
+   [
+    "8. CDE",
+    null
+   ],
+   [
+    "9. HD",
+    "H9"
+   ],
+   [
+    "9.HD",
+    "H9"
+   ],
+   [
+    "9 HD",
+    "H9"
+   ],
+   [
+    "9. H.D.",
+    "H9"
+   ],
+   [
+    "9.hd",
+    "H9"
+   ],
+   [
+    "9. Hukuk D.",
+    null
+   ],
+   [
+    "9. Hukuk Daireleri",
+    "H9"
+   ],
+   [
+    "9. CD",
+    "C9"
+   ],
+   [
+    "9. C.D.",
+    "C9"
+   ],
+   [
+    "9.cd",
+    "C9"
+   ],
+   [
+    "9. Ceza D.",
+    null
+   ],
+   [
+    "9 Daire",
+    "D9"
+   ],
+   [
+    "9.Daire",
+    "D9"
+   ],
+   [
+    "9. daire başkanlığı",
+    "D9"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 9. Hukuk Dairesi",
+    "H9"
+   ],
+   [
+    "Ankara BAM 9. Ceza Dairesi",
+    "C9"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 9. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 9. Daire",
+    "AYIM"
+   ],
+   [
+    "9. HDY",
+    null
+   ],
+   [
+    "9. HDS",
+    null
+   ],
+   [
+    "9. H.D.si",
+    "H9"
+   ],
+   [
+    "9. CDE",
+    null
+   ],
+   [
+    "10. HD",
+    "H10"
+   ],
+   [
+    "10.HD",
+    "H10"
+   ],
+   [
+    "10 HD",
+    "H10"
+   ],
+   [
+    "10. H.D.",
+    "H10"
+   ],
+   [
+    "10.hd",
+    "H10"
+   ],
+   [
+    "10. Hukuk D.",
+    null
+   ],
+   [
+    "10. Hukuk Daireleri",
+    "H10"
+   ],
+   [
+    "10. CD",
+    "C10"
+   ],
+   [
+    "10. C.D.",
+    "C10"
+   ],
+   [
+    "10.cd",
+    "C10"
+   ],
+   [
+    "10. Ceza D.",
+    null
+   ],
+   [
+    "10 Daire",
+    "D10"
+   ],
+   [
+    "10.Daire",
+    "D10"
+   ],
+   [
+    "10. daire başkanlığı",
+    "D10"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 10. Hukuk Dairesi",
+    "H10"
+   ],
+   [
+    "Ankara BAM 10. Ceza Dairesi",
+    "C10"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 10. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 10. Daire",
+    "AYIM"
+   ],
+   [
+    "10. HDY",
+    null
+   ],
+   [
+    "10. HDS",
+    null
+   ],
+   [
+    "10. H.D.si",
+    "H10"
+   ],
+   [
+    "10. CDE",
+    null
+   ],
+   [
+    "11. HD",
+    "H11"
+   ],
+   [
+    "11.HD",
+    "H11"
+   ],
+   [
+    "11 HD",
+    "H11"
+   ],
+   [
+    "11. H.D.",
+    "H11"
+   ],
+   [
+    "11.hd",
+    "H11"
+   ],
+   [
+    "11. Hukuk D.",
+    null
+   ],
+   [
+    "11. Hukuk Daireleri",
+    "H11"
+   ],
+   [
+    "11. CD",
+    "C11"
+   ],
+   [
+    "11. C.D.",
+    "C11"
+   ],
+   [
+    "11.cd",
+    "C11"
+   ],
+   [
+    "11. Ceza D.",
+    null
+   ],
+   [
+    "11 Daire",
+    "D11"
+   ],
+   [
+    "11.Daire",
+    "D11"
+   ],
+   [
+    "11. daire başkanlığı",
+    "D11"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 11. Hukuk Dairesi",
+    "H11"
+   ],
+   [
+    "Ankara BAM 11. Ceza Dairesi",
+    "C11"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 11. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 11. Daire",
+    "AYIM"
+   ],
+   [
+    "11. HDY",
+    null
+   ],
+   [
+    "11. HDS",
+    null
+   ],
+   [
+    "11. H.D.si",
+    "H11"
+   ],
+   [
+    "11. CDE",
+    null
+   ],
+   [
+    "12. HD",
+    "H12"
+   ],
+   [
+    "12.HD",
+    "H12"
+   ],
+   [
+    "12 HD",
+    "H12"
+   ],
+   [
+    "12. H.D.",
+    "H12"
+   ],
+   [
+    "12.hd",
+    "H12"
+   ],
+   [
+    "12. Hukuk D.",
+    null
+   ],
+   [
+    "12. Hukuk Daireleri",
+    "H12"
+   ],
+   [
+    "12. CD",
+    "C12"
+   ],
+   [
+    "12. C.D.",
+    "C12"
+   ],
+   [
+    "12.cd",
+    "C12"
+   ],
+   [
+    "12. Ceza D.",
+    null
+   ],
+   [
+    "12 Daire",
+    "D12"
+   ],
+   [
+    "12.Daire",
+    "D12"
+   ],
+   [
+    "12. daire başkanlığı",
+    "D12"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 12. Hukuk Dairesi",
+    "H12"
+   ],
+   [
+    "Ankara BAM 12. Ceza Dairesi",
+    "C12"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 12. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 12. Daire",
+    "AYIM"
+   ],
+   [
+    "12. HDY",
+    null
+   ],
+   [
+    "12. HDS",
+    null
+   ],
+   [
+    "12. H.D.si",
+    "H12"
+   ],
+   [
+    "12. CDE",
+    null
+   ],
+   [
+    "13. HD",
+    "H13"
+   ],
+   [
+    "13.HD",
+    "H13"
+   ],
+   [
+    "13 HD",
+    "H13"
+   ],
+   [
+    "13. H.D.",
+    "H13"
+   ],
+   [
+    "13.hd",
+    "H13"
+   ],
+   [
+    "13. Hukuk D.",
+    null
+   ],
+   [
+    "13. Hukuk Daireleri",
+    "H13"
+   ],
+   [
+    "13. CD",
+    "C13"
+   ],
+   [
+    "13. C.D.",
+    "C13"
+   ],
+   [
+    "13.cd",
+    "C13"
+   ],
+   [
+    "13. Ceza D.",
+    null
+   ],
+   [
+    "13 Daire",
+    "D13"
+   ],
+   [
+    "13.Daire",
+    "D13"
+   ],
+   [
+    "13. daire başkanlığı",
+    "D13"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 13. Hukuk Dairesi",
+    "H13"
+   ],
+   [
+    "Ankara BAM 13. Ceza Dairesi",
+    "C13"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 13. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 13. Daire",
+    "AYIM"
+   ],
+   [
+    "13. HDY",
+    null
+   ],
+   [
+    "13. HDS",
+    null
+   ],
+   [
+    "13. H.D.si",
+    "H13"
+   ],
+   [
+    "13. CDE",
+    null
+   ],
+   [
+    "14. HD",
+    "H14"
+   ],
+   [
+    "14.HD",
+    "H14"
+   ],
+   [
+    "14 HD",
+    "H14"
+   ],
+   [
+    "14. H.D.",
+    "H14"
+   ],
+   [
+    "14.hd",
+    "H14"
+   ],
+   [
+    "14. Hukuk D.",
+    null
+   ],
+   [
+    "14. Hukuk Daireleri",
+    "H14"
+   ],
+   [
+    "14. CD",
+    "C14"
+   ],
+   [
+    "14. C.D.",
+    "C14"
+   ],
+   [
+    "14.cd",
+    "C14"
+   ],
+   [
+    "14. Ceza D.",
+    null
+   ],
+   [
+    "14 Daire",
+    "D14"
+   ],
+   [
+    "14.Daire",
+    "D14"
+   ],
+   [
+    "14. daire başkanlığı",
+    "D14"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 14. Hukuk Dairesi",
+    "H14"
+   ],
+   [
+    "Ankara BAM 14. Ceza Dairesi",
+    "C14"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 14. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 14. Daire",
+    "AYIM"
+   ],
+   [
+    "14. HDY",
+    null
+   ],
+   [
+    "14. HDS",
+    null
+   ],
+   [
+    "14. H.D.si",
+    "H14"
+   ],
+   [
+    "14. CDE",
+    null
+   ],
+   [
+    "15. HD",
+    "H15"
+   ],
+   [
+    "15.HD",
+    "H15"
+   ],
+   [
+    "15 HD",
+    "H15"
+   ],
+   [
+    "15. H.D.",
+    "H15"
+   ],
+   [
+    "15.hd",
+    "H15"
+   ],
+   [
+    "15. Hukuk D.",
+    null
+   ],
+   [
+    "15. Hukuk Daireleri",
+    "H15"
+   ],
+   [
+    "15. CD",
+    "C15"
+   ],
+   [
+    "15. C.D.",
+    "C15"
+   ],
+   [
+    "15.cd",
+    "C15"
+   ],
+   [
+    "15. Ceza D.",
+    null
+   ],
+   [
+    "15 Daire",
+    "D15"
+   ],
+   [
+    "15.Daire",
+    "D15"
+   ],
+   [
+    "15. daire başkanlığı",
+    "D15"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 15. Hukuk Dairesi",
+    "H15"
+   ],
+   [
+    "Ankara BAM 15. Ceza Dairesi",
+    "C15"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 15. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 15. Daire",
+    "AYIM"
+   ],
+   [
+    "15. HDY",
+    null
+   ],
+   [
+    "15. HDS",
+    null
+   ],
+   [
+    "15. H.D.si",
+    "H15"
+   ],
+   [
+    "15. CDE",
+    null
+   ],
+   [
+    "16. HD",
+    "H16"
+   ],
+   [
+    "16.HD",
+    "H16"
+   ],
+   [
+    "16 HD",
+    "H16"
+   ],
+   [
+    "16. H.D.",
+    "H16"
+   ],
+   [
+    "16.hd",
+    "H16"
+   ],
+   [
+    "16. Hukuk D.",
+    null
+   ],
+   [
+    "16. Hukuk Daireleri",
+    "H16"
+   ],
+   [
+    "16. CD",
+    "C16"
+   ],
+   [
+    "16. C.D.",
+    "C16"
+   ],
+   [
+    "16.cd",
+    "C16"
+   ],
+   [
+    "16. Ceza D.",
+    null
+   ],
+   [
+    "16 Daire",
+    "D16"
+   ],
+   [
+    "16.Daire",
+    "D16"
+   ],
+   [
+    "16. daire başkanlığı",
+    "D16"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 16. Hukuk Dairesi",
+    "H16"
+   ],
+   [
+    "Ankara BAM 16. Ceza Dairesi",
+    "C16"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 16. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 16. Daire",
+    "AYIM"
+   ],
+   [
+    "16. HDY",
+    null
+   ],
+   [
+    "16. HDS",
+    null
+   ],
+   [
+    "16. H.D.si",
+    "H16"
+   ],
+   [
+    "16. CDE",
+    null
+   ],
+   [
+    "17. HD",
+    "H17"
+   ],
+   [
+    "17.HD",
+    "H17"
+   ],
+   [
+    "17 HD",
+    "H17"
+   ],
+   [
+    "17. H.D.",
+    "H17"
+   ],
+   [
+    "17.hd",
+    "H17"
+   ],
+   [
+    "17. Hukuk D.",
+    null
+   ],
+   [
+    "17. Hukuk Daireleri",
+    "H17"
+   ],
+   [
+    "17. CD",
+    "C17"
+   ],
+   [
+    "17. C.D.",
+    "C17"
+   ],
+   [
+    "17.cd",
+    "C17"
+   ],
+   [
+    "17. Ceza D.",
+    null
+   ],
+   [
+    "17 Daire",
+    "D17"
+   ],
+   [
+    "17.Daire",
+    "D17"
+   ],
+   [
+    "17. daire başkanlığı",
+    "D17"
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 17. Hukuk Dairesi",
+    "H17"
+   ],
+   [
+    "Ankara BAM 17. Ceza Dairesi",
+    "C17"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 17. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 17. Daire",
+    "AYIM"
+   ],
+   [
+    "17. HDY",
+    null
+   ],
+   [
+    "17. HDS",
+    null
+   ],
+   [
+    "17. H.D.si",
+    "H17"
+   ],
+   [
+    "17. CDE",
+    null
+   ],
+   [
+    "18. HD",
+    "H18"
+   ],
+   [
+    "18.HD",
+    "H18"
+   ],
+   [
+    "18 HD",
+    "H18"
+   ],
+   [
+    "18. H.D.",
+    "H18"
+   ],
+   [
+    "18.hd",
+    "H18"
+   ],
+   [
+    "18. Hukuk D.",
+    null
+   ],
+   [
+    "18. Hukuk Daireleri",
+    "H18"
+   ],
+   [
+    "18. CD",
+    "C18"
+   ],
+   [
+    "18. C.D.",
+    "C18"
+   ],
+   [
+    "18.cd",
+    "C18"
+   ],
+   [
+    "18. Ceza D.",
+    null
+   ],
+   [
+    "18. Daire",
+    null
+   ],
+   [
+    "18 Daire",
+    null
+   ],
+   [
+    "18.Daire",
+    null
+   ],
+   [
+    "18. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 18. Hukuk Dairesi",
+    "H18"
+   ],
+   [
+    "Ankara BAM 18. Ceza Dairesi",
+    "C18"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 18. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 18. Daire",
+    "AYIM"
+   ],
+   [
+    "18. HDY",
+    null
+   ],
+   [
+    "18. HDS",
+    null
+   ],
+   [
+    "18. H.D.si",
+    "H18"
+   ],
+   [
+    "18. CDE",
+    null
+   ],
+   [
+    "19. HD",
+    "H19"
+   ],
+   [
+    "19.HD",
+    "H19"
+   ],
+   [
+    "19 HD",
+    "H19"
+   ],
+   [
+    "19. H.D.",
+    "H19"
+   ],
+   [
+    "19.hd",
+    "H19"
+   ],
+   [
+    "19. Hukuk D.",
+    null
+   ],
+   [
+    "19. Hukuk Daireleri",
+    "H19"
+   ],
+   [
+    "19. CD",
+    "C19"
+   ],
+   [
+    "19. C.D.",
+    "C19"
+   ],
+   [
+    "19.cd",
+    "C19"
+   ],
+   [
+    "19. Ceza D.",
+    null
+   ],
+   [
+    "19. Daire",
+    null
+   ],
+   [
+    "19 Daire",
+    null
+   ],
+   [
+    "19.Daire",
+    null
+   ],
+   [
+    "19. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 19. Hukuk Dairesi",
+    "H19"
+   ],
+   [
+    "Ankara BAM 19. Ceza Dairesi",
+    "C19"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 19. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 19. Daire",
+    "AYIM"
+   ],
+   [
+    "19. HDY",
+    null
+   ],
+   [
+    "19. HDS",
+    null
+   ],
+   [
+    "19. H.D.si",
+    "H19"
+   ],
+   [
+    "19. CDE",
+    null
+   ],
+   [
+    "20. HD",
+    "H20"
+   ],
+   [
+    "20.HD",
+    "H20"
+   ],
+   [
+    "20 HD",
+    "H20"
+   ],
+   [
+    "20. H.D.",
+    "H20"
+   ],
+   [
+    "20.hd",
+    "H20"
+   ],
+   [
+    "20. Hukuk D.",
+    null
+   ],
+   [
+    "20. Hukuk Daireleri",
+    "H20"
+   ],
+   [
+    "20. CD",
+    "C20"
+   ],
+   [
+    "20. C.D.",
+    "C20"
+   ],
+   [
+    "20.cd",
+    "C20"
+   ],
+   [
+    "20. Ceza D.",
+    null
+   ],
+   [
+    "20. Daire",
+    null
+   ],
+   [
+    "20 Daire",
+    null
+   ],
+   [
+    "20.Daire",
+    null
+   ],
+   [
+    "20. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 20. Hukuk Dairesi",
+    "H20"
+   ],
+   [
+    "Ankara BAM 20. Ceza Dairesi",
+    "C20"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 20. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 20. Daire",
+    "AYIM"
+   ],
+   [
+    "20. HDY",
+    null
+   ],
+   [
+    "20. HDS",
+    null
+   ],
+   [
+    "20. H.D.si",
+    "H20"
+   ],
+   [
+    "20. CDE",
+    null
+   ],
+   [
+    "21. HD",
+    "H21"
+   ],
+   [
+    "21.HD",
+    "H21"
+   ],
+   [
+    "21 HD",
+    "H21"
+   ],
+   [
+    "21. H.D.",
+    "H21"
+   ],
+   [
+    "21.hd",
+    "H21"
+   ],
+   [
+    "21. Hukuk D.",
+    null
+   ],
+   [
+    "21. Hukuk Daireleri",
+    "H21"
+   ],
+   [
+    "21. CD",
+    "C21"
+   ],
+   [
+    "21. C.D.",
+    "C21"
+   ],
+   [
+    "21.cd",
+    "C21"
+   ],
+   [
+    "21. Ceza D.",
+    null
+   ],
+   [
+    "21. Daire",
+    null
+   ],
+   [
+    "21 Daire",
+    null
+   ],
+   [
+    "21.Daire",
+    null
+   ],
+   [
+    "21. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 21. Hukuk Dairesi",
+    "H21"
+   ],
+   [
+    "Ankara BAM 21. Ceza Dairesi",
+    "C21"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 21. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 21. Daire",
+    "AYIM"
+   ],
+   [
+    "21. HDY",
+    null
+   ],
+   [
+    "21. HDS",
+    null
+   ],
+   [
+    "21. H.D.si",
+    "H21"
+   ],
+   [
+    "21. CDE",
+    null
+   ],
+   [
+    "22. HD",
+    "H22"
+   ],
+   [
+    "22.HD",
+    "H22"
+   ],
+   [
+    "22 HD",
+    "H22"
+   ],
+   [
+    "22. H.D.",
+    "H22"
+   ],
+   [
+    "22.hd",
+    "H22"
+   ],
+   [
+    "22. Hukuk D.",
+    null
+   ],
+   [
+    "22. Hukuk Daireleri",
+    "H22"
+   ],
+   [
+    "22. CD",
+    "C22"
+   ],
+   [
+    "22. C.D.",
+    "C22"
+   ],
+   [
+    "22.cd",
+    "C22"
+   ],
+   [
+    "22. Ceza D.",
+    null
+   ],
+   [
+    "22. Daire",
+    null
+   ],
+   [
+    "22 Daire",
+    null
+   ],
+   [
+    "22.Daire",
+    null
+   ],
+   [
+    "22. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 22. Hukuk Dairesi",
+    "H22"
+   ],
+   [
+    "Ankara BAM 22. Ceza Dairesi",
+    "C22"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 22. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 22. Daire",
+    "AYIM"
+   ],
+   [
+    "22. HDY",
+    null
+   ],
+   [
+    "22. HDS",
+    null
+   ],
+   [
+    "22. H.D.si",
+    "H22"
+   ],
+   [
+    "22. CDE",
+    null
+   ],
+   [
+    "23. HD",
+    "H23"
+   ],
+   [
+    "23.HD",
+    "H23"
+   ],
+   [
+    "23 HD",
+    "H23"
+   ],
+   [
+    "23. H.D.",
+    "H23"
+   ],
+   [
+    "23.hd",
+    "H23"
+   ],
+   [
+    "23. Hukuk D.",
+    null
+   ],
+   [
+    "23. Hukuk Daireleri",
+    "H23"
+   ],
+   [
+    "23. CD",
+    "C23"
+   ],
+   [
+    "23. C.D.",
+    "C23"
+   ],
+   [
+    "23.cd",
+    "C23"
+   ],
+   [
+    "23. Ceza D.",
+    null
+   ],
+   [
+    "23. Daire",
+    null
+   ],
+   [
+    "23 Daire",
+    null
+   ],
+   [
+    "23.Daire",
+    null
+   ],
+   [
+    "23. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 23. Hukuk Dairesi",
+    "H23"
+   ],
+   [
+    "Ankara BAM 23. Ceza Dairesi",
+    "C23"
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 23. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 23. Daire",
+    "AYIM"
+   ],
+   [
+    "23. HDY",
+    null
+   ],
+   [
+    "23. HDS",
+    null
+   ],
+   [
+    "23. H.D.si",
+    "H23"
+   ],
+   [
+    "23. CDE",
+    null
+   ],
+   [
+    "24. HD",
+    null
+   ],
+   [
+    "24.HD",
+    null
+   ],
+   [
+    "24 HD",
+    null
+   ],
+   [
+    "24. H.D.",
+    null
+   ],
+   [
+    "24.hd",
+    null
+   ],
+   [
+    "24. Hukuk D.",
+    null
+   ],
+   [
+    "24. Hukuk Daireleri",
+    null
+   ],
+   [
+    "24. CD",
+    null
+   ],
+   [
+    "24. C.D.",
+    null
+   ],
+   [
+    "24.cd",
+    null
+   ],
+   [
+    "24. Ceza D.",
+    null
+   ],
+   [
+    "24. Daire",
+    null
+   ],
+   [
+    "24 Daire",
+    null
+   ],
+   [
+    "24.Daire",
+    null
+   ],
+   [
+    "24. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 24. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 24. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 24. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 24. Daire",
+    "AYIM"
+   ],
+   [
+    "24. HDY",
+    null
+   ],
+   [
+    "24. HDS",
+    null
+   ],
+   [
+    "24. H.D.si",
+    null
+   ],
+   [
+    "24. CDE",
+    null
+   ],
+   [
+    "25. HD",
+    null
+   ],
+   [
+    "25.HD",
+    null
+   ],
+   [
+    "25 HD",
+    null
+   ],
+   [
+    "25. H.D.",
+    null
+   ],
+   [
+    "25.hd",
+    null
+   ],
+   [
+    "25. Hukuk D.",
+    null
+   ],
+   [
+    "25. Hukuk Daireleri",
+    null
+   ],
+   [
+    "25. CD",
+    null
+   ],
+   [
+    "25. C.D.",
+    null
+   ],
+   [
+    "25.cd",
+    null
+   ],
+   [
+    "25. Ceza D.",
+    null
+   ],
+   [
+    "25. Daire",
+    null
+   ],
+   [
+    "25 Daire",
+    null
+   ],
+   [
+    "25.Daire",
+    null
+   ],
+   [
+    "25. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 25. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 25. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 25. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 25. Daire",
+    "AYIM"
+   ],
+   [
+    "25. HDY",
+    null
+   ],
+   [
+    "25. HDS",
+    null
+   ],
+   [
+    "25. H.D.si",
+    null
+   ],
+   [
+    "25. CDE",
+    null
+   ],
+   [
+    "26. HD",
+    null
+   ],
+   [
+    "26.HD",
+    null
+   ],
+   [
+    "26 HD",
+    null
+   ],
+   [
+    "26. H.D.",
+    null
+   ],
+   [
+    "26.hd",
+    null
+   ],
+   [
+    "26. Hukuk D.",
+    null
+   ],
+   [
+    "26. Hukuk Daireleri",
+    null
+   ],
+   [
+    "26. CD",
+    null
+   ],
+   [
+    "26. C.D.",
+    null
+   ],
+   [
+    "26.cd",
+    null
+   ],
+   [
+    "26. Ceza D.",
+    null
+   ],
+   [
+    "26. Daire",
+    null
+   ],
+   [
+    "26 Daire",
+    null
+   ],
+   [
+    "26.Daire",
+    null
+   ],
+   [
+    "26. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 26. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 26. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 26. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 26. Daire",
+    "AYIM"
+   ],
+   [
+    "26. HDY",
+    null
+   ],
+   [
+    "26. HDS",
+    null
+   ],
+   [
+    "26. H.D.si",
+    null
+   ],
+   [
+    "26. CDE",
+    null
+   ],
+   [
+    "27. HD",
+    null
+   ],
+   [
+    "27.HD",
+    null
+   ],
+   [
+    "27 HD",
+    null
+   ],
+   [
+    "27. H.D.",
+    null
+   ],
+   [
+    "27.hd",
+    null
+   ],
+   [
+    "27. Hukuk D.",
+    null
+   ],
+   [
+    "27. Hukuk Daireleri",
+    null
+   ],
+   [
+    "27. CD",
+    null
+   ],
+   [
+    "27. C.D.",
+    null
+   ],
+   [
+    "27.cd",
+    null
+   ],
+   [
+    "27. Ceza D.",
+    null
+   ],
+   [
+    "27. Daire",
+    null
+   ],
+   [
+    "27 Daire",
+    null
+   ],
+   [
+    "27.Daire",
+    null
+   ],
+   [
+    "27. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 27. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 27. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 27. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 27. Daire",
+    "AYIM"
+   ],
+   [
+    "27. HDY",
+    null
+   ],
+   [
+    "27. HDS",
+    null
+   ],
+   [
+    "27. H.D.si",
+    null
+   ],
+   [
+    "27. CDE",
+    null
+   ],
+   [
+    "28. HD",
+    null
+   ],
+   [
+    "28.HD",
+    null
+   ],
+   [
+    "28 HD",
+    null
+   ],
+   [
+    "28. H.D.",
+    null
+   ],
+   [
+    "28.hd",
+    null
+   ],
+   [
+    "28. Hukuk D.",
+    null
+   ],
+   [
+    "28. Hukuk Daireleri",
+    null
+   ],
+   [
+    "28. CD",
+    null
+   ],
+   [
+    "28. C.D.",
+    null
+   ],
+   [
+    "28.cd",
+    null
+   ],
+   [
+    "28. Ceza D.",
+    null
+   ],
+   [
+    "28. Daire",
+    null
+   ],
+   [
+    "28 Daire",
+    null
+   ],
+   [
+    "28.Daire",
+    null
+   ],
+   [
+    "28. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 28. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 28. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 28. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 28. Daire",
+    "AYIM"
+   ],
+   [
+    "28. HDY",
+    null
+   ],
+   [
+    "28. HDS",
+    null
+   ],
+   [
+    "28. H.D.si",
+    null
+   ],
+   [
+    "28. CDE",
+    null
+   ],
+   [
+    "29. HD",
+    null
+   ],
+   [
+    "29.HD",
+    null
+   ],
+   [
+    "29 HD",
+    null
+   ],
+   [
+    "29. H.D.",
+    null
+   ],
+   [
+    "29.hd",
+    null
+   ],
+   [
+    "29. Hukuk D.",
+    null
+   ],
+   [
+    "29. Hukuk Daireleri",
+    null
+   ],
+   [
+    "29. CD",
+    null
+   ],
+   [
+    "29. C.D.",
+    null
+   ],
+   [
+    "29.cd",
+    null
+   ],
+   [
+    "29. Ceza D.",
+    null
+   ],
+   [
+    "29. Daire",
+    null
+   ],
+   [
+    "29 Daire",
+    null
+   ],
+   [
+    "29.Daire",
+    null
+   ],
+   [
+    "29. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 29. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 29. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 29. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 29. Daire",
+    "AYIM"
+   ],
+   [
+    "29. HDY",
+    null
+   ],
+   [
+    "29. HDS",
+    null
+   ],
+   [
+    "29. H.D.si",
+    null
+   ],
+   [
+    "29. CDE",
+    null
+   ],
+   [
+    "30. HD",
+    null
+   ],
+   [
+    "30.HD",
+    null
+   ],
+   [
+    "30 HD",
+    null
+   ],
+   [
+    "30. H.D.",
+    null
+   ],
+   [
+    "30.hd",
+    null
+   ],
+   [
+    "30. Hukuk D.",
+    null
+   ],
+   [
+    "30. Hukuk Daireleri",
+    null
+   ],
+   [
+    "30. CD",
+    null
+   ],
+   [
+    "30. C.D.",
+    null
+   ],
+   [
+    "30.cd",
+    null
+   ],
+   [
+    "30. Ceza D.",
+    null
+   ],
+   [
+    "30. Daire",
+    null
+   ],
+   [
+    "30 Daire",
+    null
+   ],
+   [
+    "30.Daire",
+    null
+   ],
+   [
+    "30. daire başkanlığı",
+    null
+   ],
+   [
+    "İstanbul Bölge Adliye Mahkemesi 30. Hukuk Dairesi",
+    null
+   ],
+   [
+    "Ankara BAM 30. Ceza Dairesi",
+    null
+   ],
+   [
+    "İzmir Bölge İdare Mahkemesi 30. İdari Dava Dairesi",
+    null
+   ],
+   [
+    "Askeri Yüksek İdare Mahkemesi 30. Daire",
+    "AYIM"
+   ],
+   [
+    "30. HDY",
+    null
+   ],
+   [
+    "30. HDS",
+    null
+   ],
+   [
+    "30. H.D.si",
+    null
+   ],
+   [
+    "30. CDE",
+    null
+   ],
+   [
+    "Yargıtay HGK",
+    "HGK"
+   ],
+   [
+    "HGK kararı",
+    "HGK"
+   ],
+   [
+    "Hgk",
+    "HGK"
+   ],
+   [
+    "Büyük Gen. Kur.",
+    "DBGK"
+   ],
+   [
+    "Danıştay İdari Dava Daireleri Kurulu",
+    "IDDK"
+   ],
+   [
+    "İDDK",
+    "IDDK"
+   ],
+   [
+    "İçtihadı Birleştirme",
+    null
+   ],
+   [
+    "Yargıtay İçtihatları Birleştirme Büyük Genel Kurulu",
+    "BGK"
+   ],
+   [
+    "AYİM 1. Daire",
+    "AYIM1"
+   ],
+   [
+    "ayım",
+    "AYIM"
+   ],
+   [
+    "HGK/CGK",
+    "HGK"
+   ],
+   [
+    "CGK-HGK",
+    "CGK"
+   ],
+   [
+    "11. Hukuk Dairesi 3. Daire",
+    "H11"
+   ],
+   [
+    "3. Daire 11. Hukuk Dairesi",
+    "H11"
+   ],
+   [
+    "Hukuk Genel Kurulu 2. Ceza Dairesi",
+    "HGK"
+   ],
+   [
+    "11. HDHGK",
+    null
+   ],
+   [
+    "Yargıtay 11.HD.",
+    "H11"
+   ],
+   [
+    "11 . HD",
+    "H11"
+   ],
+   [
+    "11 .Hukuk Dairesi",
+    "H11"
+   ],
+   [
+    "ON BİRİNCİ HUKUK DAİRESİ",
+    null
+   ],
+   [
+    "11. HUKUK DAİRESİ",
+    "H11"
+   ],
+   [
+    "11. Hukuk Dairesi (kapatıldı)",
+    "H11"
+   ]
+  ],
+  "court_types_for_birim": [
+   [
+    "H1",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H2",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H3",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H4",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H5",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H6",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H7",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H8",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H9",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H10",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H11",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H12",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H13",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H14",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H15",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H16",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H17",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H18",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H19",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H20",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H21",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H22",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "H23",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C1",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C2",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C3",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C4",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C5",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C6",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C7",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C8",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C9",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C10",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C11",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C12",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C13",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C14",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C15",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C16",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C17",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C18",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C19",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C20",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C21",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C22",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "C23",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "D1",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D2",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D3",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D4",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D5",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D6",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D7",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D8",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D9",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D10",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D11",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D12",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D13",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D14",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D15",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D16",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "D17",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "HGK",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "CGK",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "BGK",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "HBK",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "CBK",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "DBGK",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "IDDK",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "VDDK",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "IBK",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "IIK",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "DBK",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "AYIM",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "AYIMDK",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "AYIMB",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "AYIM1",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "AYIM2",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "AYIM3",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    "",
+    []
+   ],
+   [
+    "ALL",
+    []
+   ],
+   [
+    "XYZ",
+    []
+   ],
+   [
+    "H",
+    []
+   ],
+   [
+    "D",
+    []
+   ],
+   [
+    "X1",
+    []
+   ],
+   [
+    "H99",
+    [
+     "YARGITAYKARARI"
+    ]
+   ],
+   [
+    "AYIMX",
+    [
+     "DANISTAYKARAR"
+    ]
+   ],
+   [
+    null,
+    []
+   ]
+  ],
+  "birim_full_name": [
+   [
+    "H1",
+    "1. Hukuk Dairesi"
+   ],
+   [
+    "H2",
+    "2. Hukuk Dairesi"
+   ],
+   [
+    "H3",
+    "3. Hukuk Dairesi"
+   ],
+   [
+    "H4",
+    "4. Hukuk Dairesi"
+   ],
+   [
+    "H5",
+    "5. Hukuk Dairesi"
+   ],
+   [
+    "H6",
+    "6. Hukuk Dairesi"
+   ],
+   [
+    "H7",
+    "7. Hukuk Dairesi"
+   ],
+   [
+    "H8",
+    "8. Hukuk Dairesi"
+   ],
+   [
+    "H9",
+    "9. Hukuk Dairesi"
+   ],
+   [
+    "H10",
+    "10. Hukuk Dairesi"
+   ],
+   [
+    "H11",
+    "11. Hukuk Dairesi"
+   ],
+   [
+    "H12",
+    "12. Hukuk Dairesi"
+   ],
+   [
+    "H13",
+    "13. Hukuk Dairesi"
+   ],
+   [
+    "H14",
+    "14. Hukuk Dairesi"
+   ],
+   [
+    "H15",
+    "15. Hukuk Dairesi"
+   ],
+   [
+    "H16",
+    "16. Hukuk Dairesi"
+   ],
+   [
+    "H17",
+    "17. Hukuk Dairesi"
+   ],
+   [
+    "H18",
+    "18. Hukuk Dairesi"
+   ],
+   [
+    "H19",
+    "19. Hukuk Dairesi"
+   ],
+   [
+    "H20",
+    "20. Hukuk Dairesi"
+   ],
+   [
+    "H21",
+    "21. Hukuk Dairesi"
+   ],
+   [
+    "H22",
+    "22. Hukuk Dairesi"
+   ],
+   [
+    "H23",
+    "23. Hukuk Dairesi"
+   ],
+   [
+    "C1",
+    "1. Ceza Dairesi"
+   ],
+   [
+    "C2",
+    "2. Ceza Dairesi"
+   ],
+   [
+    "C3",
+    "3. Ceza Dairesi"
+   ],
+   [
+    "C4",
+    "4. Ceza Dairesi"
+   ],
+   [
+    "C5",
+    "5. Ceza Dairesi"
+   ],
+   [
+    "C6",
+    "6. Ceza Dairesi"
+   ],
+   [
+    "C7",
+    "7. Ceza Dairesi"
+   ],
+   [
+    "C8",
+    "8. Ceza Dairesi"
+   ],
+   [
+    "C9",
+    "9. Ceza Dairesi"
+   ],
+   [
+    "C10",
+    "10. Ceza Dairesi"
+   ],
+   [
+    "C11",
+    "11. Ceza Dairesi"
+   ],
+   [
+    "C12",
+    "12. Ceza Dairesi"
+   ],
+   [
+    "C13",
+    "13. Ceza Dairesi"
+   ],
+   [
+    "C14",
+    "14. Ceza Dairesi"
+   ],
+   [
+    "C15",
+    "15. Ceza Dairesi"
+   ],
+   [
+    "C16",
+    "16. Ceza Dairesi"
+   ],
+   [
+    "C17",
+    "17. Ceza Dairesi"
+   ],
+   [
+    "C18",
+    "18. Ceza Dairesi"
+   ],
+   [
+    "C19",
+    "19. Ceza Dairesi"
+   ],
+   [
+    "C20",
+    "20. Ceza Dairesi"
+   ],
+   [
+    "C21",
+    "21. Ceza Dairesi"
+   ],
+   [
+    "C22",
+    "22. Ceza Dairesi"
+   ],
+   [
+    "C23",
+    "23. Ceza Dairesi"
+   ],
+   [
+    "D1",
+    "1. Daire"
+   ],
+   [
+    "D2",
+    "2. Daire"
+   ],
+   [
+    "D3",
+    "3. Daire"
+   ],
+   [
+    "D4",
+    "4. Daire"
+   ],
+   [
+    "D5",
+    "5. Daire"
+   ],
+   [
+    "D6",
+    "6. Daire"
+   ],
+   [
+    "D7",
+    "7. Daire"
+   ],
+   [
+    "D8",
+    "8. Daire"
+   ],
+   [
+    "D9",
+    "9. Daire"
+   ],
+   [
+    "D10",
+    "10. Daire"
+   ],
+   [
+    "D11",
+    "11. Daire"
+   ],
+   [
+    "D12",
+    "12. Daire"
+   ],
+   [
+    "D13",
+    "13. Daire"
+   ],
+   [
+    "D14",
+    "14. Daire"
+   ],
+   [
+    "D15",
+    "15. Daire"
+   ],
+   [
+    "D16",
+    "16. Daire"
+   ],
+   [
+    "D17",
+    "17. Daire"
+   ],
+   [
+    "HGK",
+    "Hukuk Genel Kurulu"
+   ],
+   [
+    "CGK",
+    "Ceza Genel Kurulu"
+   ],
+   [
+    "BGK",
+    "Büyük Genel Kurulu"
+   ],
+   [
+    "HBK",
+    "Hukuk Daireleri Başkanlar Kurulu"
+   ],
+   [
+    "CBK",
+    "Ceza Daireleri Başkanlar Kurulu"
+   ],
+   [
+    "DBGK",
+    "Büyük Gen.Kur."
+   ],
+   [
+    "IDDK",
+    "İdare Dava Daireleri Kurulu"
+   ],
+   [
+    "VDDK",
+    "Vergi Dava Daireleri Kurulu"
+   ],
+   [
+    "IBK",
+    "İçtihatları Birleştirme Kurulu"
+   ],
+   [
+    "IIK",
+    "İdari İşler Kurulu"
+   ],
+   [
+    "DBK",
+    "Başkanlar Kurulu"
+   ],
+   [
+    "AYIM",
+    "Askeri Yüksek İdare Mahkemesi"
+   ],
+   [
+    "AYIMDK",
+    "Askeri Yüksek İdare Mahkemesi Daireler Kurulu"
+   ],
+   [
+    "AYIMB",
+    "Askeri Yüksek İdare Mahkemesi Başsavcılığı"
+   ],
+   [
+    "AYIM1",
+    "Askeri Yüksek İdare Mahkemesi 1. Daire"
+   ],
+   [
+    "AYIM2",
+    "Askeri Yüksek İdare Mahkemesi 2. Daire"
+   ],
+   [
+    "AYIM3",
+    "Askeri Yüksek İdare Mahkemesi 3. Daire"
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "ALL",
+    ""
+   ],
+   [
+    "XYZ",
+    "XYZ"
+   ],
+   [
+    "H",
+    "H"
+   ],
+   [
+    "D",
+    "D"
+   ],
+   [
+    "X1",
+    "X1"
+   ],
+   [
+    "H99",
+    "H99"
+   ],
+   [
+    "AYIMX",
+    "AYIMX"
+   ],
+   [
+    null,
+    ""
+   ]
+  ]
+ },
+ "kova": {
+  "tek_jeton": [
+   [
+    "alindi",
+    0.0
+   ],
+   [
+    "uyku",
+    4.0
+   ],
+   [
+    "alindi",
+    4.0
+   ],
+   [
+    "uyku",
+    4.0
+   ],
+   [
+    "alindi",
+    8.0
+   ],
+   [
+    "durum",
+    1.0,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "red",
+    4.0,
+    "yerel",
+    "rate limited (yerel); retry_after=4.0s"
+   ],
+   [
+    "red",
+    4.0,
+    "yerel",
+    "rate limited (yerel); retry_after=4.0s"
+   ],
+   [
+    "durum",
+    1.0,
+    0.31,
+    0.0,
+    false
+   ],
+   [
+    "uyku",
+    2.75
+   ],
+   [
+    "alindi",
+    12.0
+   ]
+  ],
+  "uc_jeton_patlama": [
+   [
+    "durum",
+    3.0,
+    3.0,
+    0.0,
+    false
+   ],
+   [
+    "alindi",
+    0.0
+   ],
+   [
+    "alindi",
+    0.0
+   ],
+   [
+    "alindi",
+    0.0
+   ],
+   [
+    "durum",
+    3.0,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "uyku",
+    0.5
+   ],
+   [
+    "alindi",
+    0.5
+   ],
+   [
+    "red",
+    0.5,
+    "yerel",
+    "rate limited (yerel); retry_after=0.5s"
+   ],
+   [
+    "durum",
+    3.0,
+    1.5,
+    0.0,
+    false
+   ],
+   [
+    "alindi",
+    1.25
+   ],
+   [
+    "red",
+    0.25,
+    "yerel",
+    "rate limited (yerel); retry_after=0.2s"
+   ],
+   [
+    "uyku",
+    0.25
+   ],
+   [
+    "alindi",
+    1.5
+   ],
+   [
+    "durum",
+    3.0,
+    3.0,
+    0.0,
+    false
+   ]
+  ],
+  "ceza_alt_ust_sinir": [
+   [
+    "ceza",
+    0.0
+   ],
+   [
+    "durum",
+    1.0,
+    0.0,
+    1.5,
+    true
+   ],
+   [
+    "red",
+    1.5,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=1.5s"
+   ],
+   [
+    "red",
+    1.5,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=1.5s"
+   ],
+   [
+    "uyku",
+    1.5
+   ],
+   [
+    "uyku",
+    2.5
+   ],
+   [
+    "alindi",
+    4.0
+   ],
+   [
+    "ceza",
+    4.0
+   ],
+   [
+    "red",
+    30.5,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=30.5s"
+   ],
+   [
+    "ceza",
+    4.0
+   ],
+   [
+    "durum",
+    1.0,
+    0.0,
+    60.5,
+    true
+   ],
+   [
+    "red",
+    60.5,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=60.5s"
+   ],
+   [
+    "uyku",
+    60.5
+   ],
+   [
+    "alindi",
+    64.5
+   ],
+   [
+    "uyku",
+    4.0
+   ],
+   [
+    "alindi",
+    68.5
+   ],
+   [
+    "durum",
+    1.0,
+    0.0,
+    0.0,
+    true
+   ]
+  ],
+  "ceza_sonrasi_dolu": [
+   [
+    "alindi",
+    0.0
+   ],
+   [
+    "alindi",
+    0.0
+   ],
+   [
+    "ceza",
+    0.0
+   ],
+   [
+    "durum",
+    2.0,
+    2.0,
+    0.2,
+    true
+   ],
+   [
+    "red",
+    0.25,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=0.2s"
+   ],
+   [
+    "red",
+    0.25,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=0.2s"
+   ],
+   [
+    "uyku",
+    0.25
+   ],
+   [
+    "alindi",
+    5.5
+   ],
+   [
+    "alindi",
+    5.5
+   ]
+  ],
+  "dondur": [
+   [
+    "red",
+    120.0,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=120.0s"
+   ],
+   [
+    "durum",
+    1.0,
+    0.0,
+    120.0,
+    false
+   ],
+   [
+    "uyku",
+    120.0
+   ],
+   [
+    "alindi",
+    120.0
+   ],
+   [
+    "red",
+    0.5,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=0.5s"
+   ],
+   [
+    "uyku",
+    0.5
+   ],
+   [
+    "uyku",
+    3.5
+   ],
+   [
+    "alindi",
+    124.0
+   ]
+  ],
+  "ceza_ve_dondur": [
+   [
+    "ceza",
+    0.0
+   ],
+   [
+    "red",
+    3.0,
+    "upstream-429",
+    "rate limited (upstream-429); retry_after=3.0s"
+   ],
+   [
+    "uyku",
+    2.0
+   ],
+   [
+    "alindi",
+    3.0
+   ],
+   [
+    "uyku",
+    2.0
+   ],
+   [
+    "alindi",
+    5.0
+   ],
+   [
+    "durum",
+    1.0,
+    0.0,
+    0.0,
+    true
+   ]
+  ]
+ },
+ "bedesten": {
+  "govdeler": [
+   [
+    "POST",
+    "/emsal-karar/searchDocuments",
+    {
+     "data": {
+      "pageSize": 10,
+      "pageNumber": 1,
+      "itemTypeList": [
+       "YARGITAYKARARI"
+      ],
+      "phrase": "kira",
+      "kararTarihiStart": null,
+      "kararTarihiEnd": null,
+      "sortFields": [
+       "KARAR_TARIHI"
+      ],
+      "sortDirection": "desc"
+     },
+     "applicationName": "UyapMevzuat",
+     "paging": true
+    }
+   ],
+   [
+    "POST",
+    "/emsal-karar/searchDocuments",
+    {
+     "data": {
+      "pageSize": 10,
+      "pageNumber": 3,
+      "itemTypeList": [
+       "YARGITAYKARARI",
+       "DANISTAYKARAR"
+      ],
+      "phrase": "\"muris muvazaasi\"",
+      "kararTarihiStart": null,
+      "kararTarihiEnd": null,
+      "sortFields": [
+       "KARAR_TARIHI"
+      ],
+      "sortDirection": "desc",
+      "birimAdi": "11. Hukuk Dairesi"
+     },
+     "applicationName": "UyapMevzuat",
+     "paging": true
+    }
+   ],
+   [
+    "POST",
+    "/emsal-karar/searchDocuments",
+    {
+     "data": {
+      "pageSize": 10,
+      "pageNumber": 1,
+      "itemTypeList": [
+       "ISTINAFHUKUK"
+      ],
+      "phrase": "x",
+      "kararTarihiStart": "2021-01-01T00:00:00.000Z",
+      "kararTarihiEnd": "2021-12-31T23:59:59.999Z",
+      "sortFields": [
+       "KARAR_TARIHI"
+      ],
+      "sortDirection": "desc"
+     },
+     "applicationName": "UyapMevzuat",
+     "paging": true
+    }
+   ],
+   [
+    "POST",
+    "/emsal-karar/searchDocuments",
+    {
+     "data": {
+      "pageSize": 10,
+      "pageNumber": 1,
+      "itemTypeList": [],
+      "phrase": "y",
+      "kararTarihiStart": null,
+      "kararTarihiEnd": null,
+      "sortFields": [
+       "KARAR_TARIHI"
+      ],
+      "sortDirection": "desc"
+     },
+     "applicationName": "UyapMevzuat",
+     "paging": true
+    }
+   ],
+   [
+    "POST",
+    "/emsal-karar/getDocumentContent",
+    {
+     "data": {
+      "documentId": "100001"
+     },
+     "applicationName": "UyapMevzuat"
+    }
+   ]
+  ],
+  "basliklar": [
+   {
+    "accept": "*/*",
+    "accept-language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+    "content-type": "application/json; charset=utf-8",
+    "adaletapplicationname": "UyapMevzuat",
+    "origin": "https://mevzuat.adalet.gov.tr",
+    "referer": "https://mevzuat.adalet.gov.tr/"
+   },
+   {
+    "accept": "*/*",
+    "accept-language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+    "content-type": "application/json; charset=utf-8",
+    "adaletapplicationname": "UyapMevzuat",
+    "origin": "https://mevzuat.adalet.gov.tr",
+    "referer": "https://mevzuat.adalet.gov.tr/"
+   },
+   {
+    "accept": "*/*",
+    "accept-language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+    "content-type": "application/json; charset=utf-8",
+    "adaletapplicationname": "UyapMevzuat",
+    "origin": "https://mevzuat.adalet.gov.tr",
+    "referer": "https://mevzuat.adalet.gov.tr/"
+   },
+   {
+    "accept": "*/*",
+    "accept-language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+    "content-type": "application/json; charset=utf-8",
+    "adaletapplicationname": "UyapMevzuat",
+    "origin": "https://mevzuat.adalet.gov.tr",
+    "referer": "https://mevzuat.adalet.gov.tr/"
+   },
+   {
+    "accept": "*/*",
+    "accept-language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+    "content-type": "application/json; charset=utf-8",
+    "adaletapplicationname": "UyapMevzuat",
+    "origin": "https://mevzuat.adalet.gov.tr",
+    "referer": "https://mevzuat.adalet.gov.tr/"
+   }
+  ],
+  "sayfalar": [
+   {
+    "kararlar": [
+     {
+      "doc_id": "100001",
+      "item_type": "YARGITAYKARARI",
+      "birim_adi": "11. Hukuk Dairesi",
+      "birim_kodu": "H11",
+      "esas_no": "2021/35162",
+      "karar_no": "2021/9017",
+      "karar_tarihi": "2021-10-05",
+      "karar_tarihi_str": "05.10.2021",
+      "karar_turu": "Bozma",
+      "kesinlesme": "Kesinlesti"
+     },
+     {
+      "doc_id": "100002",
+      "item_type": "DANISTAYKARAR",
+      "birim_adi": "8. Daire",
+      "birim_kodu": "D8",
+      "esas_no": "2020/12",
+      "karar_no": "",
+      "karar_tarihi": "2020-02-01",
+      "karar_tarihi_str": "01.02.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100003",
+      "item_type": "",
+      "birim_adi": "",
+      "birim_kodu": null,
+      "esas_no": "",
+      "karar_no": "",
+      "karar_tarihi": null,
+      "karar_tarihi_str": "",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100004",
+      "item_type": "ISTINAFHUKUK",
+      "birim_adi": "İstanbul Bölge Adliye Mahkemesi 5. Hukuk Dairesi",
+      "birim_kodu": "H5",
+      "esas_no": "2019/1-2",
+      "karar_no": "2019/3",
+      "karar_tarihi": "2020-01-01",
+      "karar_tarihi_str": "01.01.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100005",
+      "item_type": "KYB",
+      "birim_adi": "Hukuk Genel Kurulu",
+      "birim_kodu": "HGK",
+      "esas_no": "2007/5-859",
+      "karar_no": "2007/987",
+      "karar_tarihi": "2007-11-07",
+      "karar_tarihi_str": "07.11.2007",
+      "karar_turu": null,
+      "kesinlesme": null
+     }
+    ],
+    "toplam": 5,
+    "sayfa": 1,
+    "boyut": 10,
+    "uyarilar": [
+     "Istenmeyen tur(ler) dondu: DANISTAYKARAR, ISTINAFHUKUK, KYB"
+    ],
+    "kodlar": [
+     "istenmeyen_tur"
+    ]
+   },
+   {
+    "kararlar": [
+     {
+      "doc_id": "100001",
+      "item_type": "YARGITAYKARARI",
+      "birim_adi": "11. Hukuk Dairesi",
+      "birim_kodu": "H11",
+      "esas_no": "2021/35162",
+      "karar_no": "2021/9017",
+      "karar_tarihi": "2021-10-05",
+      "karar_tarihi_str": "05.10.2021",
+      "karar_turu": "Bozma",
+      "kesinlesme": "Kesinlesti"
+     },
+     {
+      "doc_id": "100002",
+      "item_type": "DANISTAYKARAR",
+      "birim_adi": "8. Daire",
+      "birim_kodu": "D8",
+      "esas_no": "2020/12",
+      "karar_no": "",
+      "karar_tarihi": "2020-02-01",
+      "karar_tarihi_str": "01.02.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100003",
+      "item_type": "",
+      "birim_adi": "",
+      "birim_kodu": null,
+      "esas_no": "",
+      "karar_no": "",
+      "karar_tarihi": null,
+      "karar_tarihi_str": "",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100004",
+      "item_type": "ISTINAFHUKUK",
+      "birim_adi": "İstanbul Bölge Adliye Mahkemesi 5. Hukuk Dairesi",
+      "birim_kodu": "H5",
+      "esas_no": "2019/1-2",
+      "karar_no": "2019/3",
+      "karar_tarihi": "2020-01-01",
+      "karar_tarihi_str": "01.01.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100005",
+      "item_type": "KYB",
+      "birim_adi": "Hukuk Genel Kurulu",
+      "birim_kodu": "HGK",
+      "esas_no": "2007/5-859",
+      "karar_no": "2007/987",
+      "karar_tarihi": "2007-11-07",
+      "karar_tarihi_str": "07.11.2007",
+      "karar_turu": null,
+      "kesinlesme": null
+     }
+    ],
+    "toplam": 5,
+    "sayfa": 3,
+    "boyut": 10,
+    "uyarilar": [
+     "Istenmeyen tur(ler) dondu: ISTINAFHUKUK, KYB"
+    ],
+    "kodlar": [
+     "istenmeyen_tur"
+    ]
+   },
+   {
+    "kararlar": [
+     {
+      "doc_id": "100001",
+      "item_type": "YARGITAYKARARI",
+      "birim_adi": "11. Hukuk Dairesi",
+      "birim_kodu": "H11",
+      "esas_no": "2021/35162",
+      "karar_no": "2021/9017",
+      "karar_tarihi": "2021-10-05",
+      "karar_tarihi_str": "05.10.2021",
+      "karar_turu": "Bozma",
+      "kesinlesme": "Kesinlesti"
+     },
+     {
+      "doc_id": "100002",
+      "item_type": "DANISTAYKARAR",
+      "birim_adi": "8. Daire",
+      "birim_kodu": "D8",
+      "esas_no": "2020/12",
+      "karar_no": "",
+      "karar_tarihi": "2020-02-01",
+      "karar_tarihi_str": "01.02.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100003",
+      "item_type": "",
+      "birim_adi": "",
+      "birim_kodu": null,
+      "esas_no": "",
+      "karar_no": "",
+      "karar_tarihi": null,
+      "karar_tarihi_str": "",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100004",
+      "item_type": "ISTINAFHUKUK",
+      "birim_adi": "İstanbul Bölge Adliye Mahkemesi 5. Hukuk Dairesi",
+      "birim_kodu": "H5",
+      "esas_no": "2019/1-2",
+      "karar_no": "2019/3",
+      "karar_tarihi": "2020-01-01",
+      "karar_tarihi_str": "01.01.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100005",
+      "item_type": "KYB",
+      "birim_adi": "Hukuk Genel Kurulu",
+      "birim_kodu": "HGK",
+      "esas_no": "2007/5-859",
+      "karar_no": "2007/987",
+      "karar_tarihi": "2007-11-07",
+      "karar_tarihi_str": "07.11.2007",
+      "karar_turu": null,
+      "kesinlesme": null
+     }
+    ],
+    "toplam": 5,
+    "sayfa": 1,
+    "boyut": 10,
+    "uyarilar": [
+     "Istenmeyen tur(ler) dondu: DANISTAYKARAR, KYB, YARGITAYKARARI"
+    ],
+    "kodlar": [
+     "istenmeyen_tur"
+    ]
+   },
+   {
+    "kararlar": [
+     {
+      "doc_id": "100001",
+      "item_type": "YARGITAYKARARI",
+      "birim_adi": "11. Hukuk Dairesi",
+      "birim_kodu": "H11",
+      "esas_no": "2021/35162",
+      "karar_no": "2021/9017",
+      "karar_tarihi": "2021-10-05",
+      "karar_tarihi_str": "05.10.2021",
+      "karar_turu": "Bozma",
+      "kesinlesme": "Kesinlesti"
+     },
+     {
+      "doc_id": "100002",
+      "item_type": "DANISTAYKARAR",
+      "birim_adi": "8. Daire",
+      "birim_kodu": "D8",
+      "esas_no": "2020/12",
+      "karar_no": "",
+      "karar_tarihi": "2020-02-01",
+      "karar_tarihi_str": "01.02.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100003",
+      "item_type": "",
+      "birim_adi": "",
+      "birim_kodu": null,
+      "esas_no": "",
+      "karar_no": "",
+      "karar_tarihi": null,
+      "karar_tarihi_str": "",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100004",
+      "item_type": "ISTINAFHUKUK",
+      "birim_adi": "İstanbul Bölge Adliye Mahkemesi 5. Hukuk Dairesi",
+      "birim_kodu": "H5",
+      "esas_no": "2019/1-2",
+      "karar_no": "2019/3",
+      "karar_tarihi": "2020-01-01",
+      "karar_tarihi_str": "01.01.2020",
+      "karar_turu": null,
+      "kesinlesme": null
+     },
+     {
+      "doc_id": "100005",
+      "item_type": "KYB",
+      "birim_adi": "Hukuk Genel Kurulu",
+      "birim_kodu": "HGK",
+      "esas_no": "2007/5-859",
+      "karar_no": "2007/987",
+      "karar_tarihi": "2007-11-07",
+      "karar_tarihi_str": "07.11.2007",
+      "karar_turu": null,
+      "kesinlesme": null
+     }
+    ],
+    "toplam": 5,
+    "sayfa": 1,
+    "boyut": 10,
+    "uyarilar": [
+     "Istenmeyen tur(ler) dondu: DANISTAYKARAR, ISTINAFHUKUK, KYB, YARGITAYKARARI"
+    ],
+    "kodlar": [
+     "istenmeyen_tur"
+    ]
+   }
+  ],
+  "belge": [
+   "100001",
+   "<p>x</p>",
+   "text/html"
+  ],
+  "parse_decision": [
+   {
+    "doc_id": "100001",
+    "item_type": "YARGITAYKARARI",
+    "birim_adi": "11. Hukuk Dairesi",
+    "birim_kodu": "H11",
+    "esas_no": "2021/35162",
+    "karar_no": "2021/9017",
+    "karar_tarihi": "2021-10-05",
+    "karar_tarihi_str": "05.10.2021",
+    "karar_turu": "Bozma",
+    "kesinlesme": "Kesinlesti"
+   },
+   {
+    "doc_id": "100002",
+    "item_type": "DANISTAYKARAR",
+    "birim_adi": "8. Daire",
+    "birim_kodu": "D8",
+    "esas_no": "2020/12",
+    "karar_no": "",
+    "karar_tarihi": "2020-02-01",
+    "karar_tarihi_str": "01.02.2020",
+    "karar_turu": null,
+    "kesinlesme": null
+   },
+   {
+    "doc_id": "100003",
+    "item_type": "",
+    "birim_adi": "",
+    "birim_kodu": null,
+    "esas_no": "",
+    "karar_no": "",
+    "karar_tarihi": null,
+    "karar_tarihi_str": "",
+    "karar_turu": null,
+    "kesinlesme": null
+   },
+   {
+    "doc_id": "100004",
+    "item_type": "ISTINAFHUKUK",
+    "birim_adi": "İstanbul Bölge Adliye Mahkemesi 5. Hukuk Dairesi",
+    "birim_kodu": "H5",
+    "esas_no": "2019/1-2",
+    "karar_no": "2019/3",
+    "karar_tarihi": "2020-01-01",
+    "karar_tarihi_str": "01.01.2020",
+    "karar_turu": null,
+    "kesinlesme": null
+   },
+   {
+    "doc_id": "100005",
+    "item_type": "KYB",
+    "birim_adi": "Hukuk Genel Kurulu",
+    "birim_kodu": "HGK",
+    "esas_no": "2007/5-859",
+    "karar_no": "2007/987",
+    "karar_tarihi": "2007-11-07",
+    "karar_tarihi_str": "07.11.2007",
+    "karar_turu": null,
+    "kesinlesme": null
+   }
+  ],
+  "kunye": [
+   "Yargıtay 11. Hukuk Dairesi, E. 2021/35162, K. 2021/9017, T. 05.10.2021",
+   "Danıştay 8. Daire, E. 2020/12, T. 01.02.2020",
+   "",
+   "İstinaf İstanbul Bölge Adliye Mahkemesi 5. Hukuk Dairesi, E. 2019/1-2, K. 2019/3, T. 01.01.2020",
+   "Yargıtay KYB Hukuk Genel Kurulu, E. 2007/5-859, K. 2007/987, T. 07.11.2007"
+  ]
+ }
+}

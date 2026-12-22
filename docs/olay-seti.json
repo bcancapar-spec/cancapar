@@ -1,0 +1,708 @@
+{
+ "surum": 2,
+ "aciklama": "Olay anlatimiyla arama seti. Kararlar yerel veri setinden rastgele cekildi (gelistirme tohumu 20261221, sinama tohumu 777; daire/yil dilimi basina ilk uygun karar). Anlatim, kararin olay bolumunden gundelik dille yazildi; kararin ifadesi kopyalanmadi. Terimler, karari gormeyen ayri bir modele yalniz anlatimdan cikartildi. Yontem yalniz 'gelistirme' ile secildi; 'sinama' yontem ve kod sabitlendikten sonra, sonuc gorulmeden yazildi. Surum 2: 'sinama' sarti gecmedi (docs/olay-olcum-1.json); siralama kelime sirasiyla birlestirildi, bu secimde 'sinama' da kullanildi. 'teyit' bundan sonra, tohum 4242 ile, onceki dilimlerde olmayan 12 daireden cekildi; anlatimlari da ayri bir model yazdi.",
+ "ne_sayilir": "hedef: anlatimin alindigi karar ilk 10 satirda (ya da bir satirin benzer karar listesinde) ise bulunmus sayilir. Bu sert bir olcudur: ayni sorunu tasiyan baska kararlar da dogru cevaptir. ilgili@5: ilk 5 satirin anlatimdaki hukuki soruna uyup uymadigini, hedefi bilmeyen ayri bir model degerlendirir.",
+ "gecme_sarti": {
+  "hedef_ilk10_en_az": 6,
+  "ilgili_ilk5te_en_az_3_olan_soru_en_az": 9,
+  "arama_suresi_en_cok_sn": 45,
+  "yazildigi_an": "sinama kosusundan once"
+ },
+ "gelistirme": [
+  {
+   "ad": "site_yonetimi",
+   "birim": "H3",
+   "yil": 2024,
+   "hedef": "1011161700",
+   "olay": "Müvekkilim bir sitenin yönetim işini üstlenen firma. Kasada para olmadığı için binanın faturalarını ve borçlarını kendi cebinden ödemiş. Sonra anlaşmazlık çıkınca işi bırakmış, site yönetimi harcadığı parayı geri vermiyor. Bu parayı alabilir miyiz, nasıl ispat ederiz?",
+   "terimler": [
+    "vekaletsiz iş görme",
+    "yönetici sıfatıyla yapılan harcama",
+    "site yönetimi",
+    "kat malikleri kurulu",
+    "yapılan masrafların rücuen tahsili",
+    "yönetim planı",
+    "ispat yükü"
+   ]
+  },
+  {
+   "ad": "eczane_kesinti",
+   "birim": "H3",
+   "yil": 2024,
+   "hedef": "1017794800",
+   "olay": "Eczacı müvekkilimin SGK'dan alacağından, reçetelerde oynama ve sahtecilik yapıldığı gerekçesiyle milyonlarca lira kesinti yapıldı, ayrıca ceza yazıldı. Ağır cezada da mahkum oldu. Kesilen miktarın doğru hesaplanmadığını düşünüyoruz.",
+   "terimler": [
+    "SGK kesinti işlemi",
+    "sahte reçete",
+    "sağlık uygulama tebliği",
+    "eczane sözleşmesi",
+    "cezai şart",
+    "kesinti miktarının hesabı",
+    "bilirkişi incelemesi"
+   ]
+  },
+  {
+   "ad": "kaza_danismanlik",
+   "birim": "H3",
+   "yil": 2024,
+   "hedef": "1101440600",
+   "olay": "Trafik kazasında sakat kalan adam, sigortadan parasını alması için bir danışmanlık şirketine yetki vermiş. Şirket sigortadan para çıkarmış ama adam şirketin payını ödememiş ve yetkiyi geri almış. Adam da eksik para alındığını, şirketin yüzünden zarar ettiğini söylüyor.",
+   "terimler": [
+    "destekten yoksun kalma",
+    "danışmanlık sözleşmesi",
+    "vekalet ücreti",
+    "geçici iş göremezlik",
+    "sürekli sakatlık tazminatı",
+    "ibraname",
+    "eksik ödeme"
+   ]
+  },
+  {
+   "ad": "egitim_farki",
+   "birim": "H9",
+   "yil": 2023,
+   "hedef": "864941000",
+   "olay": "Hastanede taşeron şirkette bilgisayara veri giren işçi, sonra devlette kadroya alındı. Okul mezuniyetinden dolayı aldığı yüzde onluk ek ücret bir süre ödendi, ertesi yıl kesildi. Bunu geri isteyebilir mi?",
+   "terimler": [
+    "eğitim farkı ödeneği",
+    "kadroya geçirilen işçi",
+    "sebepsiz zenginleşme",
+    "yersiz ödeme",
+    "geri alma",
+    "alt işveren işçisi",
+    "ek ödeme"
+   ]
+  },
+  {
+   "ad": "kadro_ucret",
+   "birim": "H9",
+   "yil": 2023,
+   "hedef": "916974000",
+   "olay": "Taşerondan bakanlık kadrosuna geçen işçinin sözleşmesinde maaşının asgari ücretin belli bir yüzde fazlası olacağı yazıyor. Ama idare maaşı asgari ücrete çekip üstüne sadece yüzde dört zam yapmış. Aradaki farkı istiyor.",
+   "terimler": [
+    "696 sayılı KHK",
+    "kadroya geçirilen işçi",
+    "toplu iş sözleşmesi",
+    "ücret farkı alacağı",
+    "asgari ücret",
+    "kazanılmış hak",
+    "iş sözleşmesi hükmü"
+   ]
+  },
+  {
+   "ad": "cocuk_soyadi",
+   "birim": "H2",
+   "yil": 2022,
+   "hedef": "759405100",
+   "olay": "Boşanan annede kalan çocuk okula başlayacak. Annenin soyadı ile çocuğunki farklı olduğu için okulda, hastanede sürekli sorun yaşıyorlar, baba da çocukla ilgilenmiyor. Anne çocuğun kendi kızlık soyadını taşımasını istiyor.",
+   "terimler": [
+    "çocuğun soyadı",
+    "velayet",
+    "çocuğun üstün yararı",
+    "soyadı değişikliği",
+    "anne soyadı",
+    "haklı sebep",
+    "nüfus kaydı"
+   ]
+  },
+  {
+   "ad": "nafaka_arastirma",
+   "birim": "H2",
+   "yil": 2022,
+   "hedef": "738347100",
+   "olay": "Boşanma davasında kadının çalıştığı görünüyor ama işten ayrılmış olabilir, düzenli bir geliri var mı belli değil. Mahkeme bunu hiç araştırmadan geçimi için bağlanacak aylık hakkında karar vermiş.",
+   "terimler": [
+    "yoksulluk nafakası",
+    "ekonomik durum araştırması",
+    "tarafların gelir durumu",
+    "SGK kayıtları",
+    "re'sen araştırma",
+    "eksik inceleme",
+    "bozma"
+   ]
+  },
+  {
+   "ad": "tahkim_vekalet",
+   "birim": "H4",
+   "yil": 2022,
+   "hedef": "888235300",
+   "olay": "Kazada yaralanan yolcu sigorta şirketine karşı mahkeme yerine hakemlere başvurdu ve kazandı. Hakemler sigortaya tam avukatlık parası yükledi. Sigorta bunun ancak beşte birinin istenebileceğini söylüyor.",
+   "terimler": [
+    "sigorta tahkim komisyonu",
+    "hakem heyeti",
+    "vekalet ücreti",
+    "maktu vekalet ücreti",
+    "avukatlık asgari ücret tarifesi",
+    "tam vekalet ücreti",
+    "kısmi kabul"
+   ]
+  },
+  {
+   "ad": "sakatlik_raporlari",
+   "birim": "H4",
+   "yil": 2022,
+   "hedef": "884773400",
+   "olay": "Kaza geçiren kişinin ilk hastane raporunda sakatlığı yüzde beş çıkmış ve ona göre para ödenmiş. Sonradan aldığı raporlarda oran yüzde on üç ve on beş çıktı. Eksik kalan parayı istiyor ama rapor usule uygun değil denip başvurusu geri çevrilmiş.",
+   "terimler": [
+    "maluliyet oranı",
+    "engelli sağlık kurulu raporu",
+    "sigorta tahkim",
+    "Adli Tıp Kurumu raporu",
+    "kaza tespit tutanağı",
+    "bedensel zarar",
+    "başvuru şartı"
+   ]
+  },
+  {
+   "ad": "istifa_emeklilik",
+   "birim": "D12",
+   "yil": 2021,
+   "hedef": "743985700",
+   "olay": "Doksanlı yılların başında memur olan bir kadın yirmi yılı aşkın çalıştıktan sonra istifa etmiş. İşe başladığı zamanki kurala göre yirmi yılı doldurduğunu söyleyip maaş bağlanmasını istemiş, idare yaşı beklemesi gerektiğini söyleyip kabul etmemiş.",
+   "terimler": [
+    "memuriyetten istifa",
+    "emeklilik hakkı",
+    "yaş şartı",
+    "kazanılmış hak",
+    "5434 sayılı Kanun",
+    "irad bağlanması",
+    "intibak"
+   ]
+  },
+  {
+   "ad": "yetim_ek_gosterge",
+   "birim": "D12",
+   "yil": 2021,
+   "hedef": "747683200",
+   "olay": "Devlette avukat olarak çalışan anne vefat etmiş, çocuklarına aylık bağlanmış. Aylık hesaplanırken annenin derecesine göre yüksek olması gereken gösterge rakamı düşük alınmış. Çocuklar düzeltilmesini ve geçmiş farkların ödenmesini istiyor.",
+   "terimler": [
+    "ek gösterge",
+    "yetim aylığı",
+    "dul ve yetim aylığı",
+    "emekli keseneğine esas derece",
+    "aylık bağlama işlemi",
+    "ödenmeyen farklar",
+    "zamanaşımı"
+   ]
+  },
+  {
+   "ad": "emniyet_emekli",
+   "birim": "D12",
+   "yil": 2021,
+   "hedef": "699068300",
+   "olay": "Emniyet müdürü olarak çalışan müvekkilim, kendi isteği olmadan bir kurul kararıyla emekli edildi. Görevine dönmek ve kaybettiği maaşlarını almak istiyor.",
+   "terimler": [
+    "Yüksek Değerlendirme Kurulu",
+    "re'sen emeklilik",
+    "iptal davası",
+    "emniyet müdürü",
+    "yürütmenin durdurulması",
+    "parasal haklar",
+    "idarenin takdir yetkisi"
+   ]
+  }
+ ],
+ "sinama": [
+  {
+   "ad": "tevzi_tapu",
+   "birim": "H1",
+   "yil": 2022,
+   "hedef": "761664700",
+   "olay": "Altmışlı yıllarda devletin köylüye dağıttığı bir tarla var. Dağıtım listesinde başka bir isim, kadastroda başka bir isim yazıyor. Devlet, gerçek hak sahibi belli değil diyerek tapunun iptalini ve kendi adına yazılmasını istiyor. Tarlayı yıllardır aynı aile ekip biçiyor.",
+   "terimler": [
+    "tapu iptali ve tescil",
+    "tevzi listesi",
+    "kadastro tespiti",
+    "Hazine adına tescil",
+    "zilyetlik",
+    "malik gösterilen",
+    "kazandırıcı zamanaşımı"
+   ],
+   "daire_tahmini": [
+    "H16",
+    "H7"
+   ]
+  },
+  {
+   "ad": "eski_calisan",
+   "birim": "H11",
+   "yil": 2023,
+   "hedef": "936502100",
+   "olay": "Su arıtma cihazı satan ve servis veren müvekkil şirketten ayrılan çalışanlar kendi işyerlerini açmış. Şirketin müşteri listesini, servis fişlerini kullanarak aynı müşterilere gidiyorlar, ismi de bizim markaya benziyor. Bunu durdurmak ve zararı istemek istiyoruz.",
+   "terimler": [
+    "haksız rekabet",
+    "müşteri listesi",
+    "ticari sır",
+    "marka benzerliği",
+    "iltibas",
+    "Türk Ticaret Kanunu 54",
+    "men ve tazminat"
+   ],
+   "daire_tahmini": [
+    "H11",
+    "H3"
+   ]
+  },
+  {
+   "ad": "celiskili_istinaf",
+   "birim": "H12",
+   "yil": 2022,
+   "hedef": "724186000",
+   "olay": "İcra mahkemesindeki davamız reddedildi. Üst mahkeme bir yandan başvurumuzu reddetti, bir yandan da ilk kararı kaldırıp davayı başka bir gerekçeyle, dava açmakta yararımız olmadığını söyleyerek reddetti. Karar kendi içinde çelişkili.",
+   "terimler": [
+    "hukuki yarar",
+    "istinaf başvurusunun esastan reddi",
+    "kaldırılarak yeniden hüküm",
+    "gerekçe çelişkisi",
+    "icra mahkemesi",
+    "dava şartı",
+    "HMK 353"
+   ],
+   "daire_tahmini": [
+    "H12",
+    "H3"
+   ]
+  },
+  {
+   "ad": "muteahhit_ipotek",
+   "birim": "H6",
+   "yil": 2023,
+   "hedef": "989772400",
+   "olay": "Arsasını müteahhide veren müvekkil karşılığında dört daire alacaktı. Daireleri alırken müteahhidin borcu yüzünden bankanın üzerlerine ipotek koyduğunu gördü. Müteahhit işi bitirmeden cezaevine girdi. Bankanın ipoteğini kaldırtmak istiyoruz.",
+   "terimler": [
+    "arsa payı karşılığı inşaat",
+    "ipoteğin kaldırılması",
+    "bağımsız bölüm",
+    "müteahhit borcu",
+    "iyiniyetli üçüncü kişi",
+    "ipotek fekki",
+    "tapu iptali ve tescil"
+   ],
+   "daire_tahmini": [
+    "H23",
+    "H14"
+   ]
+  },
+  {
+   "ad": "is_kazasi_olum",
+   "birim": "H10",
+   "yil": 2021,
+   "hedef": "654178000",
+   "olay": "İşyerinde kaza geçirip ölen işçinin eşi ve çocuğu para istiyor. Raporda iki şirkete eşit, ölen işçiye de yüzde otuz kusur verilmiş. Şirketlerden biri kusurunun yanlış belirlendiğini söylüyor.",
+   "terimler": [
+    "iş kazası",
+    "destekten yoksun kalma tazminatı",
+    "kusur raporu",
+    "müterafik kusur",
+    "kusur oranı",
+    "asıl işveren alt işveren",
+    "manevi tazminat"
+   ],
+   "daire_tahmini": [
+    "H21",
+    "H10"
+   ]
+  },
+  {
+   "ad": "karsilikli_bosanma",
+   "birim": "H2",
+   "yil": 2023,
+   "hedef": "985359700",
+   "olay": "Koca, karısının evi terk edip yazlığa gittiğini, ortak hesaptan para çektiğini söyleyerek boşanma davası açtı. Kadın da kocasının ilgisiz olduğunu ve kendisini aldattığını söyleyip karşı dava açtı. Kadına verilen tazminat çok düşük kaldı.",
+   "terimler": [
+    "evlilik birliğinin temelinden sarsılması",
+    "karşı dava",
+    "kusur",
+    "yoksulluk nafakası",
+    "manevi tazminat",
+    "sadakat yükümlülüğü",
+    "ortak hayatın sona ermesi"
+   ],
+   "daire_tahmini": [
+    "H2",
+    "H8"
+   ]
+  },
+  {
+   "ad": "tahkim_ucret2",
+   "birim": "H4",
+   "yil": 2021,
+   "hedef": "734699800",
+   "olay": "İki aracın çarpıştığı kazada yaralanan sürücü, karşı aracın sigortasına karşı hakem heyetine başvurup kazandı. Heyet sigortaya yüksek bir avukatlık ücreti yükledi. Sigorta daha azına hükmedilmesi gerektiğini söyleyerek itiraz ediyor.",
+   "terimler": [
+    "sigorta tahkim komisyonu",
+    "hakem heyeti",
+    "avukatlık ücreti",
+    "vekalet ücreti",
+    "karşı vekalet ücreti",
+    "trafik kazası",
+    "zorunlu mali sorumluluk sigortası"
+   ],
+   "daire_tahmini": [
+    "H17",
+    "H11"
+   ]
+  },
+  {
+   "ad": "eksik_alan_kira",
+   "birim": "H3",
+   "yil": 2019,
+   "hedef": "524967900",
+   "olay": "Müvekkil on dönüm diye kiraladığı yerin aslında sadece iki dönümünü kullanabiliyor. Ev sahibi ise kirayı yüksek oranda artırmak istiyor. Kullanabildiği alana göre kiranın düşürülmesini istiyoruz.",
+   "terimler": [
+    "kira bedelinin tespiti",
+    "ayıplı kiralanan",
+    "kira bedelinde indirim",
+    "yüzölçümü eksikliği",
+    "kiralananın eksik teslimi",
+    "kira artışı",
+    "TBK 301"
+   ],
+   "daire_tahmini": [
+    "H3",
+    "H6"
+   ]
+  },
+  {
+   "ad": "isyeri_hirsizlik",
+   "birim": "C2",
+   "yil": 2022,
+   "hedef": "761439200",
+   "olay": "Müvekkil gece bir iş yerinin kapısını kırıp içeriden eşya çalmakla suçlanıyor. Daha önce de sabıkası var. Alacağı ceza ağır olduğu halde yargılamada yanında avukat bulundurulmamış.",
+   "terimler": [
+    "nitelikli hırsızlık",
+    "işyerinde hırsızlık",
+    "zorunlu müdafi",
+    "CMK 150",
+    "müdafi bulundurulmaması",
+    "tekerrür",
+    "savunma hakkının kısıtlanması"
+   ],
+   "daire_tahmini": [
+    "C6",
+    "C13"
+   ]
+  },
+  {
+   "ad": "hagb_teblig",
+   "birim": "C4",
+   "yil": 2021,
+   "hedef": "655031000",
+   "olay": "Eşine hakaret edip vuran müvekkile verilen ceza beş yıl ertelenir gibi açıklanmamıştı. Bu sürede başka suç işlediği için ceza şimdi açıklandı. Ama ilk karar kendisine hiç düzgün şekilde tebliğ edilmemişti.",
+   "terimler": [
+    "hükmün açıklanmasının geri bırakılması",
+    "denetim süresi",
+    "usulsüz tebligat",
+    "kasten yaralama",
+    "eşe karşı",
+    "hakaret",
+    "kanun yoluna başvuru süresi"
+   ],
+   "daire_tahmini": [
+    "C3",
+    "C12"
+   ]
+  },
+  {
+   "ad": "masaj_kapatma",
+   "birim": "D10",
+   "yil": 2021,
+   "hedef": "675051900",
+   "olay": "Müvekkilin masaj salonu, içeride fuhuş yapıldığı gerekçesiyle ilçedeki bir komisyon kararıyla üç ay kapatıldı. Neden en uzun süre verildiği hiç açıklanmamış. Kapatma kararını iptal ettirmek istiyoruz.",
+   "terimler": [
+    "işyeri kapatma",
+    "genel kolluk",
+    "umuma açık istirahat ve eğlence yerleri",
+    "fuhuş",
+    "idari yaptırım",
+    "ilçe komisyonu",
+    "ölçülülük ilkesi",
+    "gerekçe eksikliği"
+   ],
+   "daire_tahmini": [
+    "D10",
+    "D8"
+   ]
+  },
+  {
+   "ad": "arac_trafikten_men",
+   "birim": "D8",
+   "yil": 2020,
+   "hedef": "628306100",
+   "olay": "Şirketin kamyoneti, ruhsatında yazan işten başka işte kullanıldığı gerekçesiyle on beş gün trafikten çekildi. Oysa ruhsatta yük taşımak için olduğu yazıyor. Alt mahkeme kararını en üst mahkemeye taşımak istiyoruz.",
+   "terimler": [
+    "trafikten men",
+    "ruhsat",
+    "Karayolları Trafik Kanunu",
+    "idari yaptırım",
+    "ruhsata aykırı kullanım",
+    "temyiz incelemesi",
+    "sulh ceza hakimliği"
+   ],
+   "daire_tahmini": [
+    "D12",
+    "C7"
+   ]
+  }
+ ],
+ "teyit": [
+  {
+   "ad": "s01",
+   "birim": "D9",
+   "yil": 2024,
+   "hedef": "1070683800",
+   "olay": "Müvekkil inşaat şirketi, bir demir çelik firmasından aldığı mal faturalarındaki KDV'yi vergisinden düşmüştü. Vergi dairesi, faturayı kesen firmanın gerçekte hiç mal satmadığını, komisyon karşılığı boş fatura düzenlediğini söyleyerek düşülen vergiyi kabul etmedi ve üstüne ceza kesti. Şirket ilk derecede haklı çıktı ama vergi idaresi itiraz etti. Asıl tartışma, bu faturaların gerçekten yapılmış bir mal alışını gösterip göstermediği ve kesilen cezanın yerinde olup olmadığı.",
+   "terimler": [
+    "sahte fatura",
+    "muhteviyatı itibariyle yanıltıcı belge",
+    "katma değer vergisi indirimi",
+    "vergi ziyaı cezası",
+    "gerçek mal alımı",
+    "mal teslimi ispatı",
+    "kesilen cezanın kaldırılması"
+   ],
+   "daire_tahmini": [
+    "D3",
+    "D4"
+   ]
+  },
+  {
+   "ad": "s02",
+   "birim": "H17",
+   "yil": 2021,
+   "hedef": "660348200",
+   "olay": "Müvekkil bir trafik kazasında ağır yaralandı, uzun süre hastanelerde yattı ve birçok ameliyat geçirdi. Aracın sigorta şirketinden ve araç sahibinden maddi ve manevi tazminat istedik. Ortada, hastane masraflarını kimin ödeyeceği sorunu var: devletin sosyal güvenlik kurumu mu, sigorta şirketi mi? Mahkeme bunu araştırmadan karar verdi, ayrıca kurumdan haksız yere harç da istendi.",
+   "terimler": [
+    "trafik kazası",
+    "maddi ve manevi tazminat",
+    "sosyal güvenlik kurumu rücu",
+    "tedavi giderleri",
+    "kusur raporu",
+    "bilirkişi raporu eksik inceleme",
+    "harçtan muafiyet",
+    "zorunlu mali sorumluluk sigortası"
+   ],
+   "daire_tahmini": [
+    "H17",
+    "H4"
+   ]
+  },
+  {
+   "ad": "s03",
+   "birim": "H5",
+   "yil": 2021,
+   "hedef": "688712000",
+   "olay": "Müvekkilin arsası imar çalışması sırasında para karşılığına çevrilmişti, biz de bu paranın az olduğunu söyleyip artırılmasını istedik. Ama müvekkil eskiden, belediyeye borcu olan tanıdığının borcundan düşülsün diye bu paranın bir kısmını belediyeye bırakmıştı ve belediye de öyle yapmıştı. Yani gerçekte elinde kalan pay, mahkemenin hesapladığından çok daha az. Bir de dava harcının nasıl hesaplanacağı konusunda yeni bir kanun hükmü çıkmıştı ve bu gözden kaçmıştı.",
+   "terimler": [
+    "imar uygulaması",
+    "bedele dönüştürme",
+    "düzenleme ortaklık payı",
+    "bedel artırım davası",
+    "belediyeye bırakılan bedel",
+    "harca esas değer",
+    "eksik inceleme"
+   ],
+   "daire_tahmini": [
+    "H5",
+    "H6"
+   ]
+  },
+  {
+   "ad": "s04",
+   "birim": "H7",
+   "yil": 2022,
+   "hedef": "837977200",
+   "olay": "Müvekkillerin babası yıllar önce bir köydeki üç tarladaki miras hissesini diğer mirasçıdan elle yazılmış bir belgeyle satın almış. Satıcı ölünce onun çocukları tapuyu devretmekten kaçındı, biz de tapunun müvekkillerin adına geçmesi için dava açtık. Sorun şu ki elimizde belgenin sadece fotokopisi var, aslı mahkemeye sunulmamış. Karşı taraf belgenin aslını göstermemizi, mahkeme de bu eksik giderilmeden karar vermemesi gerektiğini tartışıyor.",
+   "terimler": [
+    "tapu iptali ve tescil",
+    "elyazılı satış belgesi",
+    "belgenin aslı",
+    "fotokopi belge",
+    "mirasçı payı satışı",
+    "ibraz edilmeyen asıl belge",
+    "resmi şekil şartı",
+    "eksikliğin giderilmesi"
+   ],
+   "daire_tahmini": [
+    "H8",
+    "H1"
+   ]
+  },
+  {
+   "ad": "s05",
+   "birim": "C16",
+   "yil": 2019,
+   "hedef": "564831400",
+   "olay": "Müvekkil, yasa dışı bir örgüte üye olmaktan mahkum edildi ama o, örgütün kullandığı mesajlaşma programını kullanmadığını söylüyor. Mahkemeye sonradan giren bazı raporlar, başka bir şüphelinin ifadesi ve telefonundaki incelemeler duruşmada okunup müvekkile ve avukatına söyleyecekleri sorulmadan karara dayanak yapıldı. Ayrıca ceza hesaplanırken alt sınırdan uzaklaşıldı ve geçmişi temiz olduğu halde indirim yapılmadı. Anayasa Mahkemesi'nin bir kanun maddesini iptal etmesi de hiç dikkate alınmadı.",
+   "terimler": [
+    "silahlı terör örgütüne üyelik",
+    "ByLock",
+    "savunma hakkının kısıtlanması",
+    "duruşmada okunmayan delil",
+    "temel cezanın alt sınırdan uzaklaşılması",
+    "takdiri indirim",
+    "Anayasa Mahkemesi iptal kararı",
+    "hükmün bozulması"
+   ],
+   "daire_tahmini": [
+    "C3",
+    "C16"
+   ]
+  },
+  {
+   "ad": "s06",
+   "birim": "C10",
+   "yil": 2021,
+   "hedef": "669383800",
+   "olay": "Müvekkillerimiz uyuşturucu ticareti yaptıkları gerekçesiyle ağır hapis cezası aldı, istinaf da bu cezaları onadı. Biz duruşmalı inceleme ve tutuklu olan müvekkilin tahliyesini istedik. Üst mahkemenin kararının başlığında suç tarihlerinden biri yanlış yazılmıştı, bunun sadece bir yazım hatası mı olduğu, kararı etkileyip etkilemediği de tartışıldı.",
+   "terimler": [
+    "uyuşturucu madde ticareti",
+    "istinaf incelemesi",
+    "duruşmalı inceleme talebi",
+    "tutukluluğun devamı",
+    "tahliye talebi",
+    "maddi hata",
+    "yazım hatası",
+    "hükmün bozulması"
+   ],
+   "daire_tahmini": [
+    "C10",
+    "C20"
+   ]
+  },
+  {
+   "ad": "s07",
+   "birim": "H2",
+   "yil": 2021,
+   "hedef": "694494900",
+   "olay": "Müvekkil kadın yıllar önce yurt dışında eşinden boşandı. Mahkeme huzurunda yapılan anlaşmada eşi ona her ay belli bir nafaka ödemeyi kabul etmişti, ama bu anlaşma bir kâğıda yazılıp tutanağa geçmişti. Türkiye'de boşanma kararı tanındı ama nafaka kısmı uygulanamıyor, bu yüzden nafakanın da Türkiye'de zorla ödettirilebilmesi için dava açtık. Yerel mahkeme, anlaşma metni boşanma kararının bir parçası değil diye davayı hiç esastan incelemeden reddetti.",
+   "terimler": [
+    "yabancı mahkeme kararı",
+    "tenfiz",
+    "nafaka anlaşması",
+    "boşanma protokolü",
+    "MÖHUK tenfiz şartları",
+    "tanıma ve tenfiz",
+    "kararın eki",
+    "esasa girilmeden ret"
+   ],
+   "daire_tahmini": [
+    "H2",
+    "H8"
+   ]
+  },
+  {
+   "ad": "s08",
+   "birim": "H4",
+   "yil": 2024,
+   "hedef": "1061844400",
+   "olay": "Müvekkil, trafik sigortalı bir aracın yolcusuyken geçirdiği kazada yaralandı. Sigorta şirketi biraz ödeme yaptı, daha önce geçici iş göremezlik için de bir karar alınmıştı. Ancak sonradan sakatlığı arttı ve bunun için ek tazminat istedik. Sigorta şirketi zamanaşımı olduğunu, bu konuda zaten karar verildiğini, yolcunun emniyet kemeri takmadığı için kusurlu olduğunu ve tedavi masrafını ödemeyeceğini savunuyor.",
+   "terimler": [
+    "trafik sigortası",
+    "artan sakatlık",
+    "ek tazminat",
+    "zamanaşımı",
+    "kesin hüküm",
+    "emniyet kemeri kusur",
+    "geçici iş göremezlik",
+    "tedavi gideri teminat kapsamı"
+   ],
+   "daire_tahmini": [
+    "H17",
+    "H4"
+   ]
+  },
+  {
+   "ad": "s09",
+   "birim": "H16",
+   "yil": 2019,
+   "hedef": "494818800",
+   "olay": "İki kişi bir köydeki komşu tarlalarla ilgili, bir kısım arazinin kendilerine ait olduğunu söyleyip tapunun düzeltilmesi için aynı avukatla dava açtı. Ama biri mirastan, diğeri satın alma ve fiilen kullanma gerekçesiyle aynı parçanın bir kısmını istiyor olabilir; yani ikisinin menfaati birbirine ters düşebilir. Mahkeme bunu hiç açıklığa kavuşturmadı, ayrıca tarla başında yapılan keşfe tanıklar çağrılmadan gidildi. Dava bu eksiklikle reddedildi.",
+   "terimler": [
+    "tapu kaydının düzeltilmesi",
+    "tapu iptali ve tescil",
+    "menfaat çatışması",
+    "ortak vekil",
+    "keşif",
+    "tanıkların keşfe çağrılmaması",
+    "zilyetlik",
+    "eksik inceleme"
+   ],
+   "daire_tahmini": [
+    "H8",
+    "H7"
+   ]
+  },
+  {
+   "ad": "s10",
+   "birim": "D6",
+   "yil": 2025,
+   "hedef": "1161591800",
+   "olay": "Müvekkil yapı kooperatifi, yıllar önce satın aldığı arsanın yeniden düzenlenmesi sırasında, arsasının büyük bir kısmının kamu payı adı altında kesildiğini görüyor. Önceki düzenlemede bu kesinti daha azdı, yeni planda ise bölgede nüfus ve yapılaşma artmayıp aksine azaldı. Bu durumda kesintinin yüzde kırk beşe çıkarılmasının hukuka uygun olmadığını söylüyoruz. Yerel mahkeme ve üst mahkeme bunu kabul etmeyip davayı reddetti.",
+   "terimler": [
+    "düzenleme ortaklık payı",
+    "DOP kesintisi",
+    "yüzde kırk",
+    "imar uygulaması",
+    "kamu ortak alanları",
+    "yapı kooperatifi",
+    "İmar Kanunu 18. madde",
+    "parselasyon işleminin iptali"
+   ],
+   "daire_tahmini": [
+    "D6",
+    "H5"
+   ]
+  },
+  {
+   "ad": "s11",
+   "birim": "C4",
+   "yil": 2025,
+   "hedef": "1163297000",
+   "olay": "Müvekkiller, bir kalabalıkla birlikte bir siyasi liderin aleyhine, ona sert ifadeler içeren sloganlar attı. Mahkeme bunu hakaret sayıp hapis cezası verdi. Biz, bunun kişiyi küçük düşürmek için değil, kamuoyundaki bir protesto sırasında sert bir eleştiri olduğunu, üstelik siyasetçilerin eleştiriye karşı sıradan insanlardan daha hoşgörülü olması gerektiğini söylüyoruz.",
+   "terimler": [
+    "cumhurbaşkanına hakaret",
+    "siyasetçiye hakaret",
+    "slogan atma",
+    "ifade özgürlüğü",
+    "eleştiri sınırı",
+    "kamusal protesto",
+    "hapis cezası",
+    "Avrupa İnsan Hakları Sözleşmesi madde 10"
+   ],
+   "daire_tahmini": [
+    "C18",
+    "C3"
+   ]
+  },
+  {
+   "ad": "s12",
+   "birim": "D5",
+   "yil": 2024,
+   "hedef": "1127389200",
+   "olay": "Müvekkil, bir güvenlik teşkilatında subay olarak çalışırken olağanüstü dönemde çıkarılan kanunla devlet görevinden atıldı ve rütbesi alındı. Hakkında yasa dışı bir örgüte üyelikten ceza verilmişti ama bu karar henüz kesinleşmemişti. Idare mahkemesi, müvekkilin örgütle gerçek bir bağı olup olmadığını gösteren delilleri tek tek tartışmadan davayı reddetti. Bu şekilde gerekçesiz karar vermenin adil yargılanma hakkına uygun olup olmadığı tartışılıyor.",
+   "terimler": [
+    "olağanüstü hal kanun hükmünde kararname",
+    "kamu görevinden çıkarma",
+    "rütbenin alınması",
+    "örgüt üyeliği",
+    "kesinleşmemiş ceza hükmü",
+    "gerekçeli karar hakkı",
+    "delillerin tartışılması",
+    "adil yargılanma hakkı"
+   ],
+   "daire_tahmini": [
+    "D12",
+    "D10"
+   ]
+  }
+ ],
+ "teyit_sarti": {
+  "hedef_ilk25_en_az": 7,
+  "secim": "Araci kullanan model 25 satirlik cevabi okuyup en cok 5 karar secer; hedefi bilmeyen baska bir model secilenleri puanlar (2 = dogrudan emsal, 1 = kismen, 0 = ilgisiz).",
+  "dogrudan_emsal_bulunan_soru_en_az": 9,
+  "secilenlerde_dogrudan_emsal_orani_en_az": 0.6,
+  "arama_suresi_en_cok_sn": 45,
+  "yazildigi_an": "teyit kosusundan once"
+ }
+}

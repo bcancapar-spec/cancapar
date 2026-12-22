@@ -1,0 +1,413 @@
+{
+ "tarih": "2026-12-22",
+ "kaynak": "Bedesten searchDocuments, canli, 6 sn aralik, 429/403 yok; yalniz arama istegi",
+ "ilgi_sirasi": "sortFields ve sortDirection gonderilmezse sonuc tarihe gore degil ilgiye gore gelir",
+ "kelimeler": {
+  "kira tahliye taahhüt": 5645,
+  "kira OR tahliye OR taahhüt": 5645,
+  "+kira +tahliye +taahhüt": 22,
+  "donem": "2026 basindan 2026-12-22'ye, Yargitay"
+ },
+ "ekler_2025_yargitay": {
+  "tahliye": 4966,
+  "tahliyesine": 1165,
+  "tahliye tahliyesine": 5587,
+  "kiracı": 1165,
+  "kiracının": 1165,
+  "+tahliye +kiracı": 399,
+  "+tahliyesine +kiracının": 238,
+  "\"tahliye taahhüdü\"": 23,
+  "yorum": "ek ayiklama kismi: kiracının = kiracı, tahliyesine farkli"
+ },
+ "sapkali_harf": "a, i, u uzerinde sapka bulunan ifade FMTY=ERROR ile reddedilir; ayni ifadenin sade yazimi calisir",
+ "arsivde_olmayan": [
+  {
+   "olay": "site_yonetimi",
+   "donem": "2026-01-01 sonrasi",
+   "satir": 100,
+   "arsivde_yok": 78
+  },
+  {
+   "olay": "site_yonetimi",
+   "donem": "sinirsiz",
+   "satir": 100,
+   "arsivde_yok": 1
+  },
+  {
+   "olay": "egitim_farki",
+   "donem": "2026-01-01 sonrasi",
+   "satir": 100,
+   "arsivde_yok": 84
+  },
+  {
+   "olay": "egitim_farki",
+   "donem": "sinirsiz",
+   "satir": 100,
+   "arsivde_yok": 1
+  },
+  {
+   "olay": "celiskili_istinaf",
+   "donem": "2026-01-01 sonrasi",
+   "satir": 100,
+   "arsivde_yok": 82
+  },
+  {
+   "olay": "celiskili_istinaf",
+   "donem": "sinirsiz",
+   "satir": 100,
+   "arsivde_yok": 0
+  },
+  {
+   "olay": "eksik_alan_kira",
+   "donem": "2026-01-01 sonrasi",
+   "satir": 100,
+   "arsivde_yok": 89
+  },
+  {
+   "olay": "eksik_alan_kira",
+   "donem": "sinirsiz",
+   "satir": 100,
+   "arsivde_yok": 0
+  }
+ ],
+ "yazim_karsilastirmasi": {
+  "yontem": "2025 kararlari 'yeni' sayildi; arsivin 2025 oncesi, ikinci aramanin sozcuklerini verdi. Olcut: 2025'in yerel adaylari (180) ve butun yazimlarin ilk 30'u tam okunup anlamca siralandi; ilk 8 satirin bu siradaki yeri",
+  "olay": 12,
+  "ilk_8_satir": {
+   "terimlerin butun kelimeleri (uretimdeki arama)": {
+    "olay_ilk3ten_en_az_biri": 3,
+    "ilk20den_okunan": 21,
+    "okunan": 96
+   },
+   "tirnakli terimler + kelimeler": {
+    "olay_ilk3ten_en_az_biri": 2,
+    "ilk20den_okunan": 15,
+    "okunan": 96
+   },
+   "yalniz ilk uc terim": {
+    "olay_ilk3ten_en_az_biri": 3,
+    "ilk20den_okunan": 13,
+    "okunan": 96
+   },
+   "yalniz arsiv kararlarinin ortak sozcukleri (20)": {
+    "olay_ilk3ten_en_az_biri": 5,
+    "ilk20den_okunan": 23,
+    "okunan": 96
+   },
+   "ortak uclu obekler tirnakli + 12 sozcuk": {
+    "olay_ilk3ten_en_az_biri": 4,
+    "ilk20den_okunan": 23,
+    "okunan": 96
+   },
+   "terimler + 15 ortak sozcuk (ikinci arama; 24 yeni olaydan sonra birakildi)": {
+    "olay_ilk3ten_en_az_biri": 6,
+    "ilk20den_okunan": 34,
+    "okunan": 96
+   },
+   "g3 + terimlerin ekli bicimleri": {
+    "olay_ilk3ten_en_az_biri": 5,
+    "ilk20den_okunan": 24,
+    "okunan": 96
+   },
+   "terimler + tam metinden 20 ortak sozcuk": {
+    "olay_ilk3ten_en_az_biri": 4,
+    "ilk20den_okunan": 27,
+    "okunan": 96
+   },
+   "g4, en ayirt edici iki kok zorunlu (+)": {
+    "olay_ilk3ten_en_az_biri": 2,
+    "ilk20den_okunan": 25,
+    "okunan": 96
+   },
+   "iki arama, 3+5 karar (birakilan duzen)": {
+    "olay_ilk3ten_en_az_biri": 6,
+    "ilk20den_okunan": 32,
+    "okunan": 96
+   }
+  },
+  "ilk_100_satir": {
+   "terimlerin butun kelimeleri (uretimdeki arama)": {
+    "olay_ilk3ten_en_az_biri": 7,
+    "ilk20den_okunan": 91,
+    "okunan": 1200
+   },
+   "terimler + 15 ortak sozcuk (ikinci arama; 24 yeni olaydan sonra birakildi)": {
+    "olay_ilk3ten_en_az_biri": 8,
+    "ilk20den_okunan": 118,
+    "okunan": 1200
+   }
+  }
+ },
+ "yeni_olaylar": {
+  "olay": 24,
+  "yontem": "docs/olay-seti.json teyit (12) + docs/olay-seti-2.json dairesiz (12); 2025 kararlari yeni sayildi; sira olcutu yukaridakiyle ayni (aday havuzu tam okunur). olay = ilk k karardan en az biri okunan olay sayisi",
+  "tek arama, 8 karar (uretimdeki duzen)": {
+   "ilk_3": {
+    "olay": 6,
+    "karar": 6,
+    "toplam_karar": 72
+   },
+   "ilk_10": {
+    "olay": 11,
+    "karar": 13,
+    "toplam_karar": 240
+   },
+   "ilk_20": {
+    "olay": 14,
+    "karar": 22,
+    "toplam_karar": 480
+   }
+  },
+  "tek arama, 2. cagri (16 karar)": {
+   "ilk_3": {
+    "olay": 7,
+    "karar": 10,
+    "toplam_karar": 72
+   },
+   "ilk_10": {
+    "olay": 13,
+    "karar": 24,
+    "toplam_karar": 240
+   },
+   "ilk_20": {
+    "olay": 17,
+    "karar": 42,
+    "toplam_karar": 480
+   }
+  },
+  "tek arama, 3. cagri (24 karar)": {
+   "ilk_3": {
+    "olay": 10,
+    "karar": 15,
+    "toplam_karar": 72
+   },
+   "ilk_10": {
+    "olay": 16,
+    "karar": 32,
+    "toplam_karar": 240
+   },
+   "ilk_20": {
+    "olay": 19,
+    "karar": 58,
+    "toplam_karar": 480
+   }
+  },
+  "tek aramanin 100 satiri": {
+   "ilk_3": {
+    "olay": 17,
+    "karar": 32,
+    "toplam_karar": 72
+   },
+   "ilk_10": {
+    "olay": 21,
+    "karar": 80,
+    "toplam_karar": 240
+   },
+   "ilk_20": {
+    "olay": 23,
+    "karar": 152,
+    "toplam_karar": 480
+   }
+  },
+  "ikinci arama (terimler + 15 ortak sozcuk), 8 karar": {
+   "ilk_3": {
+    "olay": 2,
+    "karar": 2,
+    "toplam_karar": 72
+   },
+   "ilk_10": {
+    "olay": 8,
+    "karar": 9,
+    "toplam_karar": 240
+   },
+   "ilk_20": {
+    "olay": 16,
+    "karar": 21,
+    "toplam_karar": 480
+   }
+  },
+  "iki arama, 3+5 karar (birakilan duzen)": {
+   "ilk_3": {
+    "olay": 5,
+    "karar": 5,
+    "toplam_karar": 72
+   },
+   "ilk_10": {
+    "olay": 9,
+    "karar": 10,
+    "toplam_karar": 240
+   },
+   "ilk_20": {
+    "olay": 13,
+    "karar": 23,
+    "toplam_karar": 480
+   }
+  },
+  "iki aramanin 200 satiri": {
+   "ilk_3": {
+    "olay": 20,
+    "karar": 39,
+    "toplam_karar": 72
+   },
+   "ilk_10": {
+    "olay": 23,
+    "karar": 113,
+    "toplam_karar": 240
+   },
+   "ilk_20": {
+    "olay": 24,
+    "karar": 218,
+    "toplam_karar": 480
+   }
+  },
+  "sart_1": "olay >= 18 (ilk 3): GECMEDI",
+  "not": "Tek aramaya bu sonuclar gorulduktan sonra donuldu: ikinci arama kazandirmadi, tek arama daha yalin. 6 ile 5 arasindaki fark anlamli degildir"
+ },
+ "uygulama_komutu": {
+  "duzen": "iki arama, 3+5 karar (birakilan duzen)",
+  "olaylar": {
+   "s01": {
+    "kapali_sn": 44.2,
+    "acik_sn": 44.6,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 122,
+    "okunan": 6
+   },
+   "s05": {
+    "kapali_sn": 24.6,
+    "acik_sn": 50.6,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 127,
+    "okunan": 7
+   },
+   "s09": {
+    "kapali_sn": 23.9,
+    "acik_sn": 50.7,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 101,
+    "okunan": 7
+   },
+   "d01": {
+    "kapali_sn": 22.4,
+    "acik_sn": 51.0,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 99,
+    "okunan": 7
+   },
+   "d05": {
+    "kapali_sn": 17.8,
+    "acik_sn": 50.6,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 60,
+    "okunan": 7
+   },
+   "d09": {
+    "kapali_sn": 18.5,
+    "acik_sn": 44.4,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 125,
+    "okunan": 6
+   }
+  },
+  "kor_degerlendirme": {
+   "yontem": "6 olayda gelen resmi kararlar ile arsivin ilk 5'i, mahkeme, numara ve kol gizlenerek ayri bir modele puanlatildi (2 ayni hukuki sorun, 1 yakin, 0 ilgisiz)",
+   "resmi": {
+    "karar": 38,
+    "ayni_sorun": 6,
+    "yakin": 17,
+    "ilgisiz": 15
+   },
+   "arsiv_ilk_5": {
+    "karar": 30,
+    "ayni_sorun": 12,
+    "yakin": 16,
+    "ilgisiz": 2
+   },
+   "ayni_sorundan_resmi_karar_gelen_olay": 3,
+   "sart_2": "olay >= 5: GECMEDI",
+   "arsive_gore_sira": {
+    "11-25": {
+     "karar": 19,
+     "ayni_sorun": 4,
+     "yakin": 8,
+     "ilgisiz": 7
+    },
+    "1-10": {
+     "karar": 8,
+     "ayni_sorun": 1,
+     "yakin": 7,
+     "ilgisiz": 0
+    },
+    "null": {
+     "karar": 11,
+     "ayni_sorun": 1,
+     "yakin": 2,
+     "ilgisiz": 8
+    }
+   }
+  },
+  "kunye": "gelen 38 kararin 36'si ictihat_dogrula'da TEYIT_EDILDI, 2'si KISMI (ilk derece mahkemesi basligi metinden okunamiyor)"
+ },
+ "uygulama_komutu_son_duzen": {
+  "duzen": "tek arama, 8 karar",
+  "olaylar": {
+   "s02": {
+    "kapali_sn": 10.3,
+    "acik_sn": 51.0,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 59,
+    "okunan": 8,
+    "arsive_gore_sira": [
+     5,
+     5,
+     5,
+     7,
+     9,
+     9,
+     20
+    ]
+   },
+   "d02": {
+    "kapali_sn": 5.7,
+    "acik_sn": 51.0,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 54,
+    "okunan": 8,
+    "arsive_gore_sira": [
+     1,
+     1,
+     3,
+     4,
+     5,
+     7,
+     17,
+     23
+    ]
+   },
+   "d07": {
+    "kapali_sn": 8.8,
+    "acik_sn": 50.4,
+    "arsiv_sonucu_ayni": true,
+    "arsivde_olmayan": 71,
+    "okunan": 8,
+    "arsive_gore_sira": [
+     2,
+     8,
+     8,
+     11,
+     11,
+     13,
+     16,
+     22
+    ]
+   }
+  },
+  "tekrar": {
+   "olay": "d07",
+   "sn": 44.8,
+   "okunan": 16
+  },
+  "kunye": "31 karardan 28 TEYIT_EDILDI, 3 KISMI",
+  "sart_3": "en cok 75 sn, arsiv sonucu ayni: GECTI"
+ }
+}

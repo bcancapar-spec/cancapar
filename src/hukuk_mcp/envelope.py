@@ -1,0 +1,86 @@
+"""Hata zarfi: kodlar, koda ozgu zorunlu alanlar ve degismezler (TASARIM 5, 15.3).
+
+Degismezler (testle zorlanir):
+1. Hata cevabinda sonuc alani yoktur; mesaj islemin tamamlanmadigini ve bunun "sonuc yok" anlamina gelmedigini soyler.
+2. Her hata kodunun zorunlu alanlari vardir (ERROR_FIELDS).
+3. `bulunamadi` ayri koddur; upstream hatasiyla karismaz.
+4. Hata mesaji kullanici girdisini yankilamaz.
+5. Hata ve veri ayni cevapta bulunmaz.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+EK_CUMLE = "Islem tamamlanamadi; bu 'sonuc yok' anlamina gelmez."
+EK_BULUNAMADI = ("Bu sonuc kararin yoklugunu kanitlamaz: kaynak, var olan kararlar icin de 404 donebiliyor (olcum 2026-12-19, "
+                 "belge servisi arizasi). Kimlik ictihat_ara sonucundan geldiyse sonra tekrar deneyin.")
+EK_BULUNAMADI_MEVZUAT = "Bu sonuc mevzuatin yoklugunu kanitlamaz."
+
+ERROR_FIELDS: dict[str, tuple[str, ...]] = {
+    "gecersiz_girdi": ("alanlar",),
+    "rate_limit": ("retry_after_sn", "kaynak"),
+    "upstream": ("gecici",),
+    "donusturme": (),
+    "beklenmeyen": ("tur",),
+    "kaynak_durduruldu": ("tur", "bekleme_sn"),
+    "kaynak_degismis": ("gecici",),
+    "kisisel_veri_reddedildi": ("turler",),
+    "bulunamadi": ("kaynak",),
+    "kaynak_kapali": ("kaynak", "sebep"),
+}
+
+# Basarili cevaplarin veri alanlari: hata cevabinda bulunamaz.
+RESULT_KEYS = frozenset({
+    "sonuclar", "metin", "eslesmeler", "kayitlar", "sonuc", "toplam", "toplam_eslesme", "sonuc_sayisi",
+    "kayit_sayisi", "adaylar", "baglam", "veritabani", "kunye", "sha256",
+})
+
+# Yapisal uyari kodlari (serbest metin `notlar`'in makine okunur karsiligi; 15.3).
+UYARI_KODLARI: tuple[str, ...] = (
+    "filtre_istemci_tarafi",      # suzgec upstream'e guvenilmeden yerelde uygulandi (yalniz taranan sayfalar)
+    "filtre_sorgudan_turetildi",  # aday kunyeden turetilen sorguyla bulunup yerelde suzuldu (dogrula kunye yolu)
+    "istenmeyen_tur",             # upstream istenmeyen mahkeme turu dondurdu
+    "kismi_sonuc",                # bir sayfa alinamadi; kismi sonuc
+    "kunye_tekillestirildi",      # ayni kunye birden cok belge kimligiyle geldi; tek satira indirildi
+    "veriseti_kopru_kapali",      # veri seti adayi var ama kimlik koprusu dogrulanmadi; belge kimligi verilmedi
+    "veriseti_yalniz_numara",     # veri setinde metin sorgusu icin daire/yil dilimi gerekir; verilmedi, sorgu yerelde kaldi
+    "mevzuat_katalog_eksik",      # yerel mevzuat katalogu kurulmadi ya da yarim; "sonuc yok" kesin degil
+    "mevzuat_tarihsel_surum_yok", # tarih istendi ama kaynak yalniz guncel metni verir; o tarihteki metin iddia edilmez
+    "mevzuat_dogrulanmadi",       # madde ayristirici gercek belgelerde henuz canli dogrulanmadi
+    "mevzuat_metin_kesildi",      # madde metni sayfa sinirinda kesildi; fikra/bent ile daraltin
+    "anlamsal_aday",              # olay anlatimina en yakin kararlar; ilgili olmayabilir, teyit degildir
+    "anlamsal_kapali",            # yerel gomme modeli yok; olay aramasi kelime sirasiyla yapildi
+    "resmi_kol_eksik",            # olay aramasinda resmi siteden yeni kararlar alinamadi ya da yarim kaldi
+    "alinti_gerekce_disinda",     # alinti karari veren dairenin gerekce/sonuc bolumu disinda (taraf, alt mahkeme, karsi oy)
+)
+
+
+def _ek(kod: str, kaynak: Any = None) -> str:
+    if kod == "bulunamadi":
+        return EK_BULUNAMADI_MEVZUAT if kaynak == "mevzuat" else EK_BULUNAMADI
+    return EK_CUMLE
+
+
+def hata(kod: str, mesaj: str, **alanlar: Any) -> dict:
+    """Zarfa uygun hata cevabi. Bilinmeyen kod ya da eksik zorunlu alan programlama hatasidir (AssertionError)."""
+    assert kod in ERROR_FIELDS, kod
+    eksik = [f for f in ERROR_FIELDS[kod] if f not in alanlar]
+    assert not eksik, (kod, eksik)
+    mesaj = mesaj.strip()
+    return {"hata": kod, **alanlar, "mesaj": f"{mesaj} {_ek(kod, alanlar.get('kaynak'))}".strip()}
+
+
+def zarf_ihlalleri(cevap: dict) -> list[str]:
+    """Cevabin zarf degismezlerini ihlal ettigi noktalar (bos liste = uygun). Basarili cevapta 'hata' yoksa kontrol yok."""
+    if "hata" not in cevap:
+        return []
+    kod = cevap["hata"]
+    if kod not in ERROR_FIELDS:
+        return [f"bilinmeyen hata kodu: {kod}"]
+    out = [f"{kod}: zorunlu alan yok: {f}" for f in ERROR_FIELDS[kod] if f not in cevap]
+    veri = sorted(RESULT_KEYS & set(cevap))
+    if veri:
+        out.append(f"{kod}: hata cevabinda sonuc alani var: {', '.join(veri)}")
+    if _ek(kod) not in str(cevap.get("mesaj", "")):
+        out.append(f"{kod}: mesajda sabit aciklama yok")
+    return out

@@ -1,0 +1,323 @@
+{
+ "set_sha256": "ad1ded6f99c256fe00962e028c5ef0ea94b78c87b0d9cd7a1bb480e9d9924b3c",
+ "bolum": "sinama",
+ "tarih": "2026-12-21",
+ "gecme_sarti": {
+  "hedef_ilk10_en_az": 6,
+  "ilgili_ilk5te_en_az_3_olan_soru_en_az": 9,
+  "arama_suresi_en_cok_sn": 45,
+  "yazildigi_an": "sinama kosusundan once"
+ },
+ "ozet": {
+  "soru": 12,
+  "hedef_ilk10": 5,
+  "hedef_ilk5": 5,
+  "hedef_ilk1": 3,
+  "en_uzun_sn": 29.1,
+  "ortalama_sn": 22.8,
+  "ilk5te_en_az_3_dogrudan_emsal_olan_soru": 2
+ },
+ "sorular": [
+  {
+   "ad": "tevzi_tapu",
+   "daire": "H1",
+   "yil": 2022,
+   "hedef": "761664700",
+   "hedef_sira": null,
+   "sure_sn": 24.4,
+   "taranan_karar": 8662,
+   "aday": 116,
+   "siralama": "anlam",
+   "ilk5": [
+    "809167900",
+    "761980200",
+    "797079100",
+    "832370100",
+    "761875400"
+   ],
+   "ilk5_puan": [
+    1,
+    1,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "ad": "eski_calisan",
+   "daire": "H11",
+   "yil": 2023,
+   "hedef": "936502100",
+   "hedef_sira": 1,
+   "sure_sn": 15.8,
+   "taranan_karar": 7804,
+   "aday": 118,
+   "siralama": "anlam",
+   "ilk5": [
+    "936502100",
+    "933671300",
+    "950262900",
+    "1109790400",
+    "990084400"
+   ],
+   "ilk5_puan": [
+    2,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "ad": "celiskili_istinaf",
+   "daire": "H12",
+   "yil": 2022,
+   "hedef": "724186000",
+   "hedef_sira": null,
+   "sure_sn": 22.7,
+   "taranan_karar": 14408,
+   "aday": 123,
+   "siralama": "anlam",
+   "ilk5": [
+    "750970900",
+    "783814800",
+    "843817200",
+    "783032500",
+    "854921300"
+   ],
+   "ilk5_puan": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "ad": "muteahhit_ipotek",
+   "daire": "H6",
+   "yil": 2023,
+   "hedef": "989772400",
+   "hedef_sira": 3,
+   "sure_sn": 18.3,
+   "taranan_karar": 4393,
+   "aday": 104,
+   "siralama": "anlam",
+   "ilk5": [
+    "891105900",
+    "985346400",
+    "989772400",
+    "989464300",
+    "947037000"
+   ],
+   "ilk5_puan": [
+    2,
+    0,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "ad": "is_kazasi_olum",
+   "daire": "H10",
+   "yil": 2021,
+   "hedef": "654178000",
+   "hedef_sira": null,
+   "sure_sn": 26.7,
+   "taranan_karar": 17125,
+   "aday": 121,
+   "siralama": "anlam",
+   "ilk5": [
+    "733155400",
+    "670175700",
+    "683800700",
+    "765797200",
+    "733855700"
+   ],
+   "ilk5_puan": [
+    1,
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "ad": "karsilikli_bosanma",
+   "daire": "H2",
+   "yil": 2023,
+   "hedef": "985359700",
+   "hedef_sira": null,
+   "sure_sn": 19.5,
+   "taranan_karar": 6569,
+   "aday": 133,
+   "siralama": "anlam",
+   "ilk5": [
+    "982144300",
+    "922822400",
+    "958072600",
+    "982134900",
+    "930768000"
+   ],
+   "ilk5_puan": [
+    1,
+    2,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "ad": "tahkim_ucret2",
+   "daire": "H4",
+   "yil": 2021,
+   "hedef": "734699800",
+   "hedef_sira": null,
+   "sure_sn": 29.1,
+   "taranan_karar": 11550,
+   "aday": 132,
+   "siralama": "anlam",
+   "ilk5": [
+    "739986400",
+    "895524400",
+    "900915300",
+    "801468000",
+    "702896900"
+   ],
+   "ilk5_puan": [
+    1,
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "ad": "eksik_alan_kira",
+   "daire": "H3",
+   "yil": 2019,
+   "hedef": "524967900",
+   "hedef_sira": 1,
+   "sure_sn": 23.9,
+   "taranan_karar": 10709,
+   "aday": 115,
+   "siralama": "anlam",
+   "ilk5": [
+    "524967900",
+    "515644700",
+    "514673600",
+    "544665900",
+    "560764400"
+   ],
+   "ilk5_puan": [
+    2,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "ad": "isyeri_hirsizlik",
+   "daire": "C2",
+   "yil": 2022,
+   "hedef": "761439200",
+   "hedef_sira": null,
+   "sure_sn": 25.2,
+   "taranan_karar": 22000,
+   "aday": 148,
+   "siralama": "anlam",
+   "ilk5": [
+    "748048800",
+    "810542300",
+    "834314900",
+    "810190800",
+    "811531600"
+   ],
+   "ilk5_puan": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "ad": "hagb_teblig",
+   "daire": "C4",
+   "yil": 2021,
+   "hedef": "655031000",
+   "hedef_sira": null,
+   "sure_sn": 22.1,
+   "taranan_karar": 30276,
+   "aday": 142,
+   "siralama": "anlam",
+   "ilk5": [
+    "661315700",
+    "703389900",
+    "658552700",
+    "658602300",
+    "665224500"
+   ],
+   "ilk5_puan": [
+    1,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "ad": "masaj_kapatma",
+   "daire": "D10",
+   "yil": 2021,
+   "hedef": "675051900",
+   "hedef_sira": 1,
+   "sure_sn": 22.6,
+   "taranan_karar": 5610,
+   "aday": 96,
+   "siralama": "anlam",
+   "ilk5": [
+    "675051900",
+    "675132400",
+    "682915300",
+    "721350200",
+    "675153500"
+   ],
+   "ilk5_puan": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "ad": "arac_trafikten_men",
+   "daire": "D8",
+   "yil": 2020,
+   "hedef": "628306100",
+   "hedef_sira": 5,
+   "sure_sn": 23.3,
+   "taranan_karar": 1916,
+   "aday": 108,
+   "siralama": "anlam",
+   "ilk5": [
+    "628313500",
+    "640609300",
+    "642117100",
+    "630696900",
+    "628306100"
+   ],
+   "ilk5_puan": [
+    2,
+    0,
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "gecti": false
+}

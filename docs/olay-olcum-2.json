@@ -1,0 +1,490 @@
+{
+ "set_sha256": "49bab72e961996b53017f45b03ebc0a9c2a404bc398088c1c9e2b342de77fda5",
+ "bolum": "teyit",
+ "tarih": "2026-12-22",
+ "gecme_sarti": {
+  "hedef_ilk25_en_az": 7,
+  "secim": "Araci kullanan model 25 satirlik cevabi okuyup en cok 5 karar secer; hedefi bilmeyen baska bir model secilenleri puanlar (2 = dogrudan emsal, 1 = kismen, 0 = ilgisiz).",
+  "dogrudan_emsal_bulunan_soru_en_az": 9,
+  "secilenlerde_dogrudan_emsal_orani_en_az": 0.6,
+  "arama_suresi_en_cok_sn": 45,
+  "yazildigi_an": "teyit kosusundan once"
+ },
+ "ozet": {
+  "soru": 12,
+  "hedef_ilk25": 10,
+  "hedef_ilk10": 9,
+  "hedef_ilk5": 6,
+  "hedef_ilk1": 4,
+  "en_uzun_sn": 28.0,
+  "ortalama_sn": 20.9
+ },
+ "sorular": [
+  {
+   "ad": "s01",
+   "daire": "D9",
+   "yil": 2024,
+   "hedef": "1070683800",
+   "hedef_sira": 3,
+   "sure_sn": 28.0,
+   "taranan_karar": 7763,
+   "aday": 119,
+   "siralama": "anlam",
+   "ilk5": [
+    "1073238900",
+    "1073240200",
+    "1070683800",
+    "1059482600",
+    "1129587500"
+   ],
+   "secilen": [
+    {
+     "id": "1136032700",
+     "puan": 2
+    },
+    {
+     "id": "1070683800",
+     "puan": 2
+    },
+    {
+     "id": "1110897000",
+     "puan": 2
+    },
+    {
+     "id": "1073238900",
+     "puan": 2
+    },
+    {
+     "id": "1115879000",
+     "puan": 2
+    }
+   ]
+  },
+  {
+   "ad": "s02",
+   "daire": "H17",
+   "yil": 2021,
+   "hedef": "660348200",
+   "hedef_sira": 10,
+   "sure_sn": 20.9,
+   "taranan_karar": 17584,
+   "aday": 107,
+   "siralama": "anlam",
+   "ilk5": [
+    "648506500",
+    "667253100",
+    "667299300",
+    "648972600",
+    "656874700"
+   ],
+   "secilen": [
+    {
+     "id": "655884000",
+     "puan": 2
+    },
+    {
+     "id": "660662000",
+     "puan": 2
+    },
+    {
+     "id": "667132800",
+     "puan": 2
+    },
+    {
+     "id": "667114100",
+     "puan": 2
+    },
+    {
+     "id": "655298800",
+     "puan": 2
+    }
+   ]
+  },
+  {
+   "ad": "s03",
+   "daire": "H5",
+   "yil": 2021,
+   "hedef": "688712000",
+   "hedef_sira": 1,
+   "sure_sn": 20.6,
+   "taranan_karar": 15938,
+   "aday": 117,
+   "siralama": "anlam",
+   "ilk5": [
+    "688712000",
+    "725585600",
+    "631054200",
+    "690009200",
+    "642825500"
+   ],
+   "secilen": [
+    {
+     "id": "688712000",
+     "puan": 2
+    },
+    {
+     "id": "725585600",
+     "puan": 2
+    }
+   ]
+  },
+  {
+   "ad": "s04",
+   "daire": "H7",
+   "yil": 2022,
+   "hedef": "837977200",
+   "hedef_sira": 8,
+   "sure_sn": 24.0,
+   "taranan_karar": 8214,
+   "aday": 121,
+   "siralama": "anlam",
+   "ilk5": [
+    "782956200",
+    "834965100",
+    "831812600",
+    "797499500",
+    "760801300"
+   ],
+   "secilen": [
+    {
+     "id": "837965000",
+     "puan": 1
+    },
+    {
+     "id": "865180600",
+     "puan": 1
+    },
+    {
+     "id": "760801300",
+     "puan": 1
+    },
+    {
+     "id": "837977200",
+     "puan": 2
+    },
+    {
+     "id": "858278500",
+     "puan": 1
+    }
+   ]
+  },
+  {
+   "ad": "s05",
+   "daire": "C16",
+   "yil": 2019,
+   "hedef": "564831400",
+   "hedef_sira": 1,
+   "sure_sn": 19.0,
+   "taranan_karar": 8469,
+   "aday": 96,
+   "siralama": "anlam",
+   "ilk5": [
+    "564831400",
+    "555777700",
+    "564880000",
+    "490984900",
+    "571257700"
+   ],
+   "secilen": [
+    {
+     "id": "645978500",
+     "puan": 1
+    },
+    {
+     "id": "564831400",
+     "puan": 2
+    },
+    {
+     "id": "556010800",
+     "puan": 2
+    },
+    {
+     "id": "564880000",
+     "puan": 0
+    },
+    {
+     "id": "550445900",
+     "puan": 2
+    }
+   ]
+  },
+  {
+   "ad": "s06",
+   "daire": "C10",
+   "yil": 2021,
+   "hedef": "669383800",
+   "hedef_sira": null,
+   "sure_sn": 16.3,
+   "taranan_karar": 14561,
+   "aday": 107,
+   "siralama": "anlam",
+   "ilk5": [
+    "715151100",
+    "716654100",
+    "700863600",
+    "718641500",
+    "668623600"
+   ],
+   "secilen": [
+    {
+     "id": "699670000",
+     "puan": 2
+    },
+    {
+     "id": "700863600",
+     "puan": 2
+    },
+    {
+     "id": "718641500",
+     "puan": 2
+    },
+    {
+     "id": "715151100",
+     "puan": 2
+    },
+    {
+     "id": "704690100",
+     "puan": 2
+    }
+   ]
+  },
+  {
+   "ad": "s07",
+   "daire": "H2",
+   "yil": 2021,
+   "hedef": "694494900",
+   "hedef_sira": 1,
+   "sure_sn": 16.2,
+   "taranan_karar": 10293,
+   "aday": 120,
+   "siralama": "anlam",
+   "ilk5": [
+    "694494900",
+    "701676000",
+    "641974100",
+    "715037400",
+    "643370000"
+   ],
+   "secilen": [
+    {
+     "id": "672030700",
+     "puan": 0
+    },
+    {
+     "id": "694494900",
+     "puan": 2
+    },
+    {
+     "id": "703083200",
+     "puan": 1
+    }
+   ]
+  },
+  {
+   "ad": "s08",
+   "daire": "H4",
+   "yil": 2024,
+   "hedef": "1061844400",
+   "hedef_sira": 1,
+   "sure_sn": 17.0,
+   "taranan_karar": 13944,
+   "aday": 97,
+   "siralama": "anlam",
+   "ilk5": [
+    "1061844400",
+    "1119420200",
+    "1104786600",
+    "1107337100",
+    "1115270000"
+   ],
+   "secilen": [
+    {
+     "id": "1107123500",
+     "puan": 2
+    },
+    {
+     "id": "1172244100",
+     "puan": 1
+    },
+    {
+     "id": "1139395900",
+     "puan": 1
+    },
+    {
+     "id": "1061844400",
+     "puan": 2
+    },
+    {
+     "id": "1155398900",
+     "puan": 1
+    }
+   ]
+  },
+  {
+   "ad": "s09",
+   "daire": "H16",
+   "yil": 2019,
+   "hedef": "494818800",
+   "hedef_sira": 5,
+   "sure_sn": 24.8,
+   "taranan_karar": 9241,
+   "aday": 122,
+   "siralama": "anlam",
+   "ilk5": [
+    "523912600",
+    "542471700",
+    "518600000",
+    "523798300",
+    "494818800"
+   ],
+   "secilen": [
+    {
+     "id": "519235500",
+     "puan": 1
+    },
+    {
+     "id": "479942500",
+     "puan": 1
+    },
+    {
+     "id": "518211100",
+     "puan": 1
+    },
+    {
+     "id": "494818800",
+     "puan": 2
+    },
+    {
+     "id": "519011100",
+     "puan": 1
+    }
+   ]
+  },
+  {
+   "ad": "s10",
+   "daire": "D6",
+   "yil": 2025,
+   "hedef": "1161591800",
+   "hedef_sira": 24,
+   "sure_sn": 19.3,
+   "taranan_karar": 1990,
+   "aday": 96,
+   "siralama": "anlam",
+   "ilk5": [
+    "1191543800",
+    "1160041400",
+    "1185796500",
+    "1161592900",
+    "1160913400"
+   ],
+   "secilen": [
+    {
+     "id": "1191411600",
+     "puan": 1
+    },
+    {
+     "id": "1160041400",
+     "puan": 1
+    },
+    {
+     "id": "1185796500",
+     "puan": 1
+    }
+   ]
+  },
+  {
+   "ad": "s11",
+   "daire": "C4",
+   "yil": 2025,
+   "hedef": "1163297000",
+   "hedef_sira": 6,
+   "sure_sn": 17.6,
+   "taranan_karar": 21223,
+   "aday": 110,
+   "siralama": "anlam",
+   "ilk5": [
+    "1131215000",
+    "1130735400",
+    "1201372400",
+    "1172989200",
+    "1182304400"
+   ],
+   "secilen": [
+    {
+     "id": "1169248600",
+     "puan": 2
+    },
+    {
+     "id": "1182304400",
+     "puan": 2
+    },
+    {
+     "id": "1167717600",
+     "puan": 2
+    },
+    {
+     "id": "1163297000",
+     "puan": 2
+    },
+    {
+     "id": "1201372400",
+     "puan": 2
+    }
+   ]
+  },
+  {
+   "ad": "s12",
+   "daire": "D5",
+   "yil": 2024,
+   "hedef": "1127389200",
+   "hedef_sira": null,
+   "sure_sn": 27.3,
+   "taranan_karar": 21877,
+   "aday": 122,
+   "siralama": "anlam",
+   "ilk5": [
+    "1136892000",
+    "1147873900",
+    "1138952400",
+    "1160553400",
+    "1160542500"
+   ],
+   "secilen": [
+    {
+     "id": "1146851700",
+     "puan": 2
+    },
+    {
+     "id": "1155393900",
+     "puan": 1
+    },
+    {
+     "id": "1138952400",
+     "puan": 2
+    },
+    {
+     "id": "1159398400",
+     "puan": 1
+    },
+    {
+     "id": "1136854900",
+     "puan": 2
+    }
+   ]
+  }
+ ],
+ "secim_ozeti": {
+  "not": "Secen ve puanlayan iki ayri model; avukat degerlendirmesi degildir. Secim, ayni siralari veren onceki kosunun cevabiyla yapildi.",
+  "secilen": 53,
+  "dogrudan_emsal": 33,
+  "kismen": 18,
+  "ilgisiz": 2,
+  "dogrudan_emsal_orani": 0.62,
+  "dogrudan_emsal_bulunan_soru": 11,
+  "rastgele_kontrol": {
+   "karar": 24,
+   "dogrudan_emsal": 1
+  }
+ },
+ "gecti": true
+}

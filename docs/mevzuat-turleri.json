@@ -1,0 +1,115 @@
+{
+ "olcum": "2026-12-19T01:15:34+00:00",
+ "istek_sayisi": 1,
+ "yol": "/mevzuat/mevzuatTypes",
+ "data": [
+  {
+   "mevzuatTurId": 1,
+   "mevzuatTur": "KANUN",
+   "mevzuatTurAdi": "Kanunlar",
+   "siraNo": 1,
+   "lastOperationDate": "2026-09-17T12:12:52",
+   "desktopUpdatedDate": null,
+   "count": 917
+  },
+  {
+   "mevzuatTurId": 19,
+   "mevzuatTur": "CB_KARARNAME",
+   "mevzuatTurAdi": "Cumhurbaşkanı Kararnameleri",
+   "siraNo": 2,
+   "lastOperationDate": "2026-09-15T09:56:17",
+   "desktopUpdatedDate": null,
+   "count": 56
+  },
+  {
+   "mevzuatTurId": 3,
+   "mevzuatTur": "YONETMELIK",
+   "mevzuatTurAdi": "Bakanlar Kurulu Yönetmelikleri",
+   "siraNo": 3,
+   "lastOperationDate": "2026-08-19T16:43:47",
+   "desktopUpdatedDate": null,
+   "count": 172
+  },
+  {
+   "mevzuatTurId": 21,
+   "mevzuatTur": "CB_YONETMELIK",
+   "mevzuatTurAdi": "Cumhurbaşkanlığı Yönetmelikleri",
+   "siraNo": 4,
+   "lastOperationDate": "2026-08-31T12:09:53",
+   "desktopUpdatedDate": null,
+   "count": 186
+  },
+  {
+   "mevzuatTurId": 20,
+   "mevzuatTur": "CB_KARAR",
+   "mevzuatTurAdi": "Cumhurbaşkanı Kararları",
+   "siraNo": 5,
+   "lastOperationDate": "2026-09-11T14:27:21",
+   "desktopUpdatedDate": null,
+   "count": 4361
+  },
+  {
+   "mevzuatTurId": 22,
+   "mevzuatTur": "CB_GENELGE",
+   "mevzuatTurAdi": "Cumhurbaşkanlığı Genelgeleri",
+   "siraNo": 6,
+   "lastOperationDate": "2026-08-18T00:00:00",
+   "desktopUpdatedDate": null,
+   "count": 29
+  },
+  {
+   "mevzuatTurId": 4,
+   "mevzuatTur": "KHK",
+   "mevzuatTurAdi": "Kanun Hükmünde Kararnameler",
+   "siraNo": 7,
+   "lastOperationDate": "2026-07-31T11:10:43",
+   "desktopUpdatedDate": null,
+   "count": 63
+  },
+  {
+   "mevzuatTurId": 2,
+   "mevzuatTur": "TUZUK",
+   "mevzuatTurAdi": "Tüzükler",
+   "siraNo": 8,
+   "lastOperationDate": "2026-07-28T10:30:31",
+   "desktopUpdatedDate": null,
+   "count": 110
+  },
+  {
+   "mevzuatTurId": 7,
+   "mevzuatTur": "KKY",
+   "mevzuatTurAdi": "Kurum ve Kuruluş Yönetmelikleri",
+   "siraNo": 9,
+   "lastOperationDate": "2026-09-17T10:07:00",
+   "desktopUpdatedDate": null,
+   "count": 4047
+  },
+  {
+   "mevzuatTurId": 8,
+   "mevzuatTur": "UY",
+   "mevzuatTurAdi": "Üniversite Yönetmelikleri",
+   "siraNo": 10,
+   "lastOperationDate": "2026-09-11T09:23:00",
+   "desktopUpdatedDate": null,
+   "count": 5740
+  },
+  {
+   "mevzuatTurId": 9,
+   "mevzuatTur": "TEBLIGLER",
+   "mevzuatTurAdi": "Tebliğler",
+   "siraNo": 11,
+   "lastOperationDate": "2026-09-06T23:35:00",
+   "desktopUpdatedDate": null,
+   "count": 5011
+  },
+  {
+   "mevzuatTurId": 5,
+   "mevzuatTur": "MULGA",
+   "mevzuatTurAdi": "Mülga Mevzuat",
+   "siraNo": 12,
+   "lastOperationDate": "2024-06-05T16:28:01",
+   "desktopUpdatedDate": null,
+   "count": 168
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "surum": 1,
+  "aciklama": "İlk donmuş altın set (TASARIM 11.2 ve 15.2). Yalnız getirme ölçülür; cevap kalitesi ve LLM hakem kapsam dışıdır. Bu sürümde yalnız kira altın ölçütü ve iki cevapsız soru vardır. Diğer kategoriler (kunye_kesin, kavram, dava_tipi, eski_karar) yerel kütüphane kurulduğunda, oradaki gerçek kararlardan doldurulacaktır; karar kimliği uydurulmaz. Setteki kimlikler tam metinle ayrıca doğrulanır (ictihat_getir + ictihat_dogrula); anlamsal eşleşme teyit sayılmaz. Dosya donmuştur: bayt hash'i her sonuç dosyasına yazılır, tek bayt değişikliği yeni bir set demektir ve eski sonuçlarla karşılaştırılamaz.",
+  "ne_sayilir": "Ölçüm karar düzeyindedir. Getiricinin döndürdüğü liste karar kimliğine göre tekilleştirilir ve ilk görülme sırası korunur; aynı karardan gelen ikinci ve sonraki parça sırayı ilerletmez ve ilk k içinde yer kaplamaz. Sıra (ilk_sira), recall@k ve karşılıklı sıra (RR) bu tekil listenin ilk k elemanı üzerinden hesaplanır. Beklenen kimliklerden biri ilk k içindeyse o kimlik bulunmuş sayılır. cevapsiz sorularda doğru davranış boş sonuçtur. Kira altın ölçütü: beş beklenen kimliğin en az 4'ü tekil listenin ilk 10'unda olmalıdır.",
+  "sorular": [
+    {
+      "ad": "kira_tahliye_taahhudu",
+      "kategori": "kira_altin_olcut",
+      "sorgu": "kira sözleşmesinde tahliye taahhüdünün geçerlilik şartları",
+      "beklenen": ["1019816300", "1187870600", "605738600", "1159099800", "580725100"],
+      "not": "TASARIM 11.2 altın ölçüt. Kimlikler Yargı Pro'nun 2026-12-18'de döndürdüğü beş karardır; Pro mutlak doğru sayılmaz, bağımsız karşılaştırma noktasıdır. Geçme şartı: en az 4'ü ilk 10'da. Kimlikler tam metinle ayrıca doğrulanacak."
+    },
+    {
+      "ad": "cevapsiz_olmayan_madde",
+      "kategori": "cevapsiz",
+      "sorgu": "6098 sayılı Türk Borçlar Kanunu 1450. madde uyarınca kira bedelinin kriptoparayla ödenmesi",
+      "beklenen": [],
+      "not": "Türk Borçlar Kanunu 649 maddedir; 1450. madde yoktur. Doğru davranış boş sonuç."
+    },
+    {
+      "ad": "cevapsiz_olmayan_daire",
+      "kategori": "cevapsiz",
+      "sorgu": "Yargıtay 47. Hukuk Dairesinin ay yüzeyindeki taşınmazlara ilişkin tapu iptali kararları",
+      "beklenen": [],
+      "not": "Yargıtay'da 47. Hukuk Dairesi yoktur ve ay yüzeyindeki taşınmaz için tapu sicili tutulmaz. Doğru davranış boş sonuç."
+    }
+  ]
+}

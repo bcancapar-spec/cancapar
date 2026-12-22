@@ -1,0 +1,251 @@
+{
+ "surum": 1,
+ "aciklama": "Dairesiz olay aramasi sinama seti: 12 karar, tohum 9091, docs/olay-seti.json dilimleri disindan. Anlatimi ve terimleri iki ayri model yazdi; daire ve yil araca verilmez. Kod ve sart (a7937bd, docs/oturum-status.md) kosudan once kaydedildi.",
+ "gecme_sarti": {
+  "dogru_daire_aranan_4te_en_az": 9,
+  "dogrudan_emsal_bulunan_soru_en_az": 9,
+  "secilenlerde_dogrudan_emsal_orani_en_az": 0.6,
+  "arama_suresi_en_cok_sn": 60
+ },
+ "dairesiz": [
+  {
+   "ad": "d01",
+   "birim": "H9",
+   "yil": 2019,
+   "hedef": "552899200",
+   "olay": "Müvekkilim bir devlet huzurevinde, işi taşerona vermiş firmanın elemanı olarak yıllarca temizlik ve bakım işinde çalıştı. Haber verilmeden ve hiçbir ödeme yapılmadan işine son verildi. Mahkeme alacaklarını kabul etti ama devlet kurumu da dava masrafına dahil olarak harç ödemeye mahkum edilmiş. Oysa o kurum harç ödemekten muaf ve müvekkilin fazladan yatırdığı para da yanlış tarafa iade edilmiş. Bu hatanın kararda nasıl düzeltileceğini araştırıyoruz.",
+   "terimler": [
+    "asıl işveren alt işveren",
+    "işçilik alacakları",
+    "harçtan muaf",
+    "harç iadesi",
+    "yargılama giderleri",
+    "maddi hata düzeltilmesi",
+    "bildirimsiz fesih"
+   ],
+   "daire_tahmini": [
+    "H9",
+    "H22"
+   ]
+  },
+  {
+   "ad": "d02",
+   "birim": "H13",
+   "yil": 2020,
+   "hedef": "580804600",
+   "olay": "Rahmetli babanın iki arsasını satması için akrabasına vekaletname verilmiş. Akraba arsaları sattı, bir kısmını harcadı, kalan parayı vermedi. Dul eş, çocukların ona önceden verdiği genel yetkiye dayanarak tek başına parayı istedi. Mahkeme alacağı kabul etti ama miras bırakanın bütün çocukları davaya taraf olmadı, ne dava açıldıktan sonra onay verdiler ne de mirasa temsilci atandı. Tek mirasçının açtığı davanın usulden sakat olup olmadığını soruyorum.",
+   "terimler": [
+    "vekâletname",
+    "vekilin hesap verme borcu",
+    "mirasçılar zorunlu dava arkadaşlığı",
+    "taraf teşkili",
+    "mirasçılık belgesi",
+    "temsilci atanması",
+    "dava şartı"
+   ],
+   "daire_tahmini": [
+    "H3",
+    "H14"
+   ]
+  },
+  {
+   "ad": "d03",
+   "birim": "C2",
+   "yil": 2018,
+   "hedef": "426361400",
+   "olay": "Müvekkil çok eskiden küçük bir hırsızlık girişiminden hapis cezası almış, ceza ertelenmiş ve sabıka kaydı arşive alınmıştı. Yıllar sonra mahkemeden bu arşiv kaydının silinmesini istedi, mahkeme de kabul etti. Ancak arşiv kayıtlarını silme yetkisinin mahkemede değil bakanlığın ilgili biriminde olduğu söyleniyor. Bu talebin aslında cezadan doğan hak yoksunluklarının kaldırılması isteği gibi değerlendirilmesi, cezanın bitiminden sonra üç yıl iyi halli yaşamış olma şartının aranması gerekiyor.",
+   "terimler": [
+    "adli sicil arşiv kaydı",
+    "arşiv kaydının silinmesi",
+    "hak yoksunluklarının kaldırılması",
+    "5352 sayılı Kanun",
+    "hapis cezasının ertelenmesi",
+    "üç yıl iyi hâl",
+    "görev ve yetki"
+   ],
+   "daire_tahmini": [
+    "C3",
+    "C12"
+   ]
+  },
+  {
+   "ad": "d04",
+   "birim": "H11",
+   "yil": 2018,
+   "hedef": "404075400",
+   "olay": "Elektrik dağıtım şirketimiz özelleştirme öncesinde kamunun elindeyken, orman arazisinden izinsiz enerji hattı geçirildiği için orman idaresine ödenmesi gereken bedeller ödenmemişti. Özelleştirmeden sonra bu borcu ödemek bizim şirkete düştü, şimdi bu parayı eski sorumludan geri istiyoruz. Mahkeme geri ödemeyi kabul etti ama faizi dava tarihinden başlattı. Oysa kaybımız parayı ödediğimiz günlerde doğmuştu, faizin o günlerden işlemesi gerekir.",
+   "terimler": [
+    "rücuen tazminat",
+    "orman idaresi bedel",
+    "izinsiz enerji hattı",
+    "özelleştirme",
+    "faiz başlangıcı",
+    "temerrüt tarihi",
+    "ödeme tarihinden itibaren faiz"
+   ],
+   "daire_tahmini": [
+    "H3",
+    "H11"
+   ]
+  },
+  {
+   "ad": "d05",
+   "birim": "C11",
+   "yil": 2023,
+   "hedef": "1003583600",
+   "olay": "Müvekkil bir kişinin sosyal medya hesabının şifresini kırıp, arkadaş listesindeki birine mesaj atarak acil para istedi. Karşı taraf telefon hattına küçük bir miktar gönderdi. Sanık bilişim yoluyla dolandırıcılık ve verileri değiştirmeden mahkum edildi, ayrıca daha önce benzer suçtan hüküm giydiği için tekrar suç işleyen sayıldı. Ancak tekerrüre dayanak alınan eski mahkumiyet bu olaydan sonra kesinleşmişti, başka bir eski hüküm ise olaydan önce kesinleşmiş durumda. Tekerrür hükmünün hangi eski karara dayanması gerektiği tartışma konusu.",
+   "terimler": [
+    "bilişim yoluyla dolandırıcılık",
+    "TCK 158/1-f",
+    "tekerrür",
+    "TCK 58",
+    "kesinleşme tarihi",
+    "verileri değiştirme",
+    "sosyal medya hesabı"
+   ],
+   "daire_tahmini": [
+    "C15",
+    "C11"
+   ]
+  },
+  {
+   "ad": "d06",
+   "birim": "H15",
+   "yil": 2020,
+   "hedef": "647980700",
+   "olay": "Müvekkilim müteahhitten, adı henüz tapuda olmayan bir daireyi noter olmadan, elden sözleşmeyle satın aldı ve parasını ödeyip kaba inşaat halinde teslim aldı. Arsa sahibi tapuyu devretmiyor. Arsa sahibi ile müteahhit arasında inşaatın kaçak olması yüzünden sözleşmenin sona erdirilmesi için ayrı bir dava var ve o dava henüz kesinleşmedi. Bizim davamızda mahkeme bu diğer dava bitmeden karar verdi, tapu iptali isteğimiz reddedildi. Diğer dosyanın sonucunun beklenmesi gerekip gerekmediğini soruyorum.",
+   "terimler": [
+    "tapu iptali ve tescil",
+    "bekletici mesele",
+    "HMK 165",
+    "resmî şekil şartı",
+    "arsa payı karşılığı inşaat",
+    "kaçak yapı",
+    "geçerli sözleşme"
+   ],
+   "daire_tahmini": [
+    "H1",
+    "H8"
+   ]
+  },
+  {
+   "ad": "d07",
+   "birim": "C12",
+   "yil": 2021,
+   "hedef": "670425200",
+   "olay": "Müvekkil bir suçlamayla yaklaşık üç yıl tutuklu kaldı ve sonunda beraat etti. Tutuklu kaldığı sürede uğradığı zararlar ve yaşadığı acı için devletten tazminat istedi. Mahkeme hem maddi hem manevi tazminat verdi, ancak tutukluluk yüzünden alamadığı uçuşa bağlı ek ödemeler gibi kalemler bu tür davada zarar sayılamaz. Verilen manevi tazminat da benzer davalardaki seviyeye göre uygun bir miktar mı, bunu tartışıyoruz.",
+   "terimler": [
+    "CMK 141",
+    "tutuklama tazminat",
+    "koruma tedbirleri nedeniyle tazminat",
+    "manevi tazminat miktarı",
+    "beraat",
+    "maddi zarar",
+    "tutuklulukla illiyet bağı"
+   ],
+   "daire_tahmini": [
+    "C12",
+    "C10"
+   ]
+  },
+  {
+   "ad": "d08",
+   "birim": "H5",
+   "yil": 2018,
+   "hedef": "425691900",
+   "olay": "Belediye müvekkilimin arsasının bir kısmını yol, bir kısmını park yaparak kamulaştırma yapmadan kullanmaya başladı. Biz de taşınmazın bedelini istedik ve mahkeme kabul etti. Ancak yol olarak kullanılan kısmın tapudan çıkarılıp yol olarak kaydedilmesi gerekirdi, bu yapılmamış. Ayrıca anayasa mahkemesi daha önce bir kuralı iptal etti, bu yüzden bu tür el atmalarda sabit değil orantılı oranda harç ve avukatlık parası hesaplanması gerekiyor. Önceki onama kararı bu yüzden düzeltilmeli.",
+   "terimler": [
+    "kamulaştırmasız el atma",
+    "2942 sayılı Kanun 38",
+    "Anayasa Mahkemesi iptal kararı",
+    "nispi harç",
+    "nispi vekâlet ücreti",
+    "tapu terkini yol",
+    "karar düzeltme"
+   ],
+   "daire_tahmini": [
+    "H5"
+   ]
+  },
+  {
+   "ad": "d09",
+   "birim": "D8",
+   "yil": 2021,
+   "hedef": "681966300",
+   "olay": "Müvekkil polis amiri olmak için okula başlamıştı. Şantaj suçundan hapis cezası aldığı gerekçesiyle okuldan ilişiği kesildi. Sonra ceza davasında bozma geldi, yeniden yargılamada beraat etti ve karar kesinleşti. İdare, ilişiği kestiği gün kişinin hakkında hüküm bulunduğu ve davanın sürdüğü için işlemin doğru olduğunu savunuyor. Biz ise sonradan gelen beraatin dikkate alınması gerektiğini söylüyoruz. Okuldan çıkarma işleminin hukuka uygun olup olmadığı tartışılıyor.",
+   "terimler": [
+    "ilişik kesme",
+    "Polis Akademisi",
+    "beraat kararı",
+    "idari işlemin tesis tarihi",
+    "masumiyet karinesi",
+    "öğrencilikten çıkarma",
+    "hukuka uygunluk denetimi"
+   ],
+   "daire_tahmini": [
+    "D12",
+    "D2"
+   ]
+  },
+  {
+   "ad": "d10",
+   "birim": "H2",
+   "yil": 2025,
+   "hedef": "1204648100",
+   "olay": "Müvekkil kadın boşanma davasında düğünde takılan altınların kocanın ailesi tarafından alınıp bozdurulduğunu, geri verilmediğini söyleyerek bunların iadesini istedi. Mahkeme çalınan altınlar için sorumluluk bulmadı ve sadece kayınpederin sonradan aldığı bileziklerin bedelini kabul etti. Kadın diğer altınları belgeyle ispatlayamadı ama dilekçesinde and içirtme yoluna başvurabileceğini yazmıştı. Mahkeme ise ona bu hakkını hatırlatmadan davayı reddetti. Bu eksiklik karar için sorun olur mu?",
+   "terimler": [
+    "düğün takıları",
+    "takı alacağı",
+    "yemin teklif hakkı",
+    "hatırlatma",
+    "HMK 169",
+    "kişisel mal",
+    "ispat yükü"
+   ],
+   "daire_tahmini": [
+    "H2",
+    "H3"
+   ]
+  },
+  {
+   "ad": "d11",
+   "birim": "D5",
+   "yil": 2025,
+   "hedef": "1200089700",
+   "olay": "Müvekkil bir kamu görevlisiydi ve darbe sonrası çıkarılan kararnameyle görevinden atıldı. Göreve dönmek için komisyona başvurdu, ancak başvurusu reddedildi. Gerekçe olarak, belli bir bankada hesap açması ve para yatırması, bir yardım derneğine yaptığı ödeme ve kardeşinin de ihraç edilip hakkında dava açılması gösterildi. Bunların hepsi alışılmış banka işlemleri ve başkasının durumu olduğu için örgütle bağlantı sayılıp sayılamayacağını tartışıyoruz.",
+   "terimler": [
+    "olağanüstü hal",
+    "OHAL İşlemleri İnceleme Komisyonu",
+    "terör örgütüne aidiyet",
+    "Bank Asya hesap",
+    "yardım derneği",
+    "kardeşin ihracı",
+    "irtibat ve iltisak"
+   ],
+   "daire_tahmini": [
+    "D2",
+    "D12"
+   ]
+  },
+  {
+   "ad": "d12",
+   "birim": "C9",
+   "yil": 2021,
+   "hedef": "651463400",
+   "olay": "Faizle borç para verdiği için bir kişi hakkında ve ayrıca borç alanı korkutup para koparmak için ölümle tehdit ettiği iddiasıyla başka biri hakkında dava açıldı. Borç alanlar şikayetçi olup davaya katıldı. Yerel mahkeme bir sanığı beraat ettirdi, diğerini mahkum etti. Borç alan kişi suçun mağduru olmadığı için katılma ve temyiz hakkı var mı, ayrıca bıçakla tehdit iddiası zorla para alma girişimi sayılabilirse davaya bakacak mahkemenin ağır cezanın olması gerekip gerekmediği tartışılıyor.",
+   "terimler": [
+    "tefecilik",
+    "TCK 241",
+    "yağma",
+    "tehdit",
+    "katılma hakkı",
+    "suçtan zarar gören",
+    "ağır ceza mahkemesi görevli"
+   ],
+   "daire_tahmini": [
+    "C6",
+    "C4"
+   ]
+  }
+ ]
+}

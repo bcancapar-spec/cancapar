@@ -1,0 +1,386 @@
+{
+  "surum": 2,
+  "arac_tavani": 11,
+  "aciklama_butcesi_karakter": 3600,
+  "araclar": {
+    "ictihat_ara": {
+      "parametreler": {
+        "phrase": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "mahkeme": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": "YARGITAY"
+        },
+        "daire": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "tarih_baslangic": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "tarih_bitis": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "sayfa": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 1,
+          "minimum": 1
+        },
+        "max_sayfa": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 0,
+          "minimum": 0,
+          "maximum": 10
+        },
+        "snippet_butcesi": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 0,
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "ictihat_ara_coklu": {
+      "parametreler": {
+        "sorgular": {
+          "tur": "array",
+          "zorunlu": true,
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "mahkeme": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": "YARGITAY"
+        },
+        "daire": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "tarih_baslangic": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "tarih_bitis": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        }
+      }
+    },
+    "ictihat_getir": {
+      "parametreler": {
+        "belge_id": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "sayfa": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 1,
+          "minimum": 1
+        }
+      }
+    },
+    "ictihat_icinde_ara": {
+      "parametreler": {
+        "belge_id": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "ifade": {
+          "tur": "string",
+          "zorunlu": true,
+          "minLength": 3
+        },
+        "baglam": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 200,
+          "minimum": 20,
+          "maximum": 1000
+        },
+        "max_sonuc": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 10,
+          "minimum": 1,
+          "maximum": 50
+        }
+      }
+    },
+    "ictihat_dogrula": {
+      "parametreler": {
+        "belge_id": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "alinti": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "daire": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "esas_no": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "karar_no": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "tarih": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "kaynak": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": "hepsi"
+        }
+      }
+    },
+    "ictihat_onbellekte_ara": {
+      "parametreler": {
+        "sorgu": {
+          "tur": "string",
+          "zorunlu": true,
+          "minLength": 2
+        },
+        "limit": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 10,
+          "minimum": 1,
+          "maximum": 50
+        },
+        "kaynak": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": "yerel"
+        },
+        "daire": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "yil": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 0,
+          "minimum": 0,
+          "maximum": 2100
+        },
+        "olay": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": "",
+          "maxLength": 4000
+        },
+        "en_eski_yil": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 0,
+          "minimum": 0,
+          "maximum": 2100
+        },
+        "resmi": {
+          "tur": "boolean",
+          "zorunlu": false,
+          "varsayilan": true
+        }
+      }
+    },
+    "teyit_defteri": {
+      "parametreler": {
+        "ref": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "limit": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 20,
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "kaynak_durumu": {
+      "parametreler": {
+        "canli": {
+          "tur": "boolean",
+          "zorunlu": false,
+          "varsayilan": false
+        }
+      }
+    },
+    "mevzuat_ara": {
+      "parametreler": {
+        "ifade": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "tur": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "limit": {
+          "tur": "integer",
+          "zorunlu": false,
+          "varsayilan": 20,
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "mevzuat_getir": {
+      "parametreler": {
+        "mevzuat": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "madde": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "fikra": {
+          "tur": [
+            "integer",
+            "null"
+          ],
+          "zorunlu": false,
+          "varsayilan": null
+        },
+        "bent": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        },
+        "tekrar_sirasi": {
+          "tur": [
+            "integer",
+            "null"
+          ],
+          "zorunlu": false,
+          "varsayilan": null
+        },
+        "bolge": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": "ana"
+        },
+        "tarih": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
+        }
+      }
+    },
+    "mevzuat_durum": {
+      "parametreler": {
+        "mevzuat": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "madde": {
+          "tur": "string",
+          "zorunlu": true
+        },
+        "tekrar_sirasi": {
+          "tur": [
+            "integer",
+            "null"
+          ],
+          "zorunlu": false,
+          "varsayilan": null
+        },
+        "bolge": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": "ana"
+        }
+      }
+    }
+  },
+  "hata_kodlari": {
+    "gecersiz_girdi": [
+      "alanlar"
+    ],
+    "rate_limit": [
+      "retry_after_sn",
+      "kaynak"
+    ],
+    "upstream": [
+      "gecici"
+    ],
+    "donusturme": [],
+    "beklenmeyen": [
+      "tur"
+    ],
+    "kaynak_durduruldu": [
+      "tur",
+      "bekleme_sn"
+    ],
+    "kaynak_degismis": [
+      "gecici"
+    ],
+    "kisisel_veri_reddedildi": [
+      "turler"
+    ],
+    "bulunamadi": [
+      "kaynak"
+    ],
+    "kaynak_kapali": [
+      "kaynak",
+      "sebep"
+    ]
+  },
+  "uyari_kodlari": [
+    "filtre_istemci_tarafi",
+    "filtre_sorgudan_turetildi",
+    "istenmeyen_tur",
+    "kismi_sonuc",
+    "kunye_tekillestirildi",
+    "veriseti_kopru_kapali",
+    "veriseti_yalniz_numara",
+    "mevzuat_katalog_eksik",
+    "mevzuat_tarihsel_surum_yok",
+    "mevzuat_dogrulanmadi",
+    "mevzuat_metin_kesildi",
+    "anlamsal_aday",
+    "anlamsal_kapali",
+    "resmi_kol_eksik",
+    "alinti_gerekce_disinda"
+  ],
+  "zarf_degismezleri": [
+    "Hata cevabinda sonuc alani bulunmaz; mesaj islemin tamamlanmadigini ve bunun 'sonuc yok' anlamina gelmedigini soyler.",
+    "Her hata kodunun zorunlu alanlari vardir (hata_kodlari).",
+    "bulunamadi ayri koddur; upstream hatasiyla karismaz ve kararin yoklugunu kanitlamaz.",
+    "Hata mesaji kullanici girdisini yankilamaz.",
+    "Hata ve veri ayni cevapta birlikte bulunmaz; sonuc_yok hata degildir."
+  ]
+}

@@ -1,0 +1,45 @@
+hukuk-mcp: ucuncu taraf bildirimi
+==================================
+
+Durum (2026-12-18, S13): Bu bildirimde daha once sayilan uc uyarlanmis parca ozgun kodla yeniden yazildi;
+bu parcalarda uyarlanmis kod kalmadi. Yeni kod, eski kodun davranisini pinleyen testlere gore yazildi
+(tests/test_s13_karakterizasyon.py, altin dosya); ucuncu taraf kaynagina bakilmadi.
+
+  - Jeton kovasi ve 429 geri basinci (src/hukuk_mcp/ratelimit.py): kuramsal varis zamani (GCRA) ile.
+  - Daire kisaltma -> tam ad esleme listesi (src/hukuk_mcp/normalize.py): daire aileleri + kurul kaydi,
+    taniyici zinciri.
+  - Bedesten istek/yanit kodu (src/hukuk_mcp/sources/bedesten.py): tel bicimi sabitleri, govde kurucular,
+    dogrulayicilar, satir ayristirma.
+
+Kalan bilgi: Bedesten'in tel bicimi (uc yollari, alan adlari, sabit degerler) ve daire adlari (upstream
+`birimAdi` degerleri) upstream'in arayuzudur ve upstream tarafindan belirlenir. Bu arayuzun calisan ilk
+ornegi asagidaki projede gorulmustur; atif bu nedenle korunur:
+
+  saidsurucu/yargi-mcp  (https://github.com/saidsurucu/yargi-mcp)
+
+Proje sahibinin karariyla (2026-12-18) bu bildirim ve lisans metni korunur.
+
+Yukaridaki proje MIT Lisansi altindadir. Lisans metni aynen asagida verilmistir:
+
+------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2025 saidsurucu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
