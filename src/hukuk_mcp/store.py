@@ -469,6 +469,13 @@ class Store:
         return {"mevzuat_id": mevzuat_id, "raw": zlib.decompress(r["raw_z"]), "raw_sha256": r["raw_sha256"], "kodlama": r["kodlama"],
                 "ilk_gozlem": r["ilk_gozlem"], "son_gozlem": r["son_gozlem"]}
 
+    def mevzuat_doc_ozetleri(self) -> list[tuple[str, str]]:
+        """Her mevzuatin en son gozlenen belgesi: (mevzuat_id, raw_sha256). Ham metin okunmaz."""
+        with self._lock:
+            return [(r[0], r[1]) for r in self._db.execute(
+                "SELECT mevzuat_id, raw_sha256 FROM mevzuat_doc d WHERE gozlem_no=(SELECT MAX(gozlem_no) FROM mevzuat_doc "
+                "WHERE mevzuat_id=d.mevzuat_id) ORDER BY mevzuat_id")]
+
     def mevzuat_surum_sayisi(self, mevzuat_id: str) -> int:
         with self._lock:
             return int(self._db.execute("SELECT COUNT(*) FROM mevzuat_doc WHERE mevzuat_id=?", (mevzuat_id,)).fetchone()[0])

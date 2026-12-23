@@ -1,0 +1,142 @@
+# Amaç ve çalışma süreci
+
+Bu belge hukuk-mcp'nin neden yapıldığını, hangi kararlarla ve hangi sırayla kurulduğunu, neyin ölçüldüğünü, neyin işe yaramadığını anlatır.
+
+**Hazırlayan: Av. Bayram Can Çapar.** Amacı, tasarım kararları, kabul şartları ve hukuki değerlendirme ona aittir. Kod, testler ve ölçümler onun yönetiminde yapay zeka aracıyla (Claude Code) yazıldı. © 2026, MIT lisansı.
+
+## 1. Amaç
+
+Bir avukat araştırmaya anahtar kelimeyle değil, olayla başlar: "Müvekkilimin kiracısı taahhüt verdi, çıkmıyor." Sohbet eden yapay zeka araçları bu cümleyi anlar ama iki tehlike taşır: var olmayan bir kararı gerçekmiş gibi gösterebilir, kanunun eski ya da değişmiş metnini bugünkü metin gibi aktarabilir. Yanlış künye ya da yanlış madde dilekçeye girerse bedelini müvekkil öder.
+
+Kurulmak istenen sistem şudur:
+
+1. Olay kendi cümleleriyle anlatılır, benzer kararlar bulunur.
+2. Bulunan her karar ve madde resmi metinle karşılaştırılır.
+3. Karşılaştırmanın sonucu, avukatın kendi gözüyle denetleyebileceği bir **kanıtla** sunulur: resmi sayfanın adresi, metnin alındığı zaman, resmi metinden alınan bölüm, belgenin parmak izi.
+4. Sistem avukatın kendi bilgisayarında çalışır.
+
+## 2. İlkeler
+
+| İlke | Neden | Sistemdeki karşılığı |
+|---|---|---|
+| Yanlış "doğrulandı" demek, "bulamadım" demekten pahalıdır | Yanlış teyit dilekçeye girer; bulunamayan karar yalnız zaman kaybettirir | Emin olunmayan her durumda `KISMI` ya da `BELIRSIZ` döner |
+| Teyit yalnız resmi metinle yapılır | Yerel arşiv üçüncü kişinin derlemesidir | Arşiv yalnız aday bulur; künye ve alıntı resmi metinden denetlenir |
+| Ölçüt, testin geçmesi değil sistemin çalışmasıdır | Geçen test, uygulamada çalışmayan bir araç için anlam taşımaz | Her değişiklik uygulamanın başlattığı komutla gerçek veride denenir |
+| Kabul şartı ölçümden önce yazılır | Sonuç görüldükten sonra konan şart her sonucu başarı gösterir | Geçilemeyen şartlar da bu belgede yazılıdır |
+| Resmi sitenin sınırına uyulur | Engel aşmak hem doğru değildir hem erişimi kapatır | İstekler aralıklıdır; 429, 403 ya da doğrulama sayfasında durulur |
+| Özgünlük | Başka projelerden kod kopyalanmadı | İncelenen depolardan yalnız fikir alındı; arayüz atıfları `NOTICE` dosyasındadır |
+| Gizlilik | Olay anlatımı müvekkil bilgisi taşıyabilir | Anlatım resmi siteye gitmez; sorgu günlüğe, alıntı deftere yazılmaz |
+
+## 3. Çalışma biçimi
+
+Her adım aynı sırayla yürüdü: önce ihtiyaç ve kural yazıldı, sonra test, sonra kod. Test geçince değişiklik gerçek veride denendi. Deneme çoğu zaman testin görmediği bir kusur çıkardı; kusur önce teste, sonra koda işlendi. Dışarıya etkisi olan her adımda (indirme, resmi siteye istek, yayın) ve saklama biçimi gibi seçimlerde karar Av. Çapar'dan alındı.
+
+## 4. Süreç
+
+### 18 Aralık 2026: inceleme, tasarım, çekirdek
+- Türk hukuku için yazılmış açık kaynak araçlar okundu. İncelenenlerin hiçbirinde künye ve alıntıyı resmi metinle karşılaştırıp kayda geçirme temel kural yapılmamıştı. Sistemin merkezine bu kondu.
+- Tasarım belgesi yazıldı; karar arama, belge getirme, künye ve alıntı teyidi, teyit defteri kuruldu.
+- Resmi sitenin davranışı 29 istekle ölçüldü. Yaklaşık 3,6 saniye aralıkla 24. istekte site durdurdu. Aralık 6 saniyeye çıkarıldı.
+- 11.045.085 kararlık açık veri seti indirildi ve her dosyası özetiyle doğrulandı. Setten 20 karar resmi metinle karşılaştırıldı: 20'sinin de metni aynıydı.
+- Kanun listesi alındı (917 kanun). Beş temel kanunun 2.851 maddesi ayrıştırıldı; 15 madde ayrı bir kaynaktaki metinle karşılaştırıldı, içerik farkı çıkmadı.
+
+### 19-21 Aralık: çalışır hale getirme
+- Testler geçiyordu ama sunucu hiçbir uygulamaya kayıtlı değildi; yani kullanıcı için çalışmıyordu. Claude Code ve Claude Desktop'a kaydedildi, belgelerdeki her komut yazıldığı gibi çalıştırılıp düzeltildi.
+- KHK ve Cumhurbaşkanlığı Kararnameleri eklendi.
+- Teyit ölçüldü: 20 gerçek alıntının 20'si doğrulandı, bozulan 5 alıntının 5'i reddedildi, 5 uydurma künyenin 5'ine "belirsiz" dendi.
+- Bu ölçüm gerçek bir kusur çıkardı: resmi site tarihi saat dilimi farkıyla veriyordu, sistem her kararı bir gün erken gösteriyordu. Düzeltildi.
+- Olay anlatımıyla arama eklendi. İlk ölçüm şartı geçmedi; yöntem değiştirildi, yeni olaylarla yapılan ölçüm geçti.
+
+### 22 Aralık: arama kalitesi
+- 11 milyon kararın tamamı için kelime dizini kuruldu (17 dakika). Daire bilinmese de olayın yoğunlaştığı daireler bulunur oldu.
+- Dört yerel dil modeli aynı koşullarda, tek tek karşılaştırıldı. Kabul şartını yalnız BİLGE geçti ve ikinci sıralayıcı olarak eklendi.
+- 177 karar resmi siteden çekilip denetlendi: 177'si de gerçekti.
+- 52 karar, hangi yöntemin bulduğu gizlenerek avukat tarafından puanlandı.
+- Daire ve tarih de artık resmi metnin kendisinden denetleniyor.
+- Aynı aramaya resmi sitedeki yeni kararlar eklendi. Üç kabul şartından ikisi geçilemedi; bu kol destek olarak duruyor ve sınırı açıkça yazılıyor.
+
+### 23 Aralık: yayın ve kanıt
+- 0.1.0 ve 0.1.1 yayımlandı.
+- 0.2.0 ile sohbetteki model hem kararı hem kanun maddesini resmi metne karşı sınayıp sonucu avukata kanıtıyla sunuyor. Ayrıntı 5. bölümdedir.
+- Teyit kuralları yanlış onay aranarak denetlendi. Yarım sözcükle biten alıntıya, başka mahkemenin aynı numaralı kararına, okunamayan metne ve iptal edilmiş hükme "doğru" denebildiği durumlar bulundu; her biri önce teste, sonra koda işlendi.
+- **Olaydan maddeye** yolu eklendi: bulunan kararların andığı maddeler sayılır, resmi madde metinleriyle birlikte sıralanır, metin ve olay tarihindeki durumla önerilir.
+- Arama hızlandırıldı: karar metinleri hızlı okunan ikinci bir kopyadan alınıyor, dairelerin aramaları aynı anda yapılıyor. Aday seçimi her dairenin kendi kelime ağırlığıyla yapılır oldu.
+- Resmi sitenin 6 saniyelik istek aralığı cevabı bekletiyordu. Aralık değiştirilmedi; cevap en çok 30 saniye dolayında dönüyor, yeni kararların kalanı arka planda okunuyor ve aynı arama tekrarlanınca geliyor. Arka plan, başka bir araç çalışırken siteye gitmez.
+- Bilgisayarın üç işlem birimi de denendi. İki model grafik biriminde çalışıyor; işlemcide çalışan parça en az iki çekirdeği boş bırakıyor; büyük model bellekte 5 GB boş yer yoksa açılmıyor.
+- Gerçek sunucuyla farklı hukuk dallarından olaylar denendi ve testlerin görmediği kusurlar çıktı: kanun kısaltması tanınmıyordu, Kat Mülkiyeti Kanunu'nun yayım tarihi resmi sayfadaki yazım hatası yüzünden okunmuyordu, aynı numarayı taşıyan iki kanundan yanlışının adı gösterilebiliyordu, metni yerelde olmayan kanun boş dönüyordu, resmi katalogda bulunmayan değişiklik kanunları asıl kanunun önüne geçebiliyordu. Hepsi düzeltildi.
+
+## 5. Kanıt nasıl çalışır
+
+Sohbetteki model bir kararı ya da maddeyi kullanmadan önce sınar. Kararda `ictihat_dogrula`, maddede `mevzuat_getir` (alıntı ve gerekirse olay tarihiyle) çağrılır. Cevaptaki `kanit` alanı avukata olduğu gibi gösterilebilir. Gerçek bir örnek:
+
+```
+KANIT: BELİRSİZ
+Karar: Ankara 1. Asliye Ticaret Mahkemesi, E. 2023/486, K. 2024/15, T. 15.01.2024
+Künye: doğrulanamadı (uyan: daire, esas no, karar no)
+Dikkat: Resmi sayfadaki metnin başında başka numara yazıyor (2023/510, 2024/72); metin başka bir karara ait olabilir. Kararı mahkemesinden ya da UYAP'tan teyit edin.
+Resmi sayfa: https://mevzuat.adalet.gov.tr/ictihat/1003887700
+```
+
+Burada kayıt doğru görünüyor, ama resmi sayfada başka numaralı bir metin duruyor. Sistem ne "doğru" ne "yanlış" der; ne gördüğünü yazar.
+
+Kanunlarda ayrıca şunlar denetlenir: alıntı o maddede mi, başka maddede mi geçiyor; madde sonradan değişmiş mi; olay tarihinde bu metin yürürlükte miydi; alıntı maddenin eski metninden mi geliyor. Örnek: TBK m.344 2019'da değişti. 2018 tarihli bir olay için sistem bugünkü metni "aynısı" diye sunmaz, `DEGISMIS` der.
+
+Kanıtın sınırı da kanıtta yazılıdır: metnin varlığı gösterilir, kararın sizin iddianızı desteklediği gösterilmez. Kararı okumak avukatın işidir.
+
+## 6. Ölçümler
+
+Şartlar ölçümden önce yazıldı. Geçilemeyenler çıkarılmadı.
+
+| Ne ölçüldü | Sonuç | Şart |
+|---|---|---|
+| Bozulan ya da uydurulan künye ve alıntılar (21 Aralık, 10 deneme) | Hiçbirine "doğru" denmedi | geçti |
+| 98 kanun metninde alıntı sınaması (23 Aralık) | 3.000 doğru alıntının hepsi bulundu; bozulan 3.000, sayısı değiştirilen 846 ve başka maddeye yazılan 2.922 alıntının hepsi yakalandı | geçti |
+| Bilinen kanun değişikliklerinin tarihi (52 deneme) | 48'i beklendiği gibi. Kalan 4'ün ikisinde beklentinin kendisi yanlıştı, ikisinde sistem temkinli cevap verdi | |
+| Olay aramasında kaynak kararın ilk 10'a girmesi (48 olay, daire ve yıl verilmiş) | Küçük modelle 26, BİLGE ile 29 | geçti |
+| Olay araması, ilk yöntem (12 olay) | Kaynak karar 5 olayda ilk 10'da (şart 6) | **geçmedi**, yöntem değişti |
+| Olay araması, değişen yöntem (12 yeni olay) | Kaynak karar 9 olayda ilk 10'da, 10 olayda ilk 25'te (şart 7) | geçti |
+| Olay araması, daire verilmeden (12 olay) | Dört şarttan üçü sağlandı; doğrudan emsal oranı %58 (şart %60) | **geçmedi** |
+| Yeni aday seçimi, daire verilmeden, yöntemin seçildiği 36 olay | Kaynak karar ilk 10'da 9 iken 14 | geçti |
+| Yeni aday seçimi, ayrı tutulan 12 olay | İlk 10'da 6 iken yine 6; düşmedi, artmadı | geçti |
+| Hız, 24 olay, uygulamanın başlattığı komutla | Ortalama 37,8 saniyeden 24,9'a; en uzun 56,0'dan 52,5'e | geçti |
+| Resmi site de aranırken ilk cevap (5 olay) | 30-43 saniye, önce 50-60; arka plandaki okuma bittikten sonra tekrarı 2-4 saniye | |
+| Uygulanacak madde ilk 5'te, yöntemin seçildiği 48 olay | 38 | |
+| Uygulanacak madde ilk 5'te, ayrı tutulan 24 olay | 21 | |
+| Resmi siteden yeni karar kolu (24 olay) | En yakın üç yeni karardan biri 6 olayda geldi (şart 18) | **geçmedi** |
+| Avukat puanı, 8 olayın ilk 3 kararı (24 karar) | 11 doğrudan emsal, 9 kısmen ilgili, 4 ilgisiz | |
+
+Yeni aday seçiminin kazancı her yerde aynı değildir: 24 olayın ilk yarısında kaynak kararı ilk 10'a giren olay 2'den 6'ya çıktı, ikinci yarısında 3'ten 2'ye indi. Uygulanacak madde anahtarını yapay zeka hazırladı; avukat denetiminden geçmedi.
+
+Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. Yapay zekaya yaptırılan puanlama avukatınkiyle ancak yarı yarıya örtüştü; bu yüzden kalite kararı yalnız yapay zeka puanına dayandırılmadı.
+
+## 7. Yanlış çıkanlar ve ne öğretti
+
+- **"Testler geçti" yetmedi.** Sunucu hiçbir uygulamada açılmıyordu. O günden sonra ölçüt gerçek kullanım oldu.
+- **Bir günlük tarih kayması.** Doğru tarihe "hatalı", bir gün önceki yanlış tarihe "doğrulandı" deniyordu. Gerçek kararlarla yapılan ölçüm olmasa görülmeyecekti.
+- **Değişen maddeye "değişmedi" denmesi.** TBK m.344'ün 2019 değişikliği yalnız dipnotta yazıyordu ve gözden kaçıyordu. Şimdi dipnotlar ve kanun sonundaki yürürlük tabloları da okunuyor.
+- **Dipnot tek başına yanıltabiliyor.** TBK m.344'ün dipnotu "bu madde 8 yıl süreyle uygulanmaz" der; asıl hüküm yalnız tacirlerin ve tüzel kişilerin işyeri kiralarını kapsar ve kanunun sonunda yazılıdır. Kanıt artık ikisini birlikte gösteriyor.
+- **6 saniye her zaman yetmiyor.** Uzun çekimlerde site yine durdurdu. 23 Aralık gecesi temel kanunların yerel kopyaları alınırken site 429 verdi ve çekim yarısına gelmeden durduruldu.
+- **Daha küçük model daha hızlı olmadı.** BİLGE'nin 4 bite indirilmesi belirgin bir kazanç vermedi; süreyi okunan metnin uzunluğu belirliyor.
+- **Yapay zeka çipi hız kazandırmadı.** Küçük model bu birimde parça başına 52, grafik biriminde 11-14 milisaniye sürdü. Kullanılmadı.
+- **Düşük öncelikle çalıştırmak bilgisayarı korumadı, aramayı kilitledi.** Dört denemenin üçü 38 saniyede bitmedi. Yerine boş çekirdek bırakmak seçildi.
+- **Eğitim verisi olaya benzemeyince model kötüleşti.** Küçük model arşivden 5.047 çiftle uyarlandı; ayrılmış çiftlerde iyileşti, gerçek olay anlatımlarında ilk 10 isabeti 8'den 5'e indi. Açılmadı.
+- **Madde önerisinde büyük modelin sırası işe yaramadı.** "Olaya en yakın kararların andığı madde daha ağır basmalı" düşüncesi 13 kuralla denendi; hiçbiri doğru maddeyi ilk 5'e daha çok getirmedi. Sade kural kaldı.
+- **Tek soruyla yöntem seçilmez.** İlk arama ölçütü tek bir kira sorusuydu ve yöntemleri ayırt edemiyordu. Olay seti bu yüzden kuruldu ve ayrıca yayımlandı.
+
+## 8. Bilinen eksikler
+
+- Arşiv 2026'nın bir bölümünü içermiyor; yeni kararlar yalnız resmi siteden, sınırlı sayıda gelir.
+- 205 temel kanunun yarısının metni yerelde hazır; ötekiler ilk gerektiğinde resmi siteden kendiliğinden alınır (bir aramada en çok iki kanun).
+- Madde önerisi bulunan kararlara dayanır. Yeni çıkan kanunun maddesi, ona dayanan karar az olduğu için geride kalabilir.
+- Aranan karar bazı olaylarda aday listesine hiç girmiyor (daire verilmeyen 48 olayın 22'si). Sıralama ne kadar iyi olursa olsun bu kararlar bulunamaz.
+- Maddelerin eski metni çoğu değişiklikte resmi belgede yer almıyor. Bu durumda sistem eski metni uydurmaz, bulunamadığını yazar.
+- Yönetmelik ve tebliğler kapsamda değildir.
+- Sistem yalnız Windows 11'de ve tek bilgisayarda denendi.
+
+## 9. Sırada ne var
+
+Gerçek dosyalarda deneme, eksik kanun metinleri, 2026 kararlarının arşive eklenmesi ve ikinci bilgisayara kurulum. Toplu çekim resmi siteye yük bindirdiği için ayrıca karara bağlanacaktır.
+
+## 10. Bu belgede olmayanlar
+
+Günlük çalışma notları olduğu gibi yayımlanmadı; kişisel klasör yolları ve oturum ayrıntıları içeriyor. Kararların, ölçümlerin ve yanlışların özeti bu belgededir. Karar metinleri, dizinler ve model dosyaları da depoda yoktur; nereden alınacakları kurulum belgesindedir.

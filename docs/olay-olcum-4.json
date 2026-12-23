@@ -1,0 +1,540 @@
+{
+ "tarih": "2026-12-23",
+ "aciklama": "Olay aramasi, daire ve yil verilmeden, gercek sunucu (hukuk-mcp, stdio) ve butun veri seti ile. 24 olay: olay-seti teyit 12 + olay-seti-2 dairesiz 12. Ag yok.",
+ "kosu": "Ayni gun sirayla, bir seferde bir surum: eski, hiz, son (ilk 12); son, hiz, eski (ikinci 12). Olay basina surum basina bir kosu. Bilgisayarda baska isler de calisiyordu; sureler bos makinenin suresi degildir.",
+ "sart": "Hiz surumu: ilk 10 eskisiyle ayni ve ortalama en az 4 sn kisa. Aday secimi: docs/olay-secim-3.json.",
+ "surumler": {
+  "eski": {
+   "commit": "dcbd8a3",
+   "ne": "onceki surum",
+   "ozet": {
+    "olay": 24,
+    "ilk1": 3,
+    "ilk5": 4,
+    "ilk10": 5,
+    "mrr": 0.14,
+    "ortalama_sn": 37.8,
+    "ortanca_sn": 37.6,
+    "en_uzun_sn": 56.0
+   },
+   "ilk_12": {
+    "olay": 12,
+    "ilk1": 1,
+    "ilk5": 2,
+    "ilk10": 2,
+    "mrr": 0.104,
+    "ortalama_sn": 40.2,
+    "ortanca_sn": 38.7,
+    "en_uzun_sn": 56.0
+   },
+   "ikinci_12": {
+    "olay": 12,
+    "ilk1": 2,
+    "ilk5": 2,
+    "ilk10": 3,
+    "mrr": 0.176,
+    "ortalama_sn": 35.4,
+    "ortanca_sn": 34.5,
+    "en_uzun_sn": 45.1
+   }
+  },
+  "hiz": {
+   "commit": "ce7dcd4",
+   "ne": "yalniz hiz: metin deposu, daire aramalari ayni anda, kok listesi",
+   "ozet": {
+    "olay": 24,
+    "ilk1": 3,
+    "ilk5": 4,
+    "ilk10": 5,
+    "mrr": 0.14,
+    "ortalama_sn": 27.3,
+    "ortanca_sn": 25.1,
+    "en_uzun_sn": 49.0
+   },
+   "ilk_12": {
+    "olay": 12,
+    "ilk1": 1,
+    "ilk5": 2,
+    "ilk10": 2,
+    "mrr": 0.104,
+    "ortalama_sn": 31.6,
+    "ortanca_sn": 28.3,
+    "en_uzun_sn": 49.0
+   },
+   "ikinci_12": {
+    "olay": 12,
+    "ilk1": 2,
+    "ilk5": 2,
+    "ilk10": 3,
+    "mrr": 0.176,
+    "ortalama_sn": 22.9,
+    "ortanca_sn": 21.9,
+    "en_uzun_sn": 36.6
+   }
+  },
+  "son": {
+   "commit": "1741e78",
+   "ne": "hiz + daire ici kelime agirligiyla aday secimi",
+   "ozet": {
+    "olay": 24,
+    "ilk1": 5,
+    "ilk5": 5,
+    "ilk10": 8,
+    "mrr": 0.225,
+    "ortalama_sn": 24.9,
+    "ortanca_sn": 23.5,
+    "en_uzun_sn": 52.5
+   },
+   "ilk_12": {
+    "olay": 12,
+    "ilk1": 4,
+    "ilk5": 4,
+    "ilk10": 6,
+    "mrr": 0.354,
+    "ortalama_sn": 25.6,
+    "ortanca_sn": 21.8,
+    "en_uzun_sn": 52.5
+   },
+   "ikinci_12": {
+    "olay": 12,
+    "ilk1": 1,
+    "ilk5": 1,
+    "ilk10": 2,
+    "mrr": 0.097,
+    "ortalama_sn": 24.3,
+    "ortanca_sn": 23.8,
+    "en_uzun_sn": 37.3
+   }
+  }
+ },
+ "hiz_eski_ile_ilk10_satirlari_ayni_olay": 24,
+ "gecti": {
+  "hiz": true
+ },
+ "not": "Bu 24 olay aday seciminin ayar kumesindeydi; secimin bagimsiz sinamasi olay-secim-3.json teyit bolumudur (12 olay, ilk 10 6 -> 6). Kazanc iki yarida ayni yonde degil: ilk 12'de 2 -> 6, ikinci 12'de 3 -> 2.",
+ "npu": {
+  "aygitlar": [
+   "CPU",
+   "GPU",
+   "NPU"
+  ],
+  "bugun": "e5 ve BILGE grafik biriminde; grafik birimi yoksa e5 islemcide, BILGE acilmaz",
+  "e5_npu_ms_parca": 51.7,
+  "e5_npu_dort_istek_ms_parca": 73.7,
+  "e5_gpu_ms_parca": "10,6-13,5",
+  "parca": 300,
+  "puan_farki_en_cok": 0.0003,
+  "ilk_derleme_sn": "23-47",
+  "karar": "Eklenmedi: NPU grafik biriminden 4-5 kat yavas; BILGE e5'in ilk 40'ini bekledigi icin ayni anda calisma da kazandirmaz. 24 olayda ilk 10 esligi bu yuzden olculmedi."
+ },
+ "sorular": [
+  {
+   "ad": "s01",
+   "set": "olay-seti:teyit",
+   "daire": "D9",
+   "eski": {
+    "sira": 4,
+    "sn": 56.0
+   },
+   "hiz": {
+    "sira": 4,
+    "sn": 49.0
+   },
+   "son": {
+    "sira": 10,
+    "sn": 52.5
+   }
+  },
+  {
+   "ad": "s02",
+   "set": "olay-seti:teyit",
+   "daire": "H17",
+   "eski": {
+    "sira": null,
+    "sn": 55.8
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 46.9
+   },
+   "son": {
+    "sira": null,
+    "sn": 23.8
+   }
+  },
+  {
+   "ad": "s03",
+   "set": "olay-seti:teyit",
+   "daire": "H5",
+   "eski": {
+    "sira": null,
+    "sn": 43.0
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 28.5
+   },
+   "son": {
+    "sira": null,
+    "sn": 21.7
+   }
+  },
+  {
+   "ad": "s04",
+   "set": "olay-seti:teyit",
+   "daire": "H7",
+   "eski": {
+    "sira": null,
+    "sn": 42.3
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 25.8
+   },
+   "son": {
+    "sira": 1,
+    "sn": 23.7
+   }
+  },
+  {
+   "ad": "s05",
+   "set": "olay-seti:teyit",
+   "daire": "C16",
+   "eski": {
+    "sira": null,
+    "sn": 37.1
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 28.1
+   },
+   "son": {
+    "sira": null,
+    "sn": 39.3
+   }
+  },
+  {
+   "ad": "s06",
+   "set": "olay-seti:teyit",
+   "daire": "C10",
+   "eski": {
+    "sira": null,
+    "sn": 25.4
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 18.2
+   },
+   "son": {
+    "sira": null,
+    "sn": 20.4
+   }
+  },
+  {
+   "ad": "s07",
+   "set": "olay-seti:teyit",
+   "daire": "H2",
+   "eski": {
+    "sira": 1,
+    "sn": 41.3
+   },
+   "hiz": {
+    "sira": 1,
+    "sn": 27.9
+   },
+   "son": {
+    "sira": 1,
+    "sn": 18.7
+   }
+  },
+  {
+   "ad": "s08",
+   "set": "olay-seti:teyit",
+   "daire": "H4",
+   "eski": {
+    "sira": null,
+    "sn": 35.2
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 26.9
+   },
+   "son": {
+    "sira": 1,
+    "sn": 19.4
+   }
+  },
+  {
+   "ad": "s09",
+   "set": "olay-seti:teyit",
+   "daire": "H16",
+   "eski": {
+    "sira": null,
+    "sn": 39.2
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 34.1
+   },
+   "son": {
+    "sira": 1,
+    "sn": 20.1
+   }
+  },
+  {
+   "ad": "s10",
+   "set": "olay-seti:teyit",
+   "daire": "D6",
+   "eski": {
+    "sira": null,
+    "sn": 32.3
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 35.5
+   },
+   "son": {
+    "sira": null,
+    "sn": 21.9
+   }
+  },
+  {
+   "ad": "s11",
+   "set": "olay-seti:teyit",
+   "daire": "C4",
+   "eski": {
+    "sira": null,
+    "sn": 37.0
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 34.6
+   },
+   "son": {
+    "sira": 7,
+    "sn": 21.0
+   }
+  },
+  {
+   "ad": "s12",
+   "set": "olay-seti:teyit",
+   "daire": "D5",
+   "eski": {
+    "sira": null,
+    "sn": 38.1
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 23.6
+   },
+   "son": {
+    "sira": null,
+    "sn": 24.6
+   }
+  },
+  {
+   "ad": "d01",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "H9",
+   "eski": {
+    "sira": null,
+    "sn": 45.1
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 36.6
+   },
+   "son": {
+    "sira": null,
+    "sn": 37.3
+   }
+  },
+  {
+   "ad": "d02",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "H13",
+   "eski": {
+    "sira": null,
+    "sn": 32.3
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 20.4
+   },
+   "son": {
+    "sira": null,
+    "sn": 23.3
+   }
+  },
+  {
+   "ad": "d03",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "C2",
+   "eski": {
+    "sira": null,
+    "sn": 39.6
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 24.7
+   },
+   "son": {
+    "sira": null,
+    "sn": 25.3
+   }
+  },
+  {
+   "ad": "d04",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "H11",
+   "eski": {
+    "sira": null,
+    "sn": 44.5
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 22.0
+   },
+   "son": {
+    "sira": null,
+    "sn": 23.6
+   }
+  },
+  {
+   "ad": "d05",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "C11",
+   "eski": {
+    "sira": 9,
+    "sn": 34.8
+   },
+   "hiz": {
+    "sira": 9,
+    "sn": 15.9
+   },
+   "son": {
+    "sira": null,
+    "sn": 16.6
+   }
+  },
+  {
+   "ad": "d06",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "H15",
+   "eski": {
+    "sira": 1,
+    "sn": 41.4
+   },
+   "hiz": {
+    "sira": 1,
+    "sn": 21.6
+   },
+   "son": {
+    "sira": 6,
+    "sn": 25.4
+   }
+  },
+  {
+   "ad": "d07",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "C12",
+   "eski": {
+    "sira": null,
+    "sn": 39.3
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 23.7
+   },
+   "son": {
+    "sira": null,
+    "sn": 23.2
+   }
+  },
+  {
+   "ad": "d08",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "H5",
+   "eski": {
+    "sira": null,
+    "sn": 34.2
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 19.7
+   },
+   "son": {
+    "sira": null,
+    "sn": 24.0
+   }
+  },
+  {
+   "ad": "d09",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "D8",
+   "eski": {
+    "sira": null,
+    "sn": 25.8
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 22.1
+   },
+   "son": {
+    "sira": null,
+    "sn": 25.0
+   }
+  },
+  {
+   "ad": "d10",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "H2",
+   "eski": {
+    "sira": 1,
+    "sn": 24.5
+   },
+   "hiz": {
+    "sira": 1,
+    "sn": 21.4
+   },
+   "son": {
+    "sira": 1,
+    "sn": 22.1
+   }
+  },
+  {
+   "ad": "d11",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "D5",
+   "eski": {
+    "sira": null,
+    "sn": 31.6
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 25.5
+   },
+   "son": {
+    "sira": null,
+    "sn": 25.3
+   }
+  },
+  {
+   "ad": "d12",
+   "set": "olay-seti-2:dairesiz",
+   "daire": "C9",
+   "eski": {
+    "sira": null,
+    "sn": 31.5
+   },
+   "hiz": {
+    "sira": null,
+    "sn": 21.8
+   },
+   "son": {
+    "sira": null,
+    "sn": 20.0
+   }
+  }
+ ]
+}

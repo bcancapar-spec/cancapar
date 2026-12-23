@@ -57,6 +57,10 @@ class Settings:
         return self.home / "veriseti.sqlite3"
 
     @property
+    def madde_dizini_path(self) -> Path:
+        return self.home / "madde_dizini.sqlite3"
+
+    @property
     def kopru_path(self) -> Path:
         return self.home / "veriseti_kopru.json"
 

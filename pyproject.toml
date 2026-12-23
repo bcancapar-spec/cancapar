@@ -1,6 +1,6 @@
 [project]
 name = "hukuk-mcp"
-version = "0.1.1"
+version = "0.2.0"
 description = "Yerel calisan, onbellekli ve teyit defterli Turk hukuku MCP sunucusu"
 readme = "README.md"
 authors = [{name = "Bayram Can Çapar"}]
@@ -20,7 +20,7 @@ gomme = ["numpy>=1.26", "onnxruntime>=1.17", "tokenizers>=1.0"]
 grafik = ["openvino>=2026.5"]  # Intel grafik biriminde kodlama ve BILGE; yoksa arama islemcide kucuk modelle surer
 
 [project.urls]
-Repository = "https://github.com/bcancapar-spec/hukuk-mcp"
+Repository = "https://github.com/bcancapar-spec/cancapar"
 
 [project.scripts]
 hukuk-mcp = "hukuk_mcp.server:main"
@@ -31,6 +31,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+hukuk_mcp = ["*.json"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

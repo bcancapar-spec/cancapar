@@ -295,6 +295,30 @@ def canonical_birim(text: str | None) -> Optional[str]:
     return None
 
 
+_BAM_KISALTMASI = re.compile(r"\bB\s?\.?\s?A\s?\.?\s?M\b\.?", re.I)
+_BIM_KISALTMASI = re.compile(r"\bB\s?\.?\s?[İIiı]\s?\.?\s?M\b\.?")
+_YUKSEK_MAHKEME_SOZU = re.compile(r"\b(?:t\s?\.?\s?c|yarg[ıi]tay\w*|dan[ıi][şs]tay\w*|say[ıi]n|kapat[ıi]lan|ba[şs]kanl[ıi]\w*|daire\w*|karar[ıi]?|"
+                                  r"hukuk|ceza|genel|kurul\w*|hd|cd|[hcd]\d{1,2}|h|c|d|k|y|ve)\b")
+
+
+def daire_acik(text: str) -> str:
+    """Mahkeme kisaltmasini acar: 'Ankara BAM 11. HD' istinaf dairesidir, Yargitay 11. Hukuk Dairesi degildir."""
+    return _BIM_KISALTMASI.sub("Bölge İdare Mahkemesi", _BAM_KISALTMASI.sub("Bölge Adliye Mahkemesi", text))
+
+
+def baska_mahkeme_sozu(text: str, kod: str | None) -> str:
+    """Yargitay ya da Danistay dairesi olarak cozulen adda artan sozcukler ('Ankara', 'Sayistay'): bos degilse ad baska bir
+    mahkemeye ait olabilir ve kod teyide yetmez."""
+    if not kod or kod.startswith("AYIM"):
+        return ""
+    k = tr_lower(re.sub(r"['\u2019]\w*", " ", text))
+    if kod in _KAYIT:
+        for ifade in sorted((tr_lower(_KAYIT[kod].ad), *(i for i, c in _KURUL_IFADELERI if c == kod)), key=len, reverse=True):
+            k = k.replace(ifade, " ")
+        k = re.sub(rf"\b{tr_lower(kod)}\b|\b{kod.lower()}\b", " ", k)
+    return " ".join(re.sub(r"[\d\W_]+", " ", _YUKSEK_MAHKEME_SOZU.sub(" ", k)).split())
+
+
 def birim_full_name(code: str | None) -> str:
     """Upstream'e gonderilecek tam ad. 'ALL'/bos -> ''."""
     if not code or code == "ALL":

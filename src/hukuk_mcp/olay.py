@@ -190,10 +190,10 @@ def yeniden_on_durumu() -> dict:
     return {"durum": "acik", "sebep": "grafik birimi ve bos bellek ilk aramada denetlenir"}
 
 
-def birlestir(anlam: Sequence[str], kelime: Sequence[str]) -> list[str]:
+def birlestir(anlam: Sequence[str], kelime: Sequence[str], rrf_k: int = RRF_K) -> list[str]:
     """Agirlikli RRF; esitlikte anlam sirasi korunur. Yalniz anlam sirasindaki kimlikler doner."""
     k = {x: i for i, x in enumerate(kelime)}
-    puan = {x: ANLAM_AGIRLIGI / (RRF_K + i + 1) + (1.0 / (RRF_K + k[x] + 1) if x in k else 0.0) for i, x in enumerate(anlam)}
+    puan = {x: ANLAM_AGIRLIGI / (rrf_k + i + 1) + (1.0 / (rrf_k + k[x] + 1) if x in k else 0.0) for i, x in enumerate(anlam)}
     return sorted(anlam, key=lambda x: -puan[x])
 
 
@@ -304,7 +304,7 @@ class OlayArayici:
         return V @ self._kodla(ad, [olay], "sorgu")[0], V
 
     # ------------------------------------------------------------ siralama
-    def sirala(self, olay: str, adaylar: Sequence[tuple[str, str]]) -> list[dict]:
+    def sirala(self, olay: str, adaylar: Sequence[tuple[str, str]], rrf_k: int = RRF_K) -> list[dict]:
         """adaylar: kelime sirasiyla [(kimlik, metin)]. Donus: {'kimlik', 'olay', 'ek', 'ek_rol', 'puan', 'benzer': [kimlik...]};
         ek = anlatima en yakin gerekce (basliksiz kararda govde) parcasi; puan = (asama, en yakin parcanin puani), yalniz ayni
         asamadakiler karsilastirilir."""
@@ -314,7 +314,7 @@ class OlayArayici:
             return []
         with self._kilit:
             puan, V = self._puanla("ilk", ps, olay)
-            sira = birlestir(_en_iyi(ps, puan), kelime)
+            sira = birlestir(_en_iyi(ps, puan), kelime, rrf_k)
             asama = dict.fromkeys(sira, "ilk")
             if "yeniden" in self._ac:
                 on = set(sira[:YENIDEN])
@@ -322,7 +322,7 @@ class OlayArayici:
                 on_ps = [ps[j] for j in ix]
                 try:
                     p2, _ = self._puanla("yeniden", on_ps, olay)
-                    sira = birlestir(_en_iyi(on_ps, p2), [k for k in kelime if k in on]) + sira[YENIDEN:]
+                    sira = birlestir(_en_iyi(on_ps, p2), [k for k in kelime if k in on], rrf_k) + sira[YENIDEN:]
                     puan[ix] = p2  # yalniz ayni kararin parcalari birbiriyle karsilastirilir
                     asama |= dict.fromkeys(on, "yeniden")
                     self._durum = {"durum": "acik", "model": self._model["yeniden"].kimlik}

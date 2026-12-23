@@ -76,6 +76,8 @@ class SurecKodlayici:
         # -P: calisma klasoru modul yoluna girmez; sunucu Claude'un actigi herhangi bir klasorde baslar.
         komut = [sys.executable, "-P", "-m", "hukuk_mcp.model_sureci", ad] if isinstance(ad, str) else ad
         self._sure = sure_sn
+        # Dusuk oncelik verilmez. Olcum (2026-12-23, islemci %70-77 dolu, ayni is ayni anda): normal 2,8-8,8 sn, dusuk oncelikli dort
+        # kosunun ucunde 38 sn'de bitmedi. Acilamayan model isabeti dusurur; is zaten grafik biriminde, islemci payi is_parcacigi'nda.
         self._p = subprocess.Popen(komut, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.pid = self._p.pid

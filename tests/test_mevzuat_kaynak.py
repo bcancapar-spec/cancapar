@@ -93,6 +93,9 @@ def test_mevzuat_referansi(girdi, beklenen):
 @pytest.mark.parametrize("girdi,tur,no", [
     ("KHK 375", "KHK", "375"), ("khk  696", "KHK", "696"), ("Kanun 4857", "KANUN", "4857"), ("KANUN 6098", "KANUN", "6098"),
     ("CBK 1", "CB_KARARNAME", "1"), ("CB_KARARNAME 1", "CB_KARARNAME", "1"), ("cbk 17", "CB_KARARNAME", "17"),
+    # 2026-12-23: mulga, tuzuk ve yonetmelik kataloglari kuruldu; tuzuk numaralari 8 hanelidir (20135150)
+    ("Mülga 818", "MULGA", "818"), ("mulga_khk 556", "MULGA_KHK", "556"), ("Tüzük 20135150", "TUZUK", "20135150"),
+    ("YONETMELIK 5", "YONETMELIK", "5"), ("cb_yonetmelik 2646", "CB_YONETMELIK", "2646"),
 ])
 def test_mevzuat_referansi_tur_oneki(girdi, tur, no):
     r = parse_mevzuat_ref(girdi)
@@ -100,7 +103,7 @@ def test_mevzuat_referansi_tur_oneki(girdi, tur, no):
 
 
 @pytest.mark.parametrize("girdi", ["", "https://mevzuat.gov.tr/x", "bedesten:1", "mevzuat:../x", "TBK 344", "6098a", "1234567",
-                                   "khk", "KHK 37a", "KHK 375 344", "YONETMELIK 5"])
+                                   "khk", "KHK 37a", "KHK 375 344", "TEBLIG 5"])
 def test_mevzuat_referansi_reddi(girdi):
     with pytest.raises(GecersizGirdi) as ei:
         parse_mevzuat_ref(girdi)

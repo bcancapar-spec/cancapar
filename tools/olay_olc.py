@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     kok = Path(__file__).resolve().parent.parent
     ap.add_argument("--set", type=Path, default=kok / "docs" / "olay-seti.json")
-    ap.add_argument("--bolum", choices=("gelistirme", "sinama", "teyit", "dairesiz"), default="sinama")
+    ap.add_argument("--bolum", choices=("gelistirme", "sinama", "teyit", "dairesiz", "ayar"), default="sinama")
     ap.add_argument("--rapor", type=Path, required=True)
     ap.add_argument("--parcalar", type=Path)
     ap.add_argument("--dairesiz", action="store_true", help="daire ve yil vermeden, butun veri setinde (kelime dizini gerekir)")

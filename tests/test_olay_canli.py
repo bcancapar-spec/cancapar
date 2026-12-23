@@ -10,6 +10,7 @@ from datetime import date
 
 import httpx
 import pytest
+from fastmcp import Client
 
 pytest.importorskip("numpy")
 pytest.importorskip("pyarrow")
@@ -182,13 +183,190 @@ async def test_sure_dolunca_beklenmez(osrv, monkeypatch):
     async def asili(request):
         await asyncio.sleep(30)
 
-    monkeypatch.setattr(oc, "SURE_SN", 0.3)
+    monkeypatch.setattr(oc, "BEKLE_SN", 0.3)
     cl = BedestenClient(ayar, transport=httpx.MockTransport(asili), sleep=_nosleep)
     srv = create_server(ayar, store=st, client=cl, kodlayici=lambda: k)
     t = time.monotonic()
     r = await ara(srv, daire="H3")
     assert time.monotonic() - t < 10 and r["sonuclar"]
-    assert r["resmi"]["durum"] == "alinamadi" and "sure" in r["resmi"]["sebep"]
+    assert r["resmi"]["durum"] == "suruyor" and r["resmi"]["okunan"] == 0 and r["resmi"]["sonuclar"] == []
+
+
+def _kapili_site(k, fake, ayar, st, monkeypatch, adet):
+    """Karar metnini ancak `srv.kapi` izin verdikce veren site; testler sureye degil izne bakar. Hepsi arsivde yok."""
+    cok = [_yeni(f"82{i:04}", "3. Hukuk Dairesi", 100 + i, 200 + i, f"2026-05-{i + 1:02}") for i in range(adet)]
+    monkeypatch.setattr(conftest, "DECISIONS", cok)
+    monkeypatch.setattr(oc, "BEKLE_SN", 0.1)
+    monkeypatch.setattr(oc, "YOKLAMA_SN", 0.02)
+    fake.belgeler = {d["documentId"]: _html("3. Hukuk Dairesi", d["esasNoSira"], d["kararNoSira"], f"Kira tahliye {d['documentId']}") for d in cok}
+    kapi = asyncio.Semaphore(0)
+
+    async def handler(request):
+        if request.url.path.endswith("/getDocumentContent"):
+            await kapi.acquire()
+        return fake.handler(request)
+
+    cl = BedestenClient(ayar, transport=httpx.MockTransport(handler), sleep=_nosleep)
+    srv = create_server(ayar, store=st, client=cl, kodlayici=lambda: k)
+    srv.istemci, srv.kapi = cl, kapi
+    return srv
+
+
+def _izin(srv, n):
+    for _ in range(n):
+        srv.kapi.release()
+
+
+async def _bekle(kosul, sn=20.0):
+    son = time.monotonic() + sn
+    while not kosul() and time.monotonic() < son:
+        await asyncio.sleep(0.02)
+    assert kosul()
+
+
+async def _kira(c, sorgu="tahliye taahhüdü, kira"):
+    return (await c.call_tool("ictihat_onbellekte_ara", {"sorgu": sorgu, "olay": OLAY, "daire": "H3"})).structured_content
+
+
+async def test_cevap_erken_doner_kalan_kararlar_arkada_okunur(osrv, monkeypatch):
+    """Kullanici istegi 2026-12-23 (hiz): arsiv sonucu hazirken resmi sitenin 6 saniyelik araliklari beklenmez."""
+    _, k, fake, (ayar, st, _) = osrv
+    srv = _kapili_site(k, fake, ayar, st, monkeypatch, 4)
+    async with Client(srv) as c:
+        _izin(srv, 2)
+        r = await _kira(c)
+        x = r["resmi"]
+        assert r["sonuclar"] and x["durum"] == "suruyor" and x["okunan"] <= 2
+        assert "resmi_kol_suruyor" in r["uyari_kodlari"] and "resmi_kol_eksik" not in r["uyari_kodlari"]
+        assert any("arka planda" in n and "ayni aramayi" in n for n in r["notlar"])
+        _izin(srv, 2)
+        await _bekle(lambda: fake.doc_calls == 4)
+        monkeypatch.setattr(oc, "BEKLE_SN", 20.0)
+        r = await _kira(c)
+        assert r["resmi"]["durum"] == "tamam" and r["resmi"]["okunan"] == 4 == fake.doc_calls and fake.search_calls == 1
+        assert not any("arka planda" in n for n in r["notlar"])
+
+
+async def test_arka_plan_baska_arac_calisirken_siteye_gitmez(osrv, monkeypatch):
+    _, k, fake, (ayar, st, _) = osrv
+    srv = _kapili_site(k, fake, ayar, st, monkeypatch, 6)
+    basladi, bitsin = asyncio.Event(), asyncio.Event()
+
+    @srv.tool(name="uzun_is")
+    async def uzun_is() -> dict:
+        basladi.set()
+        await bitsin.wait()
+        return {}
+
+    async with Client(srv) as c:
+        assert (await _kira(c))["resmi"]["durum"] == "suruyor"
+        g = asyncio.create_task(c.call_tool("uzun_is", {}))
+        await basladi.wait()
+        _izin(srv, 10)
+        await asyncio.sleep(0.5)
+        assert fake.doc_calls <= 1  # yalniz yoldaki istek
+        bitsin.set()
+        await g
+        await _bekle(lambda: fake.doc_calls == 6)
+
+
+async def test_yeni_olay_aramasi_oncekinin_okumasini_birakir(osrv, monkeypatch):
+    _, k, fake, (ayar, st, _) = osrv
+    srv = _kapili_site(k, fake, ayar, st, monkeypatch, 8)
+    async with Client(srv) as c:
+        assert (await _kira(c))["resmi"]["durum"] == "suruyor"
+        assert (await _kira(c, "kira 10000000146"))["resmi"]["durum"] == "atlandi"
+        _izin(srv, 10)
+        await asyncio.sleep(0.5)
+        assert fake.doc_calls <= 1
+
+
+async def test_ayni_anda_yapilan_iki_aramanin_okumasi_da_birakilir(osrv, monkeypatch):
+    _, k, fake, (ayar, st, _) = osrv
+    srv = _kapili_site(k, fake, ayar, st, monkeypatch, 8)
+    async with Client(srv) as c:
+        iki = await asyncio.gather(_kira(c), _kira(c, "tahliye taahhüdü, kira, kiracı"))
+        assert [r["resmi"]["durum"] for r in iki] == ["suruyor", "suruyor"]
+        assert (await _kira(c, "kira 10000000146"))["resmi"]["durum"] == "atlandi"
+        _izin(srv, 20)
+        await asyncio.sleep(0.6)
+        assert fake.doc_calls <= 2
+
+
+async def test_tekrar_hazir_kararlari_verir_fazlasi_ancak_yeniden_istenince_okunur(osrv, monkeypatch):
+    _, k, fake, (ayar, st, _) = osrv
+    srv = _kapili_site(k, fake, ayar, st, monkeypatch, 12)
+    monkeypatch.setattr(oc, "METIN", 3)
+    async with Client(srv) as c:
+        assert (await _kira(c))["resmi"]["durum"] == "suruyor"
+        _izin(srv, 3)
+        await _bekle(lambda: fake.doc_calls == 3)
+        monkeypatch.setattr(oc, "BEKLE_SN", 20.0)
+        r = await _kira(c)  # dorduncu metin kapida beklerken cevap doner
+        assert r["resmi"]["durum"] == "tamam" and r["resmi"]["okunan"] == 3 and any("siradakiler" in n for n in r["notlar"])
+        _izin(srv, 1)
+        await _bekle(lambda: fake.doc_calls == 4)
+        _izin(srv, 1)
+        await asyncio.sleep(0.5)
+        assert fake.doc_calls == 4  # cevaptan sonra fazladan istek yok
+        await srv.kapi.acquire()
+        r = await _kira(c)
+        assert r["resmi"]["durum"] == "suruyor" and r["resmi"]["okunan"] == 4 and any("arka planda" in n for n in r["notlar"])
+        _izin(srv, 3)
+        await _bekle(lambda: fake.doc_calls == 7)
+
+
+async def test_arka_plan_hiz_sirasina_girip_one_gecmez(osrv, monkeypatch):
+    """Arka plan siteye yalniz sira bosken gider; avukatin bekledigi istek en cok bir aralik bekler."""
+    _, k, fake, (ayar, st, _) = osrv
+    srv = _kapili_site(k, fake, ayar, st, monkeypatch, 6)
+    kova = {"sonraki_istek_sn": 4.0}
+    monkeypatch.setattr(srv.istemci.bucket, "snapshot", lambda: dict(kova))
+    async with Client(srv) as c:
+        assert (await _kira(c))["resmi"]["durum"] == "suruyor"
+        _izin(srv, 10)
+        await asyncio.sleep(0.5)
+        assert fake.doc_calls <= 1
+        kova["sonraki_istek_sn"] = 0.0
+        await _bekle(lambda: fake.doc_calls == 6)
+
+
+async def test_arama_iptal_edilirse_site_okumasi_da_durur(osrv, monkeypatch):
+    _, k, fake, (ayar, st, _) = osrv
+    srv = _kapili_site(k, fake, ayar, st, monkeypatch, 8)
+    monkeypatch.setattr(oc, "BEKLE_SN", 60.0)
+    async with Client(srv) as c:
+        g = asyncio.create_task(_kira(c))
+        await _bekle(lambda: fake.search_calls == 1)
+        await asyncio.sleep(0.7)
+        g.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await g
+        await asyncio.sleep(0.3)
+        _izin(srv, 10)
+        await asyncio.sleep(0.5)
+        assert fake.doc_calls <= 1
+
+
+async def test_metinler_icin_durma_istegi_kaynaga_gitmeden_uygulanir():
+    plan, _ = oc.planla("tahliye taahhüdü, kira", "H3", False, 0, 0, {"yargitay": "2026-01-01"}, date(2026, 12, 22))
+    t, cekilen = oc.Toplanan(plan=plan), []
+
+    async def liste(p):
+        return [_k(f"a{i}") for i in range(5)]
+
+    async def metin(i):
+        cekilen.append(i)
+        return "metin " + i, False
+
+    async def eski(ids):
+        return set()
+
+    async def sira():
+        return len(cekilen) < 2
+
+    await oc.topla(t, liste, metin, eski, sira)
+    assert cekilen == ["a0", "a1"] and t.durum == "kismi" and t.kalan == 3 and t.hak == oc.METIN - 2
 
 
 async def test_model_yoksa_resmi_kararlar_sitenin_sirasiyla_gelir(canli):

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import threading
 from dataclasses import dataclass, field
@@ -104,10 +105,14 @@ def donusum_dogrula(dizin: Path | str, bilgi: ModelBilgisi) -> None:
             raise GommeHatasi(f"model dosyasi eksik ya da hash'i tutmuyor: {ad}. Dosya kullanilmadi.")
 
 
+def is_parcacigi() -> int:
+    """Modelin islemcide kullanacagi is parcacigi: en cok 8, en az iki cekirdek kullanicinin islerine kalir."""
+    return max(1, min(8, (os.cpu_count() or 1) - 2))
+
+
 def bos_bellek_gb() -> Optional[float]:
     """Kullanilabilir fiziksel bellek; olculemiyorsa None."""
     import ctypes
-    import os
 
     try:
         if os.name != "nt":
@@ -182,15 +187,13 @@ class E5Kodlayici:
 
     def __init__(self, dizin: Path | str, bilgi: ModelBilgisi = E5_SMALL, parti: int = 4) -> None:
         model_dogrula(dizin, bilgi)
-        import os
-
         import numpy as np
         import onnxruntime as ort
 
         self._tk, self._np, self.bilgi, self.parti = _jetonlayici(dizin, bilgi), np, bilgi, max(1, int(parti))
         so = ort.SessionOptions()
         # Olcum 2026-12-21 (16 cekirdek, 128 parca): 8 is parcacigi/parti 4 5,6 sn; 16 is parcacigi/parti 16 9,9 sn.
-        so.intra_op_num_threads = min(8, os.cpu_count() or 1)
+        so.intra_op_num_threads = is_parcacigi()
         self._s = ort.InferenceSession(str(Path(dizin) / "model.onnx"), so, providers=["CPUExecutionProvider"])
         self.kimlik, self.boyut = f"{bilgi.ad}@{bilgi.surum[:7]}", bilgi.boyut
 
@@ -295,7 +298,6 @@ class GommeDizini:
 
 def model_dizini_bul(yol: Optional[Path | str] = None) -> Optional[Path]:
     """Verilen yol ya da HUKUK_GOMME_MODEL_DIR; ikisi de yoksa ~/.hukuk-mcp/modeller altindaki E5 dizini (varsa)."""
-    import os
 
     for aday in (yol, os.environ.get("HUKUK_GOMME_MODEL_DIR"), MODELLER / f"{E5_SMALL.ad}-{E5_SMALL.surum[:7]}"):
         if aday and Path(aday).is_dir():
@@ -305,7 +307,6 @@ def model_dizini_bul(yol: Optional[Path | str] = None) -> Optional[Path]:
 
 def bilge_dizini_bul() -> Optional[Path]:
     """HUKUK_BILGE_MODEL_DIR verildiyse yalniz orasi; yoksa modeller altindaki cevrilmis BILGE dizini (varsa)."""
-    import os
 
     aday = Path(os.environ.get("HUKUK_BILGE_MODEL_DIR") or MODELLER / f"{BILGE_1B.ad}-{BILGE_1B.surum[:7]}-int8")
     return aday if aday.is_dir() else None

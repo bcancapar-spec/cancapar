@@ -1,5 +1,5 @@
 {
-  "surum": 3,
+  "surum": 4,
   "basarili_cevap_ortak_alanlari": [
     "yapimci"
   ],
@@ -212,6 +212,11 @@
           "tur": "boolean",
           "zorunlu": false,
           "varsayilan": true
+        },
+        "olay_tarihi": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
         }
       }
     },
@@ -300,6 +305,11 @@
           "tur": "string",
           "zorunlu": false,
           "varsayilan": ""
+        },
+        "alinti": {
+          "tur": "string",
+          "zorunlu": false,
+          "varsayilan": ""
         }
       }
     },
@@ -373,10 +383,14 @@
     "mevzuat_katalog_eksik",
     "mevzuat_tarihsel_surum_yok",
     "mevzuat_dogrulanmadi",
+    "mevzuat_uygulama_kaydi",
+    "mevzuat_yerel_kopya",
     "mevzuat_metin_kesildi",
     "anlamsal_aday",
     "anlamsal_kapali",
+    "madde_onerisi_yok",
     "resmi_kol_eksik",
+    "resmi_kol_suruyor",
     "alinti_gerekce_disinda"
   ],
   "zarf_degismezleri": [
@@ -385,5 +399,17 @@
     "bulunamadi ayri koddur; upstream hatasiyla karismaz ve kararin yoklugunu kanitlamaz.",
     "Hata mesaji kullanici girdisini yankilamaz.",
     "Hata ve veri ayni cevapta birlikte bulunmaz; sonuc_yok hata degildir."
-  ]
+  ],
+  "kanit_alanlari": {
+    "ictihat_dogrula": [
+      "sonuc",
+      "kanit"
+    ],
+    "mevzuat_getir (alinti verildiginde)": [
+      "sonuc",
+      "alinti_durumu",
+      "kanit",
+      "defter_no"
+    ]
+  }
 }

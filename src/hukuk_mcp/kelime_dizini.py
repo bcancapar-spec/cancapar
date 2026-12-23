@@ -18,21 +18,28 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from queue import SimpleQueue
 from typing import Any, Iterator, Optional, Sequence
 
+from .kok_listesi import KokListesi, ListeHatasi, liste_yolu
 from .olay import ONEK, katla
 
 DIZIN_SURUMU = 1
 # Olcum 2026-12-22 (36 olay, butun veri seti): %10/24 kok 7,7 sn, %4/16 kok 3,6 sn; dogru daire ilk 5'te ikisinde de 34/36.
 SIK_ORAN = 0.04
 KOK_TAVANI = 16  # bir listede en cok bu kadar (en ender) kok
-BAGLANTI = 3  # olay aramasinin uc listesi paralel sorulur
+BAGLANTI_TAVANI = 12  # dort dairenin uc listesi ayni anda sorulur
 _KOK = re.compile(r"\b[^\W\d]\w{2,%d}" % (ONEK - 1))
 _SEMA = """
 CREATE TABLE meta(anahtar TEXT PRIMARY KEY, deger TEXT NOT NULL);
 CREATE TABLE kok_df(kok TEXT PRIMARY KEY, df INTEGER NOT NULL) WITHOUT ROWID;
 CREATE VIRTUAL TABLE k USING fts5(m, s, content='', tokenize='ascii');
 """
+
+
+def sik_siniri(satir: int) -> float:
+    """Bundan cok kararda gecen kok ayirt edici sayilmaz."""
+    return max(10, SIK_ORAN * satir)
 
 
 def dizin_yolu(kunye_db: Path) -> Path:
@@ -135,6 +142,8 @@ class KelimeDizini:
     def __init__(self, yol: Path, con: sqlite3.Connection, satir: int) -> None:
         self._yol, self._db, self.satir, self._kilit = yol, con, satir, threading.Lock()
         self._baglantilar = [con]
+        self.hizli: Optional[KokListesi] = None  # ayni sonucu hizli veren kopya; yoksa FTS5 sorulur
+        self.hizli_sebep = ""
 
     @classmethod
     def ac(cls, yol: Path, commit: str, satir: int) -> tuple[Optional["KelimeDizini"], str]:
@@ -148,7 +157,9 @@ class KelimeDizini:
         if (m.get("surum"), m.get("commit"), m.get("satir_sayisi")) != (str(DIZIN_SURUMU), commit, str(satir)):
             con.close()
             return None, "Kelime dizini baska bir veri seti surumuyle kurulmus; yeniden kurun (tools/veriseti_kelime_dizini_kur.py)."
-        return cls(yol, con, satir), ""
+        d = cls(yol, con, satir)
+        d.hizli, d.hizli_sebep = KokListesi.ac(liste_yolu(yol), commit, satir, DIZIN_SURUMU, SIK_ORAN)
+        return d, ""
 
     @staticmethod
     def _baglan(yol: Path) -> sqlite3.Connection:
@@ -157,6 +168,8 @@ class KelimeDizini:
     def close(self) -> None:
         for c in self._baglantilar:
             c.close()
+        if self.hizli is not None:
+            self.hizli.close()
 
     def _sec(self, kokler: Sequence[str]) -> list[str]:
         """Dizinde gecen koklerden ayirt edici olanlar, en ender once."""
@@ -164,39 +177,104 @@ class KelimeDizini:
         if not kokler:
             return []
         df = self._db.execute(f"SELECT kok, df FROM kok_df WHERE kok IN ({','.join('?' * len(kokler))}) ORDER BY df", kokler).fetchall()
-        ender = [k for k, n in df if n <= max(10, SIK_ORAN * self.satir)]
+        ender = [k for k, n in df if n <= sik_siniri(self.satir)]
         return (ender or [k for k, _ in df[:3]])[:KOK_TAVANI]
+
+    @staticmethod
+    def _suzgec(birim_kodu: Optional[str], yil: Optional[int], alt_kumeler: Optional[Sequence[str]],
+                en_eski_yil: Optional[int]) -> dict:
+        s: dict[str, Any] = {}
+        if birim_kodu:
+            s["birim"] = _isaret("b", birim_kodu)
+        if alt_kumeler:
+            s["altlar"] = [_isaret("a", a) for a in alt_kumeler]
+        if yil or en_eski_yil:
+            s |= {"ilk_yil": int(yil or en_eski_yil), "son_yil": int(yil) if yil else date.today().year}
+        return s
+
+    def _sor(self, kok_listeleri: Sequence[Sequence[str]], suzgecler: list[dict], n: int) -> list[list[list[int]]]:
+        """[suzgec][liste] -> en iyi n satir. Once kok listesinden; o yoksa, bozuksa ya da kok orada degilse FTS5'ten."""
+        with self._kilit:
+            secilen = [self._sec(liste) for liste in kok_listeleri]
+            if self.hizli is not None:
+                try:
+                    return self.hizli.ara(secilen, suzgecler, int(n))
+                except KeyError:  # yalniz cok gecen koklerden olusan liste
+                    pass
+                except ListeHatasi as e:
+                    self._listeyi_birak(e)
+            return self._fts(secilen, suzgecler, int(n))
+
+    def _listeyi_birak(self, e: ListeHatasi) -> None:
+        self.hizli.close()
+        self.hizli = None
+        self.hizli_sebep = (f"Kok listesi bozuk: {e}; arama kelime dizininin kendisiyle, daha az isabetli suruyor. Yeniden kurun "
+                            "(tools/kok_listesi_kur.py).")
+
+    def _fts(self, secilen: list[list[str]], suzgecler: list[dict], n: int) -> list[list[list[int]]]:
+        """Her suzgec ve her liste icin bir sorgu; hepsi ayni anda, her baglantida ayni anda tek sorgu."""
+        def ifade(s: dict, sec: list[str]) -> str:
+            suz = ["s : " + s["birim"]] if "birim" in s else []
+            if "altlar" in s:
+                suz.append("s : (" + " OR ".join(s["altlar"]) + ")")
+            if "ilk_yil" in s:
+                suz.append("s : (" + " OR ".join(_isaret("y", y) for y in range(s["ilk_yil"], s["son_yil"] + 1)) + ")")
+            return " AND ".join(suz + ["m : (" + " OR ".join(f'"{k}"' for k in sec) + ")"])
+
+        isler = [(a, b, ifade(s, sec)) for a, s in enumerate(suzgecler) for b, sec in enumerate(secilen) if sec]
+        out: list[list[list[int]]] = [[[] for _ in secilen] for _ in suzgecler]
+        if not isler:
+            return out
+        sayi = min(BAGLANTI_TAVANI, len(isler))
+        while len(self._baglantilar) < sayi:
+            self._baglantilar.append(self._baglan(self._yol))
+        bos: SimpleQueue = SimpleQueue()
+        for c in self._baglantilar[:sayi]:
+            bos.put(c)
+
+        def sor(is_: tuple[int, int, str]) -> None:
+            con = bos.get()
+            try:
+                out[is_[0]][is_[1]] = [r[0] for r in con.execute(
+                    "SELECT rowid FROM k WHERE k MATCH ? AND rank MATCH 'bm25(1.0, 0.0)' ORDER BY rank LIMIT ?", (is_[2], n))]
+            finally:
+                bos.put(con)
+
+        with ThreadPoolExecutor(sayi) as havuz:
+            list(havuz.map(sor, isler))
+        return out
 
     def ara(self, kok_listeleri: Sequence[Sequence[str]], n: int, *, birim_kodu: Optional[str] = None,
             yil: Optional[int] = None, alt_kumeler: Optional[Sequence[str]] = None,
             en_eski_yil: Optional[int] = None) -> list[list[int]]:
         """Her liste icin BM25 sirasiyla en cok n kunye satir numarasi."""
-        suz = []
-        if birim_kodu:
-            suz.append("s : " + _isaret("b", birim_kodu))
-        if alt_kumeler:
-            suz.append("s : (" + " OR ".join(_isaret("a", a) for a in alt_kumeler) + ")")
-        if yil:
-            suz.append("s : " + _isaret("y", int(yil)))
-        elif en_eski_yil:
-            suz.append("s : (" + " OR ".join(_isaret("y", y) for y in range(int(en_eski_yil), date.today().year + 1)) + ")")
+        return self._sor(kok_listeleri, [self._suzgec(birim_kodu, yil, alt_kumeler, en_eski_yil)], n)[0]
 
-        def sor(con: sqlite3.Connection, sec: list[str]) -> list[int]:
-            if not sec:
-                return []
-            ifade = " AND ".join(suz + ["m : (" + " OR ".join(f'"{k}"' for k in sec) + ")"])
-            return [r[0] for r in con.execute(
-                "SELECT rowid FROM k WHERE k MATCH ? AND rank MATCH 'bm25(1.0, 0.0)' ORDER BY rank LIMIT ?", (ifade, int(n)))]
+    def dairelerde_ara(self, kok_listeleri: Sequence[Sequence[str]], n: int, birimler: Sequence[str], *,
+                       yil: Optional[int] = None, en_eski_yil: Optional[int] = None) -> list[list[list[int]]]:
+        """[ara(..., birim_kodu=b) for b in birimler] ile ayni sonuc; dairelerin sorgulari ayni anda calisir."""
+        return self._sor(kok_listeleri, [self._suzgec(b, yil, None, en_eski_yil) for b in birimler], n) if birimler else []
 
+    def dairelerde_ara_yerel(self, kok_listeleri: Sequence[Sequence[str]], n: int, birimler: Sequence[str], *,
+                             yil: Optional[int] = None, en_eski_yil: Optional[int] = None) -> Optional[list[list[list[int]]]]:
+        """dairelerde_ara gibi, ama kok agirliklari dairenin kendi kararlarindan. None: kok listesi yok ya da bozuk."""
         with self._kilit:
-            while len(self._baglantilar) < min(BAGLANTI, len(kok_listeleri)):
-                self._baglantilar.append(self._baglan(self._yol))
-            secilen = [self._sec(liste) for liste in kok_listeleri]
-            out: list[list[int]] = []
-            with ThreadPoolExecutor(BAGLANTI) as havuz:  # her baglanti ayni anda tek sorgu calistirir
-                for i in range(0, len(secilen), BAGLANTI):
-                    out += havuz.map(sor, self._baglantilar, secilen[i:i + BAGLANTI])
-        return out
+            if self.hizli is None:
+                return None
+            try:
+                return self.hizli.dairede_ara(kok_listeleri, [self._suzgec(b, yil, None, en_eski_yil) for b in birimler], int(n))
+            except ListeHatasi as e:
+                self._listeyi_birak(e)
+                return None
+
+
+def liste_birlestir(listeler: Sequence[Sequence[int]], k: int) -> list[int]:
+    """Siralarin esit agirlikli birlesimi (RRF); esitlikte kucuk satir numarasi once."""
+    puan: Counter = Counter()
+    for liste in listeler:
+        for sira, i in enumerate(liste):
+            puan[i] += 1.0 / (k + sira + 1)
+    return sorted(puan, key=lambda i: (-puan[i], i))
 
 
 def daire_oyu(listeler: Sequence[Sequence[int]], birim: dict[int, Optional[str]], n: int) -> list[str]:

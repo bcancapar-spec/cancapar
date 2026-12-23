@@ -1,0 +1,96 @@
+{
+  "tarih": "2026-12-23",
+  "soru": "Madde oylari kelime dizininin sirasiyla mi, yakinlik modelinin (e5 + BILGE) sirasiyla mi agirliklandirilmali?",
+  "sart_olcumden_once_yazildi": {
+    "ayar": "olay-seti.json + olay-seti-2.json (48 olay). Secim olcusu: dogru madde ilk 5'te; esitlikte ilk 3, ilk 1. Bugunku kural: ilk 1'de 28, ilk 3'te 35, ilk 5'te 38, ilk 8'de 39.",
+    "kabul": "Secilen kural ayar kumesinde ilk 5'i en az 1 artirir ve ilk 8'i dusurmez. Sonra olay-seti-3.json'da (24 olay) yalniz bir kez kosulur; ilk 5 bugunku 21'in altina duserse acilmaz.",
+    "denenen_kurallar": "agirlik 1/(20+sira): kelime sirasi (bugun), model sirasi, ikisinin toplami; yakinlikta ilk 10/40 karara ek agirlik; benzer (seri) kararlarin tek oy sayilmasi"
+  },
+  "sonuc_ayar_48_olay": {
+    "kelime sirasi (bugun)": {
+      "ilk1": 28,
+      "ilk3": 35,
+      "ilk5": 38,
+      "ilk8": 39
+    },
+    "model sirasi, sabit 20": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 36,
+      "ilk8": 39
+    },
+    "model sirasi, sabit 10": {
+      "ilk1": 27,
+      "ilk3": 34,
+      "ilk5": 36,
+      "ilk8": 39
+    },
+    "model sirasi, sabit 5": {
+      "ilk1": 27,
+      "ilk3": 34,
+      "ilk5": 36,
+      "ilk8": 38
+    },
+    "toplam, sabit 20": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 37,
+      "ilk8": 39
+    },
+    "toplam, sabit 10": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 37,
+      "ilk8": 40
+    },
+    "toplam, sabit 5": {
+      "ilk1": 27,
+      "ilk3": 34,
+      "ilk5": 37,
+      "ilk8": 39
+    },
+    "kelime sirasi, seri tek oy": {
+      "ilk1": 28,
+      "ilk3": 35,
+      "ilk5": 38,
+      "ilk8": 41
+    },
+    "model 20, seri tek oy": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 37,
+      "ilk8": 40
+    },
+    "model 10, seri tek oy": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 37,
+      "ilk8": 40
+    },
+    "model 5, seri tek oy": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 37,
+      "ilk8": 39
+    },
+    "toplam 20, seri tek oy": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 37,
+      "ilk8": 41
+    },
+    "toplam 10, seri tek oy": {
+      "ilk1": 27,
+      "ilk3": 35,
+      "ilk5": 38,
+      "ilk8": 41
+    },
+    "toplam 5, seri tek oy": {
+      "ilk1": 27,
+      "ilk3": 34,
+      "ilk5": 38,
+      "ilk8": 40
+    }
+  },
+  "karar": "Acilmadi: hicbir kural ilk 5'i artirmadi (en iyi 38, bugunku de 38). Seri kararlari tek oy saymak ilk 8'i 39'dan 41'e cikardi, ama onceden yazilan sart ilk 5'te artis istiyordu. olay-seti-3 bu soru icin kosulmadi."
+}

@@ -9,14 +9,14 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from html.parser import HTMLParser
 
 from .normalize import _DASHES, tr_lower
 
 TURLER = ("ana", "ek", "gecici", "mukerrer")
-BOLGELER = ("ana", "ek", "islenemeyen")
+BOLGELER = ("ana", "ek", "islenemeyen", "eski_metin")
 YURURLUK_DEGERLERI = ("evet", "hayir", "bilinmiyor")
 
 # Tire karakterleri normalize._DASHES tablosundan turetilir: kaynak dizelerine uzun tire yazilmaz (lint, TASARIM 15.3).
@@ -112,12 +112,13 @@ class Isaret:
 class Madde:
     etiket: MaddeEtiketi
     tekrar_sirasi: int  # ayni bolgede ayni anahtarin 1-tabanli gecis sirasi
-    bolge: str  # ana, ek (ek/cetvel), islenemeyen (degistiren kanun hukumleri)
+    bolge: str  # ana, ek (ek/cetvel), islenemeyen (degistiren kanun hukumleri), eski_metin (maddenin onceki hali)
     baslik: str | None
     metin: str  # baslik satiri dahil tam madde metni
     isaretler: list[Isaret] = field(default_factory=list)
     dipnotlar: list[str] = field(default_factory=list)
     yururlukte: str = "bilinmiyor"
+    numara_notu: str | None = None  # kaynakta eksik basilmis numara siradan tamamlandiysa
 
 
 @dataclass
@@ -304,7 +305,7 @@ _TARIH = r"\d{1,2}\s*[./]\s*\d{1,2}\s*[./]\s*\d{4}"
 _TARIH_PARCA = re.compile(r"(\d{1,2})\s*[./]\s*(\d{1,2})\s*[./]\s*(\d{4})")
 _YAPILI_GOVDE = re.compile(
     rf"\s*(?:RG\s*{_T}\s*(?P<rgt>{_TARIH})\s*{_T}\s*\d+|(?P<t>{_TARIH}))\s*{_T}\s*"
-    rf"(?:(?P<tip>KHK|CBK)\s*{_T}?\s*)?(?P<no>\d{{1,5}})\s*/\s*(?P<md>\d{{1,4}}(?:\s*/\s*[^\W\d_])?)"
+    rf"(?:(?P<tip>KHK|CBK|CK)\s*(?:{_T}|/)?\s*)?(?P<no>\d{{1,5}})\s*/\s*(?P<md>\d{{1,4}}(?:\s*/\s*[^\W\d_])?)"
     r"\s*(?:md|mad|madde)?\s*\.?\s*", re.IGNORECASE)
 _TUR_SOZLERI = {"degisik": "degisik", "ek": "ek", "mulga": "mulga", "iptal": "iptal"}
 # Dort ana turun disinda isaret sayilan ifadeler; digerleri yalniz govde 'tarih-kanun/madde' bicimindeyse isarettir.
@@ -328,7 +329,8 @@ def _govde_coz(govde: str) -> tuple[str | None, str | None, str | None, bool]:
     Yapili degilse yalniz metinde tek bir tarih varsa o alinir; kanun ve madde numarasi tahmin edilmez."""
     m = _YAPILI_GOVDE.fullmatch(govde)
     if m:
-        kanun = f"{m['tip'].upper()}-{m['no']}" if m["tip"] else m["no"]
+        tip = (m["tip"] or "").upper().replace("CBK", "CK").replace("CK", "CBK")  # canli belgede "CK-27/1 md."
+        kanun = f"{tip}-{m['no']}" if tip else m["no"]
         return _tarih_norm(m["rgt"] or m["t"]), kanun, re.sub(r"\s+", "", m["md"]), True
     tarihler = re.findall(_TARIH, govde)
     return (_tarih_norm(tarihler[0]) if len(tarihler) == 1 else None), None, None, False
@@ -403,7 +405,7 @@ _YAPI_SOZU = r"(?:alt\s+)?(?:kisim|bolum|kitap|ayirim|kesim|fasil|bap)"
 _YAPI_BASLIGI = re.compile(
     rf"(?:(?:{_SIRA_SOZU}|\d{{1,3}}\s*\.|son)\s+{_YAPI_SOZU}|{_YAPI_SOZU}\s+(?:[ivxlc]+|\d{{1,3}}))(?![a-z0-9])")
 
-_ISLENEMEYEN = re.compile(r"islenemeyen\s+hukum|yururluge\s+giris\s+tarih[a-z]*\s+gosterir")
+_ISLENEMEYEN = re.compile(r"islenemeyen\s+hukum|sayili\s+(?:ana\s+)?kanuna\s+islenemeyen$|yururluge\s+giris\s+tarih[a-z]*\s+gosterir")
 _CETVEL = re.compile(
     r"\(?\s*(?:[ivxlc]+|\d{1,3})\s*\)?\s*sayili\s+(?:ek\s+)?(?:cetvel|liste|cizelge|tablo)(?:ler)?"
     r"|ek|ekler|cetvel|cetveller|ek\s+cetvel(?:ler)?|ek\s+liste(?:ler)?")
@@ -471,12 +473,17 @@ def _yapi_basligi(satir: str, k: str) -> bool | None:
     return None  # "Birinci bolum hukumleri saklidir." bir cumledir
 
 
+# Belge sonundaki "6098 SAYILI KANUNA EK VE DEGISIKLIK GETIREN MEVZUATIN ... GOSTERIR TABLO" basligi: kanun metni degil,
+# yayimcinin tablosu. Yerel 97 belgede hep buyuk harfle ve bu sozlerle baslar (olcum 2026-12-23).
+_YURURLUK_TABLOSU = re.compile(r"\d{1,5}\s+sayili\s+(?:\S+\s+){1,4}?(?:ek\s+ve\s+)?degisiklik\s+(?:getiren|yapan)\b")
+
+
 def _bolge_basligi(satir: str, k: str) -> str | None:
     """Ek/cetvel ya da degistiren kanun hukumleri bolgesi basligi ise bolge adini dondurur."""
     if len(satir) > 300:
         return None
     s = _DIPNOT_REF.sub("", k).strip().rstrip(":.").strip()
-    if _ISLENEMEYEN.search(s):
+    if _ISLENEMEYEN.search(s) and not re.match(r"\(\d", s):  # "(1) Bu Kanunun ... Islenemeyen Hukumler bolumunde" bir nottur
         return "islenemeyen"
     if _CETVEL.fullmatch(s):
         return "ek"
@@ -497,6 +504,7 @@ def _baslik_adayi(satir: str) -> bool:
     for bas, son, _ in reversed(_isaret_araliklari(s)):
         s = s[:bas] + s[son:]
     s = s.strip()
+    s = s[:-1].rstrip() if s.endswith(":") else s  # "Zamani ve masraflar:" da madde adidir (IIK 138)
     if not s or s[-1] in ".:;,!?" or ":" in s:
         return False
     if re.match(r"(?:[^\W\d_]|\d{1,2})\)", s):
@@ -517,6 +525,7 @@ class _Blok:
     govde_ilk: str = ""
     satirlar: list[int] = field(default_factory=list)
     baslik: list[int] = field(default_factory=list)
+    numara_notu: str | None = None
 
 
 def _sira_anahtari(e: MaddeEtiketi) -> tuple[int, int]:
@@ -528,6 +537,62 @@ def _sira_anahtari(e: MaddeEtiketi) -> tuple[int, int]:
 
 def _govde_metni(blok: _Blok, satirlar: list[str]) -> str:
     return "\n".join(([blok.govde_ilk] if blok.govde_ilk else []) + [satirlar[i] for i in blok.satirlar])
+
+
+_YAPISIK_DIPNOT = re.compile(r"(?<=[^\W\d_])(\d{1,3})(?=(?:\[\d{1,4}\])*$)")
+_BASLIK_SONU_DIPNOT = re.compile(r"[^\W\d_]\s*((?:\[\d{1,4}\])+)$")
+
+
+def _yapisik_dipnotlari_ayir(satirlar: list[str], tanimlar: dict[int, int]) -> None:
+    """Basligin son harfine yapisik dipnot numarasini '[n]' yapar ("Belirlenmesi2[3]", canli TBK).
+
+    Sayi basligin parcasi da olabilir ("Tablo Ek1"); dipnot sayilmasi icin n tanimli olmali ve ya sirasi gelmis olmali
+    (o ana dek anilan en buyuk numaranin bir fazlasi, ya da hemen ardindan [n+1] geliyor) ya da daha once bir baslik sonunda
+    anilmis olmali."""
+    govde = set(tanimlar.values())
+    en_buyuk, baslikta = 0, set()
+    for i, s in enumerate(satirlar):
+        if i in govde:
+            continue
+        kisa = len(s) <= _AZAMI_BASLIK_UZUNLUGU
+        m = _YAPISIK_DIPNOT.search(s) if kisa else None
+        n = int(m[1]) if m else 0
+        if n in tanimlar and (n == en_buyuk + 1 or n in baslikta or (n > en_buyuk and s.startswith(f"[{n + 1}]", m.end()))):
+            s = satirlar[i] = f"{s[:m.start()]}[{m[1]}]{s[m.end():]}"
+        sondaki = _BASLIK_SONU_DIPNOT.search(s) if kisa else None
+        if sondaki and _baslik_coz(s) is None:
+            baslikta.update(int(x) for x in _DIPNOT_REF.findall(sondaki[1]))
+        en_buyuk = max([en_buyuk, *(int(x) for x in _DIPNOT_REF.findall(s))])
+
+
+_ESKI_METIN = re.compile(r"\(\s*\d{1,2}/\d{1,2}/\d{4}\s+tarih(?:li)?\s+ve\s+\d+\s+sayili\s+[a-z]+\s+huk(?:mu|um)dur")
+
+
+def _eski_metinleri_ayir(bloklar: list[_Blok], satirlar: list[str]) -> None:
+    """Mulga kanun belgeleri once maddelerin degisiklikten onceki metinlerini, sonra kanunun kendisini yazar (canli 765,
+    818, 647). Belge '(... sayili Kanunun hukmudur.)' notlu maddeyle basliyorsa, notsuz 1-2-3 dizisine kadar olan
+    maddeler 'eski_metin' bolgesidir; dizi bulunamazsa ayrim yapilmaz."""
+    mad = [b for b in bloklar if b.tur == "madde" and b.bolge == "ana"]
+    notlu = [bool(_ESKI_METIN.search(_katla(" ".join(satirlar[i] for i in [b.satir, *b.satirlar[:1]])[:240]))) for b in mad]
+    if not mad or not notlu[0]:
+        return
+    for i in range(1, len(mad) - 2):
+        if [(b.etiket.tur, b.etiket.sayi) for b in mad[i:i + 3]] == [("ana", 1), ("ana", 2), ("ana", 3)] and not notlu[i]:
+            for b in mad[:i]:
+                b.bolge = "eski_metin"
+            return
+
+
+def _eksik_numaralari_tamamla(bloklar: list[_Blok], uyarilar: list[str]) -> None:
+    """Kaynakta '170, 1, 172' diye basilmis dizide ortadaki 171'dir (canli 765 ve 818: 171, 271, 371...). Yalniz iki komsu
+    numara tek sayi birakiyor ve basili rakam o sayinin basiysa tamamlanir; yoksa numara oldugu gibi kalir."""
+    dizi = [b for b in bloklar if b.tur == "madde" and b.bolge == "ana" and b.etiket.tur == "ana"]
+    for once, b, sonra in zip(dizi, dizi[1:], dizi[2:]):
+        n, basili = once.etiket.sayi + 1, b.etiket.sayi
+        if basili < n and not b.etiket.harf and sonra.etiket.sayi == n + 1 and str(n).startswith(str(basili)):
+            b.etiket = replace(b.etiket, sayi=n)
+            b.numara_notu = f"Resmi belgede bu maddenin numarası eksik basılmış (\"{basili}\"); sırasından {n} olduğu anlaşıldı."
+            uyarilar.append(f"{b.satir + 1}. satirda madde numarasi eksik basilmis ({basili}); siradan {n} okundu")
 
 
 def maddelere_bol(metin: str) -> BolmeSonucu:
@@ -544,6 +609,7 @@ def maddelere_bol(metin: str) -> BolmeSonucu:
         if m:
             son_dipnot[int(m[1])] = i
     dipnot_satiri = {i: n for n, i in son_dipnot.items()}
+    _yapisik_dipnotlari_ayir(satirlar, son_dipnot)
 
     bolge = "ana"
     bloklar = [_Blok("baslangic", -1, bolge, False)]
@@ -565,6 +631,9 @@ def maddelere_bol(metin: str) -> BolmeSonucu:
             bolge = yeni_bolge  # ana govdeye geri donulmez
             bloklar.append(_Blok("bolge", i, bolge, False))
             continue
+        if _YURURLUK_TABLOSU.match(k) and " SAYILI " in s:
+            bloklar.append(_Blok("bolge", i, bolge, False))  # onceki madde burada biter; bolge degismez
+            continue
         yapi = _yapi_basligi(s, k)
         if yapi is not None:
             bloklar.append(_Blok("yapi", i, bolge, yapi))
@@ -585,6 +654,9 @@ def maddelere_bol(metin: str) -> BolmeSonucu:
             bas -= 1
         blok.baslik = onceki.satirlar[bas:]
         del onceki.satirlar[bas:]
+
+    _eski_metinleri_ayir(bloklar, satirlar)
+    _eksik_numaralari_tamamla(bloklar, uyarilar)
 
     maddeler: list[Madde] = []
     sayac: Counter[tuple[str, str]] = Counter()
@@ -608,9 +680,9 @@ def maddelere_bol(metin: str) -> BolmeSonucu:
             etiket=e, tekrar_sirasi=sayac[(blok.bolge, e.anahtar())], bolge=blok.bolge, baslik=baslik,
             metin="\n".join([satirlar[blok.satir]] + [satirlar[i] for i in blok.satirlar]),
             isaretler=(isaretleri_cikar(baslik) if baslik else []) + isaretleri_cikar(govde),
-            yururlukte=yururluk_tahmini(govde)))
+            yururlukte=yururluk_tahmini(govde), numara_notu=blok.numara_notu))
 
-    # Dipnot, onu anan TEK maddeye baglanir; hic anilmayan ya da birden cok maddede anilan belge duzeyinde kalir.
+    # Dipnot onu anan her maddeye baglanir; hic anilmayan ya da birden cok maddede anilan ayrica belge duzeyinde kalir.
     anan: dict[int, list[int]] = {}
     for idx, md in enumerate(maddeler):
         for n in {int(x) for x in _DIPNOT_REF.findall((md.baslik or "") + "\n" + md.metin)}:
@@ -619,11 +691,11 @@ def maddelere_bol(metin: str) -> BolmeSonucu:
     for i in sorted(dipnot_satiri):
         n = dipnot_satiri[i]
         hedef = anan.get(n, [])
-        if len(hedef) == 1:
-            maddeler[hedef[0]].dipnotlar.append(satirlar[i])
-        else:
+        for h in hedef:
+            maddeler[h].dipnotlar.append(satirlar[i])
+        if len(hedef) != 1:
             if len(hedef) > 1:
-                uyarilar.append(f"[{n}] numarali dipnot {len(hedef)} maddede aniliyor; belge duzeyinde birakildi")
+                uyarilar.append(f"[{n}] numarali dipnot {len(hedef)} maddede aniliyor; her birine ve belgeye baglandi")
             belge_dipnotlari.append(satirlar[i])
 
     if not maddeler:
@@ -698,14 +770,15 @@ def etiket_coz(s: str) -> MaddeEtiketi | None:
 
 
 def _yeniden_baslama_sonrasi(sonuc: BolmeSonucu, hedef: Madde) -> bool:
-    """Hedefin turunde 'ana' bolge numaralamasi hedeften once (ya da hedefte) geri gittiyse True."""
+    """Hedefin turunde 'ana' bolge numaralamasi hedeften once (ya da hedefte) geri gittiyse True; ayni numaranin art arda
+    iki kez yazilmasi geri gidis degildir."""
     onceki: tuple[int, int] | None = None
     basladi = False
     for m in sonuc.maddeler:
         if m.bolge != "ana" or m.etiket.tur != hedef.etiket.tur:
             continue
         sk = _sira_anahtari(m.etiket)
-        if onceki is not None and sk <= onceki:
+        if onceki is not None and sk < onceki:  # esitlik (79, 79, 80) dizinin surdugunu gosterir
             basladi = True
         if m is hedef:
             return basladi
@@ -718,7 +791,7 @@ def madde_bul(sonuc: BolmeSonucu, etiket: MaddeEtiketi, tekrar_sirasi: int | Non
     """(durum, madde, aciklama); durum: bulundu / yok / belirsiz. Etiket bolgede birden cok geciyorsa ve
     `tekrar_sirasi` verilmemisse `belirsiz` doner; sessiz secim yapilmaz."""
     if bolge not in BOLGELER:
-        raise ValueError("bolge ana, ek ya da islenemeyen olmali")
+        raise ValueError("bolge ana, ek, islenemeyen ya da eski_metin olmali")
     if tekrar_sirasi is not None and (isinstance(tekrar_sirasi, bool) or not isinstance(tekrar_sirasi, int)
                                       or tekrar_sirasi < 1):
         raise ValueError("tekrar_sirasi 1 ya da daha buyuk bir tamsayi olmali")
@@ -753,7 +826,7 @@ def madde_bul(sonuc: BolmeSonucu, etiket: MaddeEtiketi, tekrar_sirasi: int | Non
 
 _FIKRA_NO = re.compile(r"\((\d{1,3})\)(?=\s|$|\()")
 _HARF_BENT = re.compile(r"([^\W\d_])\)(?=\s|$|\()")
-_RAKAM_BENT = re.compile(r"(\d{1,2})[.)](?=\s|$|\()")
+_RAKAM_BENT = re.compile(r"(\d{1,2})(?:[.)](?=\s|$|\()|\s*[\u2013\u2014-]\s)")  # "1." "1)" ve eski yazimda "1 - "
 
 
 def _govde_satirlari(madde: Madde) -> list[str]:
@@ -832,6 +905,11 @@ def _fikra_sec(satirlar: list[str], n: int) -> tuple[str, list[str] | None, str]
     if _metin_ici_isaret_var("\n".join(satirlar)):
         return "belirsiz", None, ("numarasiz maddede metin icinde degisiklik isareti var; eklenen ya da kaldirilan "
                                   "fikralar sayimi kaydirmis olabilir, fikra secilmedi")
+    # Bastaki "(Degisik: ...)" satiri maddenin notudur, fikra degildir; kaldirilan bir fikraya aitse sayim bilinemez.
+    while satirlar and not _bas_isaretleri_at(satirlar[0]):
+        if any(i.tur in ("mulga", "iptal") or "fikra" in (i.kapsam or "") for _, _, x in _isaret_araliklari(satirlar[0]) for i in x):
+            return "belirsiz", None, "madde kaldirilmis bir fikranin notuyla basliyor; fikra secilmedi"
+        satirlar = satirlar[1:]
     paragraflar: list[list[str]] = []
     guvenilmez: int | None = None  # bu numaradan itibaren paragraf siniri belirsiz
     onceki_bent = False
@@ -911,3 +989,26 @@ def degisiklik_zinciri(madde: Madde) -> list[dict]:
     """Maddedeki isaretlerden metin sirasinda zincir; isaret yoksa bos liste (uydurma yok)."""
     return [{"tur": i.tur, "tarih": i.tarih, "kanun_no": i.kanun_no, "madde_no": i.madde_no, "kapsam": i.kapsam,
              "ham": i.ham} for i in madde.isaretler]
+
+
+_DIPNOT_KANUN = re.compile(r"(\d{1,2}/\d{1,2}/\d{4})\s+tarihli\s+ve\s+(?:(KHK)[/-])?(\d{1,5})\s+(?:sayılı|numaralı)\s+(Kanun|KHK|Kanun Hükmünde|Cumhurbaşkanlığı Kararname)")
+_DIPNOT_AYM = re.compile(r"Anayasa Mahkemesi", re.I)
+_DIPNOT_ISLEM = (("mulga", "yürürlükten kaldırıl"), ("degisik", "değiştiril"), ("degisik", "şeklinde"), ("ek", "eklenmiş"), ("mulga", "çıkarıl"))
+
+
+def dipnot_degisiklikleri(madde: Madde) -> list[dict]:
+    """Metinde isareti olmayan, yalniz dipnotta yazan degisiklikler ('17/1/2019 tarihli ve 7161 sayili Kanunun 56 nci
+    maddesiyle ... seklinde degistirilmistir'). Islem soylemeyen dipnot (uygulama kaydi, atif) zincire girmez."""
+    out = []
+    for d in madde.dipnotlar:
+        no, m = _DIPNOT_REF.match(d), _DIPNOT_KANUN.search(d)
+        aym = _DIPNOT_AYM.search(d) and re.search(r"iptal", d)
+        islem = "iptal" if aym and not m else next((t for t, soz in _DIPNOT_ISLEM if soz in d), None)
+        if islem is None:
+            continue
+        kanun = None if m is None else ("KHK-" + m[3] if m[2] or m[4] in ("KHK", "Kanun Hükmünde") else "CBK-" + m[3] if m[4].startswith("Cumh") else m[3])
+        madde_no = re.search(r"sayılı\s+[^.;]{0,60}?(\d{1,4})\s*(?:inci|ıncı|uncu|üncü|nci|ncı|ncu|ncü)\s+maddesi", d) if m else None
+        out.append({"tur": islem, "tarih": _tarih_norm(m[1]) if m else None, "kanun_no": kanun,
+                    "madde_no": madde_no[1] if madde_no else None, "kapsam": None, "ham": d[:400],
+                    "dipnot": int(no[1]) if no else None})
+    return out

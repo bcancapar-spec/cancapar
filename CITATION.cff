@@ -6,7 +6,7 @@ type: software
 authors:
   - given-names: "Bayram Can"
     family-names: "Çapar"
-version: "0.1.1"
+version: "0.2.0"
 date-released: "2026-12-23"
 license: MIT
-repository-code: "https://github.com/bcancapar-spec/hukuk-mcp"
+repository-code: "https://github.com/bcancapar-spec/cancapar"

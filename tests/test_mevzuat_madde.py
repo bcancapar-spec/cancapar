@@ -606,10 +606,10 @@ def test_dipnot_anan_maddeye_baglanir(yeni):
     assert all(m.dipnotlar == [] for m in yeni.maddeler if m is not m4)
 
 
-def test_birden_cok_maddede_anilan_dipnot_belge_duzeyinde():
+def test_birden_cok_maddede_anilan_dipnot_her_maddeye_ve_belgeye():
     sonuc = maddelere_bol("MADDE 1 – Bir.[5]\nMADDE 2 – İki.[5]\n[5] Ortak dipnot.")
     assert sonuc.dipnotlar == ["[5] Ortak dipnot."]
-    assert all(m.dipnotlar == [] for m in sonuc.maddeler)
+    assert all(m.dipnotlar == ["[5] Ortak dipnot."] for m in sonuc.maddeler)
     assert sonuc.uyarilar
 
 
@@ -622,3 +622,119 @@ def test_bolme_sonucu_turleri(yeni):
 def test_madde_yoksa_uyari():
     sonuc = maddelere_bol("Yalnız düz metin.\nBaşka satır.")
     assert sonuc.maddeler == [] and sonuc.uyarilar
+
+
+def test_basliga_yapisik_dipnot_numarasi_baglanir_ve_basliktan_ayrilir():
+    # canli TBK: "II. Belirlenmesi2[3]"; [2] numarali dipnotu baska yerde ayracli anan yok
+    metin = ("Ad\nMADDE 1 - Bir hüküm.[1]\nII. Belirlenmesi2[3]\nMADDE 2 - İki hüküm.\nIII. Süre2\nMADDE 3 - Üç hüküm.\nMadde adı 4\n"
+             "MADDE 4 - Dört hüküm.\n[1] bir notu\n[2] Bu madde 8 yıl süreyle uygulanmaz.\n[3] üç notu\n[4] dört notu")
+    b = maddelere_bol(metin)
+    assert b.maddeler[1].dipnotlar == ["[2] Bu madde 8 yıl süreyle uygulanmaz.", "[3] üç notu"]
+    assert b.maddeler[2].dipnotlar == ["[2] Bu madde 8 yıl süreyle uygulanmaz."] and b.maddeler[3].dipnotlar == []
+    assert b.maddeler[1].baslik == "II. Belirlenmesi[2][3]" and b.maddeler[2].baslik == "III. Süre[2]"
+
+
+def test_ayni_dipnot_bir_baslikta_ayracli_otekilerde_yapisik():
+    # canli TBK 2026-12-23: m.323 "III. Kira iliskisinin devri [2]", m.325, 331, 340, 342, 343, 344, 346 ve 354'te "...2"
+    b = maddelere_bol("Ad\nMADDE 1 - Bir hüküm.[1]\nIII. Kira ilişkisinin devri [2]\nMADDE 2 - İki hüküm.\nI. Genel olarak2\nMADDE 3 - Üç hüküm.\n"
+                      "II. Belirlenmesi2[3][4]\nMADDE 4 - Dört hüküm.\nIV. Yasak2\nMADDE 5 - Beş hüküm.\n[1] bir notu\n"
+                      "[2] Bu madde 8 yıl süreyle uygulanmaz.\n[3] üç notu\n[4] dört notu")
+    assert [[d[:3] for d in m.dipnotlar] for m in b.maddeler] == [["[1]"], ["[2]"], ["[2]"], ["[2]", "[3]", "[4]"], ["[2]"]]
+
+
+def test_metin_icinde_anilan_dipnotun_sayisi_baslikta_dipnot_sayilmaz():
+    # [1] yalniz madde metninde aniliyor: basliktaki "Ek1" dipnot degil, adin parcasidir
+    b = maddelere_bol("Ad\nMADDE 1 - Bir hüküm.[1]\nTablo Ek1\nMADDE 2 - İki hüküm.[2]\nSınıf B4\nMADDE 3 - Üç hüküm.\n[1] bir notu\n[2] iki notu\n[3] üç notu\n[4] dört notu")
+    assert [[d[:3] for d in m.dipnotlar] for m in b.maddeler] == [["[1]"], ["[2]"], []]
+
+
+@pytest.mark.parametrize("ham,kanun,madde", [("(Mülga ikinci fıkra: 2/7/2018-KHK/700/145 md.)", "KHK-700", "145"),
+                                             ("(Ek: RG-10/1/2019-30651-CK-27/1 md.)", "CBK-27", "1"),
+                                             ("(Mülga: RG-15/7/2018-30479 - CK-4/799 md.)", "CBK-4", "799")])
+def test_khk_ve_kararname_isaretlerinin_canli_yazimlari(ham, kanun, madde):
+    i = isaretleri_cikar(ham)[0]
+    assert (i.kanun_no, i.madde_no) == (kanun, madde) and i.tarih
+
+
+def test_islenemeyen_hukumden_soz_eden_dipnot_bolge_baslatmaz():
+    # canli 1086 (mulga HUMK): 28. satirdaki "(1) Bu Kanunun ... sonundaki Islenemeyen Hukumler ..." notu kanunun kalanini ayirmisti
+    b = maddelere_bol("Ad\nMADDE 1 - Bir.\n(1) Bu Kanunun 427 ilâ 454 üncü maddelerinin önceki hükümleri Kanunun sonundaki İşlenemeyen Hükümler bölümündedir.\n"
+                      "MADDE 2 - İki.\n1086 SAYILI KANUNA İŞLENEMEYEN HÜKÜMLER\nMADDE 3 - Üç.")
+    assert [m.bolge for m in b.maddeler] == ["ana", "ana", "islenemeyen"]
+
+
+# ------------------------------------------------------------------ mulga kanun belgeleri (canli 765, 818, 647, 1086; 2026-12-23)
+MULGA_BELGE = """ESKİ KANUNUN YÜRÜRLÜKTEN KALDIRILMIŞ HÜKÜMLERİ
+1 - 11/7/1931 tarih ve 1840 sayılı Kanun ile değiştirilmiş hükümler
+Madde 2 – (1/3/1926 tarih ve 765 sayılı Kanunun hükmüdür.)
+İkinci maddenin ilk metni.
+Madde 5 – (1/3/1926 tarih ve 765 sayılı Kanunun hükmüdür.) Beşinci maddenin ilk metni.
+2 - 11/6/1936 tarih ve 3038 sayılı Kanun ile değiştirilmiş hükümler
+Madde 2 – (11/7/1931 tarih ve 1840 sayılı Kanunun hükümdür.) İkinci maddenin ikinci metni.
+3 - Yürürlükten kaldırılan Kanunun tüm metni
+Madde 1 – Birinci madde.
+Madde 2 – İkinci maddenin son metni.
+Madde 3 – Üçüncü madde.
+Madde 4 – Dördüncü madde."""
+
+
+def test_mulga_belgede_eski_metinler_ayri_bolgedir():
+    b = maddelere_bol(MULGA_BELGE)
+    assert [(m.bolge, m.etiket.sayi) for m in b.maddeler] == [
+        ("eski_metin", 2), ("eski_metin", 5), ("eski_metin", 2), ("ana", 1), ("ana", 2), ("ana", 3), ("ana", 4)]
+    durum, m, _ = madde_bul(b, etiket_coz("2"))
+    assert durum == "bulundu" and "son metni" in m.metin
+    durum, m, aciklama = madde_bul(b, etiket_coz("5"))
+    assert durum == "yok" and "eski_metin" in aciklama
+    assert madde_bul(b, etiket_coz("2"), bolge="eski_metin")[0] == "belirsiz"
+
+
+def test_kanunun_ici_hukmudur_notu_tasisa_da_ana_metin_kalir():
+    b = maddelere_bol("AD\nMadde 1 – Bir.\nMadde 2 – (1/3/1926 tarih ve 765 sayılı Kanunun hükmüdür.) İki.\nMadde 3 – Üç.")
+    assert {m.bolge for m in b.maddeler} == {"ana"}
+
+
+def _sirali(*basliklar):
+    return maddelere_bol("AD\n" + "\n".join(f"Madde {n} – {n} metni yazar." for n in basliklar))
+
+
+def test_kaynakta_eksik_basilmis_madde_numarasi_siradan_tamamlanir():
+    b = _sirali(169, 170, 1, 172, 173)
+    m = b.maddeler[2]
+    assert m.etiket.sayi == 171 and "171" in m.numara_notu and any("171" in u for u in b.uyarilar)
+    assert madde_bul(b, etiket_coz("172"))[0] == "bulundu" and b.maddeler[1].numara_notu is None
+
+
+@pytest.mark.parametrize("dizi", [(169, 170, 2, 172), (169, 170, 1, 2, 3), (169, 170, 1, 173), (1, 2, 3, 4)])
+def test_sira_kanitlamiyorsa_madde_numarasi_degistirilmez(dizi):
+    assert [m.etiket.sayi for m in _sirali(*dizi).maddeler] == list(dizi)
+
+
+def test_iki_satira_bolunmus_islenemeyen_basligi():
+    b = maddelere_bol("AD\nMadde 1 – Bir.\n18/6/1927 TARİHLİ VE 1086 SAYILI ANA KANUNA İŞLENEMEYEN\nGEÇİCİ MADDELER:\nMadde 1 – Başka kanunun maddesi.")
+    assert [m.bolge for m in b.maddeler] == ["ana", "islenemeyen"]
+
+
+def test_ayni_numarali_iki_gecici_madde_sonrakileri_belirsiz_yapmaz():
+    # canli 5510: iki ayri kanun "Gecici Madde 79" ekledi; dizi 79, 79, 80, 81 diye surer, yeniden baslamaz
+    b = maddelere_bol("AD\nMadde 1 – Bir.\n" + "\n".join(f"Geçici Madde {n} – Hüküm {i}." for i, n in enumerate((78, 79, 79, 80, 81))))
+    assert [madde_bul(b, etiket_coz(f"gecici {n}"))[0] for n in (78, 79, 80, 81)] == ["bulundu", "belirsiz", "bulundu", "bulundu"]
+    b = maddelere_bol("AD\nMadde 1 – Bir.\n" + "\n".join(f"Geçici Madde {n} – Hüküm {i}." for i, n in enumerate((78, 79, 1, 80))))
+    assert madde_bul(b, etiket_coz("gecici 80"))[0] == "belirsiz"  # gercek yeniden baslama yine belirsizdir
+
+
+@pytest.mark.parametrize("baslik", [
+    "6098 SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA\nANAYASA MAHKEMESİ KARARLARININ YÜRÜRLÜĞE GİRİŞ\nTARİHLERİNİ GÖSTERİR TABLO",
+    "213 SAYILI KANUNDA EK VE DEĞİŞİKLİK YAPAN MEVZUATIN YÜRÜRLÜKTEN KALDIRDIĞI KANUN VE HÜKÜMLERİ GÖSTERİR LİSTE",
+    "375 SAYILI KHK’YE EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA\nTARİHLERİNİ GÖSTERİR TABLO",
+    "1 SAYILI CUMHURBAŞKANLIĞI KARARNAMESİNDE DEĞİŞİKLİK YAPAN CUMHURBAŞKANLIĞI KARARNAMELERİ",
+])
+def test_yururluk_tablosu_son_maddeye_yapismaz(baslik):
+    # canli bulgu 2026-12-23: yereldeki 97 belgede 41 son maddenin metnine yururluk tablosu karisiyordu
+    b = maddelere_bol(f"MADDE 1 – Bu Kanun yayımı tarihinde yürürlüğe girer.\n{baslik}\nDeğiştiren Kanun | Madde | Tarih\n7161 | 344 | 1/1/2019")
+    assert [m.metin for m in b.maddeler] == ["MADDE 1 – Bu Kanun yayımı tarihinde yürürlüğe girer."]
+
+
+def test_metin_icinde_gecen_degisiklik_sozu_maddeyi_bolmez():
+    m = "MADDE 1 – Bu Kanunda ek ve değişiklik yapan kanunlar saklıdır.\n6098 sayılı Kanuna ek ve değişiklik getiren hükümler uygulanır."
+    assert [x.metin for x in maddelere_bol(m).maddeler] == [m]

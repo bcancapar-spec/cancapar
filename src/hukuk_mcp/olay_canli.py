@@ -7,8 +7,10 @@
 - Site kelimeyle siralar, metin gelmeden anlam bilinemez; bu yuzden en yakin yeni karar okunanlar arasinda olmayabilir. Arama
   yazimini degistirmek (tirnak, zorunlu kelime, arsiv kararlarindan sozcuk, ikinci arama) yeni olaylarda ise yaramadi
   (olcum 2026-12-22, docs/bedesten-ilgi-1.json).
-- Anlamca siralamayi cagiran yapar (ayni yerel modeller) ve her kararin arsiv listesine gore yerini yazar. Sure dolarsa ya da
-  site keserse o ana kadar gelen kullanilir.
+- Anlamca siralamayi cagiran yapar (ayni yerel modeller) ve her kararin arsiv listesine gore yerini yazar. Site keserse o ana
+  kadar gelen kullanilir.
+- Cevap en cok BEKLE_SN bekler (kullanici istegi 2026-12-23: hiz). Kalan metinler cevaptan sonra ayni aralikla okunur ve
+  onbellege girer; ayni arama tekrarlaninca hazirdir. Baska bir arac calisirken siteye onlar icin gidilmez.
 """
 from __future__ import annotations
 
@@ -24,8 +26,10 @@ from .privacy import check_query
 from .ratelimit import RateLimited
 from .sources.bedesten import filter_by_date
 
-METIN = 8       # bir aramada agdan cekilen karar metni (6 sn/karar)
-SURE_SN = 60.0  # aramanin basindan itibaren canli kola taninan sure
+METIN = 8         # bir aramada agdan cekilen karar metni (6 sn/karar)
+BEKLE_SN = 30.0   # arsiv kolu hazirken cevap, aramanin basindan en cok bu kadar sonra doner
+ARKA_SN = 180.0   # cevaptan sonra arka planda okumaya taninan sure
+YOKLAMA_SN = 0.5  # sirasini bekleyen arka planin yoklama araligi
 KELIME = 30     # aramadaki en cok kelime
 _TUR_ALT_KUME = {"YARGITAYKARARI": "yargitay", "KYB": "yargitay", "DANISTAYKARAR": "danistay",
                  "ISTINAFHUKUK": "emsal", "YERELHUKUK": "emsal"}
@@ -43,12 +47,16 @@ class Plan:
 @dataclass
 class Toplanan:
     """Canli kolun durumu; metinler geldikce dolar (sure dolunca eldeki okunur)."""
-    durum: str = "alinamadi"  # tamam | kismi | alinamadi | atlandi | kapali
+    durum: str = "alinamadi"  # tamam | kismi | alinamadi | atlandi | kapali (cevapta ayrica: suruyor)
     sebep: str = ""
     plan: Optional[Plan] = None
     arsivde_olmayan: int = 0
     kalan: int = 0  # arsivde olmayip henuz okunmayan
     kararlar: list[tuple[Any, str]] = field(default_factory=list)  # (Decision, metin)
+    hak: int = field(default_factory=lambda: METIN)  # agdan daha kac metin cekilebilir
+    ara_ver: bool = False      # ayni aramanin baska bir istegi one gecti
+    devredildi: bool = False   # cevap verildi, kalan arka planda okunuyor
+    dur: bool = False          # siradaki metne gecilmez
 
 
 def ifade(terimler: str) -> str:
@@ -94,9 +102,9 @@ def _sebep(e: Exception) -> str:
 
 
 async def topla(t: Toplanan, ara: Callable[[Plan], Awaitable[list]], metin: Callable[[str], Awaitable[tuple[str, bool]]],
-                arsivde: Callable[[list[str]], Awaitable[set[str]]]) -> None:
-    """Listeyi alir, arsivde olanlari eler, metinleri `t.kararlar`a ekler. metin: (metin, onbellekten_mi). Kaynak hatasi
-    firlatmaz; `t.durum` soyler."""
+                arsivde: Callable[[list[str]], Awaitable[set[str]]], sira: Optional[Callable[[], Awaitable[bool]]] = None) -> None:
+    """Listeyi alir, arsivde olanlari eler, metinleri `t.kararlar`a ekler. metin: (metin, onbellekten_mi). sira: her metinden
+    once beklenir, False donerse birakilir. Kaynak hatasi firlatmaz; `t.durum` soyler."""
     p = t.plan
     try:
         kararlar, _ = filter_by_date(await ara(p), p.bas, p.son)
@@ -104,10 +112,11 @@ async def topla(t: Toplanan, ara: Callable[[Plan], Awaitable[list]], metin: Call
         eski = await arsivde([d.doc_id for d in kararlar])
         yeni = [d for d in kararlar if d.doc_id not in eski]
         t.arsivde_olmayan = t.kalan = len(yeni)
-        hak = METIN
         for d in yeni:
-            if hak <= 0:
+            if t.hak <= 0:
                 break
+            if sira is not None and not await sira():
+                return
             onbellek = False
             try:
                 m, onbellek = await metin(d.doc_id)
@@ -116,7 +125,7 @@ async def topla(t: Toplanan, ara: Callable[[Plan], Awaitable[list]], metin: Call
             except Bulunamadi:  # listede var, metni yok: siradaki karara gecilir
                 pass
             t.kalan -= 1
-            hak -= not onbellek
+            t.hak -= not onbellek
         t.durum = "tamam"
     except (RateLimited, UpstreamError) as e:
         t.sebep = _sebep(e)

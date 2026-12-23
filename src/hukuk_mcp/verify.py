@@ -19,6 +19,7 @@ class QuoteResult:
     baglam: str = ""
     en_uzun_ortak: str = ""
     kapsam_orani: float = 0.0
+    kesik: str = ""  # alinti metinde yalniz bir sozcugun ya da sayinin parcasi olarak geciyor: metindeki tam sozcuk
     notlar: list[str] = field(default_factory=list)
 
 
@@ -27,17 +28,47 @@ def _context(text: str, start: int, end: int, pad: int = 150) -> str:
     return text[a:b].replace("\n", " ")
 
 
-def _find(text: str, quote: str, mode: str) -> Optional[tuple[int, int]]:
+def _bitisik(sol: str, sag: str) -> bool:
+    """Iki metin parcasinin sinirinda sozcuk ya da sayi ikiye bolunuyor mu? ('oni|ki', '1|20.000', '20.000|,50')"""
+    if not sol or not sag:
+        return False
+    if sol[-1].isalnum() and sag[0].isalnum():
+        return True
+    return bool(re.search(r"\d[.,]?$", sol) and re.match(r"[.,]?\d", sag) and (sol[-1].isdigit() or sag[0].isdigit()))
+
+
+def _yerler(ft: str, fq: str):
+    pos = ft.find(fq)
+    while pos >= 0:
+        yield pos
+        pos = ft.find(fq, pos + 1)
+
+
+def _find(text: str, quote: str, mode: str, *, sozcuk: bool = True) -> Optional[tuple[int, int]]:
+    """Alintinin metindeki yeri. `sozcuk`: bastaki ve sondaki sozcuk ile sayi metinde tam olmali; 'iki yila kadar',
+    'oniki yila kadar' icinde, 'hukuk duzeni koru', 'hukuk duzeni korumaz' icinde bulunmus sayilmaz."""
     ft, tmap = fold_with_map(text, mode)
     fq, _ = fold_with_map(quote, mode)
     if not fq:
         return None
-    pos = ft.find(fq)
-    if pos < 0:
-        return None
-    start = tmap[pos]
-    end = tmap[pos + len(fq) - 1] + 1
-    return start, end
+    for pos in _yerler(ft, fq):
+        son = pos + len(fq)
+        if not sozcuk or not (_bitisik(ft[max(0, pos - 2):pos], fq[:2]) or _bitisik(fq[-2:], ft[son:son + 2])):
+            return tmap[pos], tmap[son - 1] + 1
+    return None
+
+
+def _kesik_sozcuk(text: str, quote: str) -> str:
+    """Alinti metinde yalniz parca olarak geciyorsa, ikiye bolunen sozcugun ya da sayinin metindeki tam hali."""
+    y = _find(text, quote, "full", sozcuk=False)
+    if not y:
+        return ""
+    for konum in y:
+        sol = re.search(r"[\w.,]*$", text[:konum])[0]
+        sag = re.match(r"[\w.,]*", text[konum:])[0]
+        if _bitisik(sol, sag):
+            return (sol + sag).strip(".,")
+    return ""
 
 
 def locate(text: str, quote: str) -> QuoteResult:
@@ -56,6 +87,8 @@ def locate(text: str, quote: str) -> QuoteResult:
             _context(text, *hit),
             notlar=["Yalniz buyuk/kucuk harf, tirnak/tire turu veya bosluk farki var; icerik ayni. Dilekcede birebir yazmak icin baglamdaki asil metni kullanin."],
         )
+    if kesik := _kesik_sozcuk(text, q):
+        return QuoteResult("yok", kesik=kesik, notlar=[f'Alinti sozcugun ya da sayinin ortasindan kesilmis; metinde "{kesik}" yaziyor. Tam sozcukle yazin.'])
     # bulunamadi: en uzun ortak parcayi raporla (bilgi amacli, dogrulama DEGIL)
     ft, tmap = fold_with_map(text, "full")
     fq, _ = fold_with_map(q, "full")
@@ -101,12 +134,18 @@ def kimlik_capraz_kontrol(markdown: str, esas: str | None, karar: str | None, *,
     """
     expected = {k: v for k, v in (("esas_no", esas), ("karar_no", karar)) if v and str(v).strip()}
     if not expected:
-        return {"durum": "kunye_yok", "bulunan": [], "beklenen": {}}
+        return {"durum": "kunye_yok", "bulunan": [], "bastaki": [], "beklenen": {}}
 
     def toks(txt: str) -> list[str]:
         return sorted({y + "/" + _WS.sub("", n) for y, n in _NO_TOKEN.findall(txt)})
 
     wide, near = toks(markdown[:genis]), toks(markdown[:yakin])
+    b = baslik_kunyesi(markdown)
+    if b and "karar_no" in expected and not no_equal(b["karar_no"], karar):
+        # Kararin kendi basligi baska numara tasiyor: govdede gecen beklenen numara, atif yapilan baska kararin numarasidir.
+        esas_ayni = "esas_no" in expected and no_equal(b["esas_no"], esas)
+        return {"durum": "kismi" if esas_ayni else "celisti", "bulunan": wide[:8], "bastaki": [b["esas_no"], b["karar_no"]],
+                "beklenen": expected, "alan_bulundu": {k: k == "esas_no" and esas_ayni for k in expected}, "baslik_farkli": True}
     found = {k: any(no_equal(t, v) for t in wide) for k, v in expected.items()}
     if found.get("karar_no") and found.get("esas_no") is False:
         found["esas_no"] = esas_uyumu(esas, kurul_esas_no(markdown), "HGK") is True
@@ -118,7 +157,7 @@ def kimlik_capraz_kontrol(markdown: str, esas: str | None, karar: str | None, *,
         durum = "celisti"
     else:
         durum = "dogrulanamadi"
-    return {"durum": durum, "bulunan": wide[:8], "beklenen": expected, "alan_bulundu": found}
+    return {"durum": durum, "bulunan": wide[:8], "bastaki": near[:4], "beklenen": expected, "alan_bulundu": found}
 
 
 # Bedesten metninin ilk satiri: "Danıştay 6. Daire Başkanlığı 2020/2341 E. , 2024/550 K." (2026-12-22: onbellekteki 27/27 belge).

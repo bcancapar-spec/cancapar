@@ -32,7 +32,7 @@ ERROR_FIELDS: dict[str, tuple[str, ...]] = {
 # Basarili cevaplarin veri alanlari: hata cevabinda bulunamaz.
 RESULT_KEYS = frozenset({
     "sonuclar", "metin", "eslesmeler", "kayitlar", "sonuc", "toplam", "toplam_eslesme", "sonuc_sayisi",
-    "kayit_sayisi", "adaylar", "baglam", "veritabani", "kunye", "sha256",
+    "kayit_sayisi", "adaylar", "baglam", "veritabani", "kunye", "sha256", "kanit",
 })
 
 # Yapisal uyari kodlari (serbest metin `notlar`'in makine okunur karsiligi; 15.3).
@@ -47,10 +47,14 @@ UYARI_KODLARI: tuple[str, ...] = (
     "mevzuat_katalog_eksik",      # yerel mevzuat katalogu kurulmadi ya da yarim; "sonuc yok" kesin degil
     "mevzuat_tarihsel_surum_yok", # tarih istendi ama kaynak yalniz guncel metni verir; o tarihteki metin iddia edilmez
     "mevzuat_dogrulanmadi",       # madde ayristirici gercek belgelerde henuz canli dogrulanmadi
+    "mevzuat_uygulama_kaydi",     # maddenin dipnotu uygulanmasini sinirliyor (erteleme, sureyle uygulanmama); dipnotlar alanini okuyun
+    "mevzuat_yerel_kopya",        # resmi site o an yanit vermedi; daha once alinmis resmi metin verildi, guncelligi denetlenmedi
     "mevzuat_metin_kesildi",      # madde metni sayfa sinirinda kesildi; fikra/bent ile daraltin
     "anlamsal_aday",              # olay anlatimina en yakin kararlar; ilgili olmayabilir, teyit degildir
     "anlamsal_kapali",            # yerel gomme modeli yok; olay aramasi kelime sirasiyla yapildi
+    "madde_onerisi_yok",          # olay aramasinda uygulanacak madde onerisi uretilemedi; kararlar etkilenmez
     "resmi_kol_eksik",            # olay aramasinda resmi siteden yeni kararlar alinamadi ya da yarim kaldi
+    "resmi_kol_suruyor",          # resmi siteden yeni kararlarin kalani arka planda okunuyor; ayni arama tekrarlaninca gelir
     "alinti_gerekce_disinda",     # alinti karari veren dairenin gerekce/sonuc bolumu disinda (taraf, alt mahkeme, karsi oy)
 )
 

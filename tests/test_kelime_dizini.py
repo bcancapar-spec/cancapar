@@ -67,6 +67,18 @@ def test_ara_daire_yil_ve_kume_suzer(kurulu, tmp_path):
     v.close()
 
 
+def test_dairelerde_ara_tek_tek_aramayla_ayni_ve_ayni_anda(kurulu, tmp_path):
+    """Dort dairenin aramasi ayni anda, ayri baglantilarla yapilir; sonuc sirayla aramayla bire bir aynidir."""
+    kok, db, _ = kurulu
+    v = _ac(kok, db, tmp_path)
+    listeler, birimler = [["tahli", "kirac"], ["kirac"], []], ["H3", "H4", "H9", "H6"]
+    for ek in ({}, {"yil": 2020}, {"en_eski_yil": 2021}):
+        assert v.kelime.dairelerde_ara(listeler, 5, birimler, **ek) == [v.kelime.ara(listeler, 5, birim_kodu=b, **ek) for b in birimler]
+    assert v.kelime.dairelerde_ara(listeler, 5, ["H3"])[0][0] and v.kelime.dairelerde_ara(listeler, 5, []) == []
+    assert len(v.kelime._baglantilar) == min(kd.BAGLANTI_TAVANI, len(birimler) * 2)  # bos liste baglanti acmaz
+    v.close()
+
+
 def test_kaynak_degisirse_dizin_kapali(kurulu, tmp_path):
     kok, db, _ = kurulu
     c = sqlite3.connect(kd.dizin_yolu(db))

@@ -53,12 +53,15 @@ _ETIKET = re.compile(r'^\W*(?:"?İçtihat Metni"?)?\s*[A-ZÇĞİÖŞÜ\u00c2\u00
 _ICTIHAT = re.compile(r'^\W*"?İçtihat Metni"?\W*$')
 _SONUC_SATIRI = re.compile(r"^\W*(?:SONUÇ|S\s+O\s+N\s+U\s+Ç)\s*:")
 _KARSI_OY = re.compile(
-    r"^\W*(?:\(?X{1,3}\)?\s*[-.]?\s*)?(?:K\s*A\s*R\s*Ş\s*I\s*O\s*Y(?:\s*\(X{1,3}\))?(?:\s*:|\s*$|\s+(?:YAZISI|GEREKÇES|GÖRÜŞ))"
-    r"|MUHALEFET\s+ŞERH|AZLIK\s+OYU|AYRIŞIK\s+OY)", re.IGNORECASE)
+    r"^\W*(?:\(?X{1,3}\)?\s*[-.]?\s*)?(?:K\s*A\s*R\s*Ş\s*I\s*O\s*Y(?:\s*\(X{1,3}\))?(?:\s*:|[\s\-\u2013]*$|\s+(?:YAZISI|GEREKÇES|GÖRÜŞ))"
+    r"|(?:(?:GEREKÇEDE|GEREKÇEYE|DEĞİŞİK\s+GEREKÇE)\s+KARŞI\s*OY|KARŞI\s+(?:DÜŞÜNCE|GÖRÜŞ)|AYRIK\s+OY)"
+    r"(?:\s+(?:YAZISI|GEREKÇESİ))?(?:\s*\(X{1,3}\))?(?:\s*:|[\s\-\u2013]*$)"
+    r"|MUHALEFET\s+ŞERH|AZLIK\s+OYU|AYRIŞIK\s+OY)",
+    re.IGNORECASE)
 
 # Ust baslik -> rol; sira onemli (ilk eslesen kazanir): "ILK DERECE MAHKEMESI KARARI" "karar"dan once gelir.
 _UST_KURALLAR: tuple[tuple[tuple[str, ...], str], ...] = (
-    (("karsi oy", "karsioy", "muhalefet", "azlik oyu", "ayrisik oy"), "karsi_oy"),
+    (("karsi oy", "karsioy", "muhalefet", "azlik oyu", "ayrisik oy", "ayrik oy", "karsi dusunce"), "karsi_oy"),
     (("ilk derece", "mahkeme karari"), "ilk_derece"),
     (("istinaf", "bolge adliye"), "istinaf"),
     (("temyiz", "itiraz sebep", "itiraz neden"), "temyiz"),

@@ -1,25 +1,44 @@
 # hukuk-mcp
 
-Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MCP). Olayı kendi cümlelerinizle anlatırsınız; sistem 11 milyon kararlık yerel arşivde yakın kararları bulur. Dilekçeye girecek künyeyi ve alıntıyı resmi metinden teyit eder.
+Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MCP). Olayı kendi cümlelerinizle anlatırsınız; sistem 11 milyon kararlık yerel arşivde yakın kararları bulur ve o kararların dayandığı kanun maddelerini resmi metniyle getirir. Dilekçeye girecek künyeyi ve alıntıyı resmi metinden teyit eder.
 
 **Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
 
-Sürüm 0.1.1. Windows 11'de geliştirildi ve denendi.
+Sürüm 0.2.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
 
 > Resmi bir kurumla bağlantısı yoktur ve hukuki tavsiye vermez. Bulunan karar **adaydır**; dilekçeye yalnız `ictihat_dogrula` ile teyit edilen ve sizin okuduğunuz karar girmelidir.
 
 ## Ne yapar
 - **Olaydan karar arama.** Anahtar kelime yerine olay anlatımı. Daire bilinmiyorsa olayın yoğunlaştığı daireleri kendisi bulur.
+- **Olaydan maddeye.** Aynı arama, olaya uygulanabilecek maddeleri de önerir. Dayanağı iki yerdedir: bulunan kararların andığı maddeler ve resmi madde metni. Olay tarihi verilirse maddenin o gün yürürlükte ve aynı olup olmadığı yazılır.
 - **Teyit.** Künye (daire, esas, karar, tarih) ve alıntı resmi metinle karşılaştırılır. Belirsiz durumda "doğru" demez; `BELIRSIZ` ya da `KISMI` döner.
-- **Yeni kararlar.** Arşivde olmayan yeni kararlar aynı aramada resmi siteden de aranır.
-- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir.
+- **Kanıt.** Sohbetteki model bir kararı ya da kanun maddesini kullanmadan önce resmi metne karşı sınar ve sonucu avukata kanıtıyla sunar: resmi sayfa, metnin alındığı zaman, resmi metinden ilgili bölüm, belgenin parmak izi (SHA-256).
+- **Yeni kararlar.** Arşivde olmayan yeni kararlar aynı aramada resmi siteden de aranır. Arşivin sonucu hazırsa cevap beklemez; yeni kararların kalanı arka planda okunur ve arama tekrarlanınca gelir.
+- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir. Kanun numarasıyla, adıyla ya da kısaltmasıyla istenir ("6098", "Türk Medeni Kanunu", "TMK"). Maddeden yapılan alıntı sınanır; olay tarihi verilirse maddenin o gün aynı olup olmadığı söylenir.
 - **Resmi bağlantı.** Bedesten kimliği taşıyan her kararın yanında `mevzuat.adalet.gov.tr` adresi bulunur.
 
 ## Nasıl çalışır
 1. Olaydan çıkan hukuki terimlerle yerel kelime dizininde en çok 180 aday bulunur.
 2. Adaylar küçük bir modelle (E5) anlatıma yakınlığa göre sıralanır.
 3. Öne çıkan 40 karar daha büyük Türkçe modelle (BİLGE) yeniden sıralanır. Bu adım isteğe bağlıdır ve Intel grafik birimi ister.
-4. Sohbetteki model kararları okur, ilgisizleri eler; dilekçeye girecek olanlar resmi metinle teyit edilir.
+4. Bulunan kararların andığı maddeler sayılır, resmi madde metinleriyle birlikte sıralanır ve en çok 8 madde önerilir. Metni yerelde olmayan kanun aynı aramada resmi siteden alınır (en çok iki kanun).
+5. Sohbetteki model kararları okur, ilgisizleri eler; dilekçeye girecek olanlar resmi metinle teyit edilir.
+
+## Kanıt örneği
+Soru: 2018'deki bir kira uyuşmazlığında "tüketici fiyat endeksi" sınırı yazılabilir mi? Model `mevzuat_getir` aracını `mevzuat="6098"`, `madde="344"`, `fikra="1"`, `tarih="01.06.2018"`, `alinti="tüketici fiyat endeksindeki"` ile çağırır. Dönen `kanit` metni (kısaltılarak; maddeden alınan bölüm, uygulama notları ve sınır uyarısı çıkarıldı):
+
+```
+KANIT: HATALI
+Dayanak: TÜRK BORÇLAR KANUNU (6098), madde 344, 1. fıkra
+Alıntı: resmi metinde birebir var
+Neden: Bu ibare 01.06.2018 tarihinde yoktu; o tarihte "üretici fiyat endeksindeki artış" yazıyordu.
+01.06.2018 tarihindeki hal: Madde bu tarihten sonra değişti: 7161 (01.01.2019). Bugünkü metin o tarihin metni değildir.
+Resmi kaynak: Adalet Bakanlığı mevzuat sistemi, https://mevzuat.adalet.gov.tr/mevzuat/103273; belge 103273
+Metnin alındığı zaman: 22.12.2026 21:29
+Resmi belgenin parmak izi (SHA-256): e4692517000746c9fbc707cad2310327fdfdf60173f8857863315fc9eeea33ef
+```
+
+Kanıt metnin varlığını gösterir; kararın iddiayı desteklediğini göstermez. Kararı okumak avukatın işidir.
 
 ## Araçlar (11)
 | Konu | Araçlar |
@@ -31,7 +50,7 @@ Sürüm 0.1.1. Windows 11'de geliştirildi ve denendi.
 Araçların tam sözleşmesi: [`docs/arac-sozlesmesi.json`](docs/arac-sozlesmesi.json).
 
 ## Kurulum
-Adımlar [`KURULUM.md`](KURULUM.md) dosyasındadır. Karar arşivi ve modeller depoda yoktur; kaynaklarından ayrıca indirilir. Bütün parçalarla yaklaşık 20 GB disk gerekir. BİLGE'nin çevrilmesi sırasında geçici olarak daha fazlası kullanılır.
+Adımlar [`KURULUM.md`](KURULUM.md) dosyasındadır. Karar arşivi ve modeller depoda yoktur; kaynaklarından ayrıca indirilir. Bütün parçalarla yaklaşık 29 GB disk gerekir. BİLGE'nin çevrilmesi sırasında geçici olarak daha fazlası kullanılır.
 
 ## Gizlilik
 - Olay anlatımı resmi siteye gönderilmez; yalnız hukuki terimler gider. T.C. kimlik numarası, e-posta, telefon veya IBAN içeren sorgu hiç gönderilmez.
@@ -42,32 +61,42 @@ Adımlar [`KURULUM.md`](KURULUM.md) dosyasındadır. Karar arşivi ve modeller d
 İstekler 6 saniye arayla yapılır. Site 429 ya da 403 verirse veya doğrulama sayfası gösterirse sistem durur ve bunu söyler. Engel aşılmaya çalışılmaz; vekil sunucu ve tarayıcı taklidi yoktur.
 
 ## Ölçümler
-48 olay kullanıldı. Her anlatım, gerçek bir kararın olay bölümünden günlük dille yazıldı; aranan, o kararın kendisidir. Set ayrıca yayımlandı: [`Cancapar/turk-hukuku-olay-arama-seti`](https://huggingface.co/datasets/Cancapar/turk-hukuku-olay-arama-seti) (CC BY 4.0).
+72 olay kullanıldı. Her anlatım, gerçek bir kararın olay bölümünden günlük dille yazıldı; aranan, o kararın kendisidir. Set ayrıca yayımlandı: [`Cancapar/cancapar`](https://huggingface.co/datasets/Cancapar/cancapar) (CC BY 4.0).
 
 | Ölçüm | Sonuç |
 |---|---|
-| Aranan karar ilk 10'da, yalnız küçük model | 48 olayın 26'sı |
-| Aranan karar ilk 10'da, BİLGE ile | 48 olayın 29'u |
-| Ortalama arama süresi (24 olay, daire verilmeden) | 20,6 saniye |
-| İlk arama (modeller açılırken, iki deneme) | 32 ve 47 saniye |
+| Aranan karar ilk 10'da, daire ve yıl verilince | 48 olayın 29'u (yalnız küçük modelle 26'sı) |
+| Aranan karar ilk 10'da, daire verilmeden, yöntemin seçildiği olaylar | 36 olayın 14'ü (önceki yöntemle 9'u) |
+| Aranan karar ilk 10'da, daire verilmeden, ayrı tutulan olaylar | 12 olayın 6'sı (önceki yöntemle de 6'sı) |
+| Uygulanacak madde ilk 5'te, yöntemin seçildiği olaylar | 48 olayın 38'i |
+| Uygulanacak madde ilk 5'te, ayrı tutulan olaylar | 24 olayın 21'i |
+| Ortalama arama süresi, yalnız yerel arşiv (24 olay, daire verilmeden) | 24,9 saniye (0.1 sürümü aynı gün 37,8) |
+| Resmi site de aranırken ilk cevap (5 olay) | 30-43 saniye (önce 50-60) |
+| Aynı aramanın tekrarı, arka plandaki okuma bittikten sonra (5 olay) | 2-4 saniye |
 
-Süreler Intel Core Ultra 7 255H işlemcili, 32 GB bellekli bir dizüstünde ölçüldü.
+Süreler Intel Core Ultra 7 255H işlemcili, 32 GB bellekli bir dizüstünde, başka işler de çalışırken ölçüldü. Resmi siteye 6 saniyede bir istek yapılır; bu yüzden cevap bütün yeni kararları beklemez, kalanlar arka planda okunur.
+
+"Uygulanacak madde" anahtarını kararın gerekçesini ve resmi metni okuyan yapay zeka hazırladı; avukat denetiminden geçmedi ([`docs/olay-madde-anahtari.json`](docs/olay-madde-anahtari.json)).
 
 Bir avukat 8 olayda ilk 3 kararı puanladı: 24 kararın 11'i doğrudan emsal, 9'u kısmen ilgili, 4'ü ilgisizdi. Örnek küçüktür; başka olaylarda sonuç farklı olabilir.
 
-Önceden yazılan bazı şartlar geçilemedi. Ayrıntı `docs/olay-olcum-1.json`, `docs/olay-olcum-3.json` ve `docs/bedesten-ilgi-1.json` dosyalarındadır.
+Mevzuat alıntı sınaması 98 kanun metninde ölçüldü (`tools/teyit_olc.py`): 3.000 doğru alıntının tamamı bulundu; bozulan 3.000, sayısı değiştirilen 846 ve başka maddeye yazılan 2.922 alıntının tamamı reddedildi.
+
+Önceden yazılan bazı şartlar geçilemedi. Ayrıntı `docs/olay-olcum-1.json`, `docs/olay-olcum-3.json` ve `docs/bedesten-ilgi-1.json`, hız ve aday seçimi ölçümleri `docs/olay-olcum-4.json` ve `docs/olay-secim-3.json` dosyalarındadır.
 
 ## Bilinen sınırlar
 - Arşivde Danıştay kararları Mart 2025'e, Yargıtay kararları Ocak 2026'ya, istinaf ve ilk derece kararları Mayıs 2026'ya kadardır. Sonrası yalnız resmi siteden, sınırlı sayıda gelir.
-- Mevzuatta yalnız bugünkü metin vardır; eski tarihli metin verilmez. Yalnız dipnotta yazılı değişiklikler değişiklik zincirinde görünmez (örnek: TBK m.344).
+- Mevzuatta bugünkü metin vardır. Maddenin olay tarihinden sonra değiştiği söylenir, ama eski metin yalnız resmi belgede yazılıysa gösterilir; yazılı değilse uydurulmaz.
+- Önerilen madde de adaydır: bulunan kararlar olaya uymuyorsa maddeler de uymaz. Yeni çıkan kanunların maddeleri, onlara dayanan karar az olduğu için geride kalabilir.
+- Yönetmelik ve tebliğ yoktur.
 - "Karar bulunamadı" kararın olmadığını göstermez.
 - Testler yalnız Windows ve Python 3.14 ile çalıştırıldı.
 
 ## Emek ve atıf
-Bu çalışma Av. Bayram Can Çapar'ın eseridir. Sunucunun başarılı her cevabı `yapimci` alanında şu satırı taşır ve sohbetteki modelden bunu cevabın sonunda bir kez göstermesi istenir:
+Bu çalışma Av. Bayram Can Çapar'ın eseridir; kod onun yönetiminde yapay zeka aracıyla yazıldı (ayrıntı [`SUREC.md`](SUREC.md)). Sunucunun başarılı her cevabı `yapimci` alanında şu satırı taşır ve sohbetteki modelden bunu cevabın sonunda bir kez göstermesi istenir:
 
 ```
-hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/hukuk-mcp
+hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/cancapar
 ```
 
 Satır dilekçe metnine yazılmaz. Atıf bilgisi [`CITATION.cff`](CITATION.cff), yapay zeka araçlarına not [`AGENTS.md`](AGENTS.md) dosyasındadır.

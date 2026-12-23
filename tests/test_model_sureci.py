@@ -67,6 +67,14 @@ def test_surecte_ekrana_yazilan_metin_cevabi_bozmaz():
         k.kapat()
 
 
+@pytest.mark.parametrize("cekirdek, beklenen", [(16, 8), (10, 8), (8, 6), (4, 2), (2, 1), (None, 1)])
+def test_islemcide_calisan_model_en_az_iki_cekirdegi_bos_birakir(monkeypatch, cekirdek, beklenen):
+    from hukuk_mcp import gomme
+
+    monkeypatch.setattr(gomme.os, "cpu_count", lambda: cekirdek)
+    assert gomme.is_parcacigi() == beklenen
+
+
 def test_model_acilamazsa_sebep_gelir():
     with pytest.raises(ol.ModelYok, match="bos bellek az"):
         SurecKodlayici(_komut() [:2] + [_BAS + _UZUNLUK + "\ndef kur(): raise ModelYok('bos bellek az')\nhizmet(kur)\n"])

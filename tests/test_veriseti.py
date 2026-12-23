@@ -340,3 +340,18 @@ async def test_onbellekte_ara_veriseti_numarayla(vs_server):
 async def test_onbellekte_ara_veriseti_kapaliyken(server):
     r = await call(server, "ictihat_onbellekte_ara", sorgu="2020/100", kaynak="veriseti")
     assert r["hata"] == "kaynak_kapali"
+
+
+async def test_resmi_sayfada_baska_kararin_metni_varsa_belirsiz_ve_numaralar_gosterilir(vs_server):
+    # canli bulgu 2026-12-23: Ankara 1. ATM E. 2023/486 kaydinin resmi sayfasinda E. 2023/510, K. 2024/72 metni duruyor.
+    # Atif kayitla uyumlu, metin baska karar: ne teyit edilir ne de "atif yanlis" denir.
+    srv, up, ayar = vs_server
+    _kopru_yaz(ayar.kopru_path)
+    up.belgeler["300001"] = ("<html><body><p>ESAS NO : 2021/510 Esas</p><p>KARAR NO : 2022/72</p>"
+                             "<p>Davacının istemi başka bir uyuşmazlığa ilişkindir.</p></body></html>").encode()
+    for alinti in ("", "ancak son çare olarak başvurulabilecek bir yoldur"):
+        r = await call(srv, "ictihat_dogrula", daire="11. Hukuk Dairesi", esas_no="2021/35162", karar_no="2021/9017", alinti=alinti)
+        assert r["sonuc"] == "BELIRSIZ" and r["kimlik_capraz_kontrol"] == "celisti"
+        assert "2021/510" in r["kanit"] and "2022/72" in r["kanit"] and "başka bir karara ait" in r["kanit"]
+    r = await call(srv, "ictihat_dogrula", daire="11. Hukuk Dairesi", esas_no="2021/35162", karar_no="2021/9999", belge_id="300001")
+    assert r["sonuc"] == "HATALI"  # atif kayitla da uyusmuyor

@@ -10,7 +10,7 @@ from tests.test_sozlesme import SOZLESME
 
 
 def test_satir_ad_yil_lisans_ve_adres_tasir():
-    assert YAPIMCI == "hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/hukuk-mcp"
+    assert YAPIMCI == "hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/cancapar"
 
 
 async def test_basarili_cevap_satiri_iki_bicimde_de_tasir(server):

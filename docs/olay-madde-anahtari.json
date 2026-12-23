@@ -1,0 +1,1047 @@
+{
+ "surum": "2026-12-23",
+ "aciklama": "Olay setlerindeki 72 olaya uygulanacak maddeler. Hazirlayan olaylari, aranan kararin gerekcesini ve resmi madde metinlerini okudu; sistemin onerilerini gormedi. Avukat denetiminden gecmedi.",
+ "alanlar": "esas: olayi cozen maddeler (biri ilk siralarda cikarsa dogru sayilir). eski: ayni konuda yururlukten kalkmis kanunun maddeleri (sayilmaz).",
+ "olaylar": [
+  {
+   "set": "olay-seti.json",
+   "ad": "site_yonetimi",
+   "esas": [
+    "6098:510",
+    "6098:529",
+    "634:40",
+    "634:38"
+   ],
+   "eski": [
+    "818:394",
+    "818:413"
+   ],
+   "guven": "yuksek",
+   "konu": "Site yöneticisinin kendi cebinden yaptığı giderleri vekil ya da işgören sıfatıyla geri isteyip isteyemeyeceği."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "eczane_kesinti",
+   "esas": [
+    "5510:103",
+    "5510:96",
+    "6098:179",
+    "6098:74"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Sahte reçete nedeniyle SGK kesintisi ve cezai şartın kapsamı ile ceza mahkûmiyetinin buna etkisi."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "kaza_danismanlik",
+   "esas": [
+    "6098:502",
+    "6098:506",
+    "6098:512",
+    "6098:510"
+   ],
+   "eski": [
+    "818:386",
+    "818:390",
+    "818:396",
+    "818:394"
+   ],
+   "guven": "orta",
+   "konu": "Danışmanlık şirketinin vekâletten doğan ücret alacağı, azil ve vekilin özen borcuna aykırılıktan sorumluluğu."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "egitim_farki",
+   "esas": [
+    "375:gecici 23",
+    "4857:22",
+    "4857:62",
+    "6356:36"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Taşerondan kadroya geçen işçinin öğrenim farkı ödemesinin tek taraflı kesilip kesilemeyeceği."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "kadro_ucret",
+   "esas": [
+    "375:gecici 23",
+    "4857:22",
+    "4857:62",
+    "6356:36"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Kadroya geçişte sözleşmedeki asgari ücretin yüzde fazlası ücretin korunup korunmayacağı ve fark ücret alacağı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "cocuk_soyadi",
+   "esas": [
+    "4721:321",
+    "4721:27",
+    "4721:336",
+    "2709:20"
+   ],
+   "eski": [
+    "743:26",
+    "2525:4"
+   ],
+   "guven": "yuksek",
+   "konu": "Velayeti annede olan çocuğun annenin bekârlık soyadını alıp alamayacağı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "nafaka_arastirma",
+   "esas": [
+    "4721:175"
+   ],
+   "eski": [
+    "743:144"
+   ],
+   "guven": "yuksek",
+   "konu": "Yoksulluk nafakası için kadının düzenli geliri araştırılmadan karar verilip verilemeyeceği."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "tahkim_vekalet",
+   "esas": [
+    "5684:30"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Sigorta tahkiminde karşı vekâlet ücretinin beşte bir olarak uygulanıp uygulanmayacağı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "sakatlik_raporlari",
+   "esas": [
+    "2918:90",
+    "2918:97",
+    "2918:99",
+    "2918:111",
+    "6098:54"
+   ],
+   "eski": [
+    "818:46"
+   ],
+   "guven": "orta",
+   "konu": "Artan maluliyet oranına göre bakiye sürekli iş göremezlik tazminatı ve sigortacıya başvuruda rapor koşulu."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "istifa_emeklilik",
+   "esas": [
+    "5434:gecici 205",
+    "5434:39",
+    "5510:gecici 4"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Yirmi yılını doldurup istifa eden kadın memura emekli aylığı bağlanmasında kademeli yaş şartının uygulanması."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "yetim_ek_gosterge",
+   "esas": [
+    "657:43",
+    "5434:ek 48",
+    "5434:41",
+    "5510:gecici 4"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Yetim aylığının hesabında ölen avukat memurun ek göstergesinin yanlış uygulanması."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "emniyet_emekli",
+   "esas": [
+    "3201:55"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Emniyet müdürünün değerlendirme kurulu kararıyla resen emekliye sevkinin iptali."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "tevzi_tapu",
+   "esas": [
+    "3402:46",
+    "3402:12",
+    "4721:1025"
+   ],
+   "eski": [
+    "766:31",
+    "743:933"
+   ],
+   "guven": "dusuk",
+   "konu": "Toprak tevzii ile dağıtılan taşınmazda Hazinenin tapu iptali ve tescil isteyip isteyemeyeceği."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "eski_calisan",
+   "esas": [
+    "6102:54",
+    "6102:55",
+    "6102:56",
+    "6098:396",
+    "6769:29"
+   ],
+   "eski": [
+    "6762:56",
+    "6762:57",
+    "6762:58"
+   ],
+   "guven": "yuksek",
+   "konu": "Eski çalışanların müşteri listesi ve benzer ad kullanarak haksız rekabet yapması."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "celiskili_istinaf",
+   "esas": [
+    "6100:353",
+    "6100:359",
+    "6100:297",
+    "6100:298",
+    "6100:114"
+   ],
+   "eski": [
+    "1086:388",
+    "1086:389"
+   ],
+   "guven": "orta",
+   "konu": "İstinafın hem başvuruyu reddedip hem kararı kaldırarak çelişkili hüküm kurması."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "muteahhit_ipotek",
+   "esas": [
+    "4721:1023",
+    "4721:1024",
+    "4721:1025"
+   ],
+   "eski": [
+    "743:931",
+    "743:932",
+    "743:933"
+   ],
+   "guven": "yuksek",
+   "konu": "Yükleniciye avans devredilen tapu üzerine konan ipotekte bankanın iyiniyetinin korunup korunmayacağı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "is_kazasi_olum",
+   "esas": [
+    "6098:417",
+    "6331:4",
+    "6098:53",
+    "6098:52",
+    "6098:61"
+   ],
+   "eski": [
+    "818:332",
+    "818:45",
+    "818:44",
+    "818:50",
+    "4857:77"
+   ],
+   "guven": "yuksek",
+   "konu": "Ölümlü iş kazasında işverenlerin kusur dağılımı ve destekten yoksun kalma tazminatı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "karsilikli_bosanma",
+   "esas": [
+    "4721:174",
+    "4721:166",
+    "4721:161"
+   ],
+   "eski": [
+    "743:143",
+    "743:134",
+    "743:129"
+   ],
+   "guven": "yuksek",
+   "konu": "Karşılıklı boşanmada kusur ve kadına takdir edilen tazminatın azlığı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "tahkim_ucret2",
+   "esas": [
+    "5684:30"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Sigorta tahkiminde sigortacı aleyhine vekâlet ücretinin beşte bir olup olmayacağı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "eksik_alan_kira",
+   "esas": [
+    "6098:305",
+    "6098:307",
+    "6098:301",
+    "6098:304",
+    "6098:344"
+   ],
+   "eski": [
+    "818:249",
+    "818:250"
+   ],
+   "guven": "yuksek",
+   "konu": "Kiralananın bir bölümünün kullanılamaması nedeniyle kiranın indirilmesi ve kira artışının sınırı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "isyeri_hirsizlik",
+   "esas": [
+    "5271:150",
+    "5271:188",
+    "5271:289"
+   ],
+   "eski": [
+    "1412:138"
+   ],
+   "guven": "yuksek",
+   "konu": "Cezanın alt sınırı gereği zorunlu müdafi bulundurulmadan yargılama yapılması."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "hagb_teblig",
+   "esas": [
+    "5271:231",
+    "7201:32",
+    "5271:35"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Usulsüz tebliğ edilen hükmün açıklanmasının geri bırakılması kararında denetim süresinin başlayıp başlamadığı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "masaj_kapatma",
+   "esas": [
+    "1593:128",
+    "2559:8"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Fuhuş gerekçesiyle işyerinin komisyon kararıyla üst sınırdan kapatılmasının hukuka uygunluğu."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "arac_trafikten_men",
+   "esas": [
+    "2918:ek 2",
+    "2577:46",
+    "2577:45"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Aracın tescil belgesindeki amaç dışında kullanıldığı gerekçesiyle trafikten men edilmesi ve temyiz yolunun açık olup olmadığı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s01",
+   "esas": [
+    "3065:29",
+    "3065:34",
+    "213:3",
+    "213:344",
+    "213:359"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Sahte fatura gerekçesiyle KDV indiriminin reddi ve vergi ziyaı cezası."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s02",
+   "esas": [
+    "2918:98",
+    "6111:59",
+    "6111:gecici 1",
+    "5502:36"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Trafik kazasında tedavi giderlerinden SGK ile sigortacının hangisinin sorumlu olduğu ve kurumun harç muafiyeti."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s03",
+   "esas": [
+    "3194:18",
+    "2942:gecici 12",
+    "2942:ek 4",
+    "2942:gecici 6"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "İmar uygulamasında bedele dönüştürülen payın bedel artırımı ve davada maktu harç kuralı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s04",
+   "esas": [
+    "4721:677",
+    "6100:216",
+    "6100:220"
+   ],
+   "eski": [
+    "743:612",
+    "1086:326",
+    "1086:330"
+   ],
+   "guven": "yuksek",
+   "konu": "Mirasçılar arasında yazılı miras payı devrinin belge aslı sunulmadan ispatı."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s05",
+   "esas": [
+    "5237:314",
+    "5271:215",
+    "5271:217",
+    "5237:61",
+    "5237:62"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Örgüt üyeliği mahkûmiyetinde okunup diyeceği sorulmayan delillerin hükme esas alınması ve cezanın belirlenmesi."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s06",
+   "esas": [
+    "5237:188",
+    "5271:299",
+    "5271:232",
+    "5271:303",
+    "5271:104"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Uyuşturucu ticareti hükmünde duruşmalı temyiz, tahliye istemi ve suç tarihinin yanlış yazılmasının sonucu."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s07",
+   "esas": [
+    "5718:50",
+    "5718:54",
+    "5718:53"
+   ],
+   "eski": [
+    "2675:34",
+    "2675:38"
+   ],
+   "guven": "orta",
+   "konu": "Yabancı boşanma ilamına bağlı nafaka anlaşmasının Türkiye’de tenfiz edilip edilemeyeceği."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s08",
+   "esas": [
+    "2918:109",
+    "6098:52",
+    "6100:303",
+    "2918:98"
+   ],
+   "eski": [
+    "818:44",
+    "1086:237"
+   ],
+   "guven": "yuksek",
+   "konu": "Artan maluliyet için ek tazminatta zamanaşımı, kesin hüküm, emniyet kemeri kusuru ve tedavi gideri savunmaları."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s09",
+   "esas": [
+    "1136:38",
+    "6100:31",
+    "6100:259",
+    "3402:14",
+    "4721:713"
+   ],
+   "eski": [
+    "743:639",
+    "1086:75",
+    "1086:365"
+   ],
+   "guven": "orta",
+   "konu": "Menfaati çatışan iki davacının aynı avukatla temsili ve tanıkların keşif yerinde dinlenmemesi."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s10",
+   "esas": [
+    "3194:18"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "İkinci imar uygulamasında düzenleme ortaklık payının yüzde kırk beşe çıkarılmasının koşulları."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s11",
+   "esas": [
+    "5237:125",
+    "2709:26"
+   ],
+   "eski": [
+    "765:480",
+    "765:482"
+   ],
+   "guven": "yuksek",
+   "konu": "Siyasetçiye yönelik sert sloganların hakaret mi ifade özgürlüğü kapsamında eleştiri mi olduğu."
+  },
+  {
+   "set": "olay-seti.json",
+   "ad": "s12",
+   "esas": [
+    "2709:36",
+    "2709:141",
+    "2577:24",
+    "375:gecici 35",
+    "6749:4"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Olağanüstü hâl tedbiriyle ihraç davasında örgüt bağı delilleri tartışılmadan gerekçesiz karar verilmesi."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d01",
+   "esas": [
+    "492:13",
+    "492:31",
+    "6100:370",
+    "6100:304"
+   ],
+   "eski": [
+    "1086:438",
+    "1086:459"
+   ],
+   "guven": "orta",
+   "konu": "Harçtan muaf idareye harç yükletilmesi ve fazla harcın yanlış tarafa iadesinin kararda düzeltilmesi."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d02",
+   "esas": [
+    "4721:640",
+    "4721:702",
+    "4721:701",
+    "6100:59"
+   ],
+   "eski": [
+    "743:581",
+    "743:629",
+    "743:630"
+   ],
+   "guven": "yuksek",
+   "konu": "Terekeye ait alacağın elbirliği mülkiyetinde tek mirasçı tarafından dava edilip edilemeyeceği."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d03",
+   "esas": [
+    "5352:13/A",
+    "5352:12",
+    "5352:gecici 2",
+    "5352:9"
+   ],
+   "eski": [
+    "3682:8",
+    "765:121",
+    "765:122"
+   ],
+   "guven": "orta",
+   "konu": "Arşiv kaydının silinmesinde yetkili merci ve yasaklanmış hakların geri verilmesi koşulları."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d04",
+   "esas": [
+    "6098:117",
+    "3095:2",
+    "6098:167",
+    "6098:62"
+   ],
+   "eski": [
+    "818:101",
+    "818:147"
+   ],
+   "guven": "orta",
+   "konu": "Rücu alacağında faizin ödeme tarihinden mi dava tarihinden mi başlayacağı."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d05",
+   "esas": [
+    "5237:58",
+    "5275:108"
+   ],
+   "eski": [
+    "765:81"
+   ],
+   "guven": "yuksek",
+   "konu": "Tekerrüre hangi önceki mahkûmiyetin esas alınacağı."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d06",
+   "esas": [
+    "6100:165",
+    "6098:183",
+    "6098:184",
+    "6098:188"
+   ],
+   "eski": [
+    "818:162",
+    "818:163",
+    "818:167"
+   ],
+   "guven": "yuksek",
+   "konu": "Yükleniciden adi yazılı temlikle alınan dairede fesih davasının bekletici sorun yapılması."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d07",
+   "esas": [
+    "5271:141",
+    "5271:142"
+   ],
+   "eski": [
+    "466:1",
+    "466:2"
+   ],
+   "guven": "yuksek",
+   "konu": "Beraat eden tutuklunun koruma tedbiri nedeniyle maddi ve manevi tazminatının kapsamı."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d08",
+   "esas": [
+    "2942:gecici 6",
+    "4721:999"
+   ],
+   "eski": [
+    "743:912"
+   ],
+   "guven": "yuksek",
+   "konu": "Kamulaştırmasız el atmada yol olan kısmın tapudan terkini ile harç ve vekâlet ücretinin nispi hesabı."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d09",
+   "esas": [
+    "2709:38",
+    "657:48"
+   ],
+   "eski": [],
+   "guven": "dusuk",
+   "konu": "Kesinleşmemiş mahkûmiyete dayanan okuldan çıkarma işleminde sonraki beraatin etkisi."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d10",
+   "esas": [
+    "6100:225",
+    "6100:227",
+    "6100:228"
+   ],
+   "eski": [
+    "1086:344",
+    "1086:354"
+   ],
+   "guven": "yuksek",
+   "konu": "Ziynet alacağında yemin deliline dayanan tarafa yemin teklif hakkının hatırlatılmaması."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d11",
+   "esas": [
+    "7075:2",
+    "7075:9",
+    "7075:11",
+    "6749:4"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Kararnameyle ihraçta banka hesabı, dernek ödemesi ve kardeşin durumunun örgüt irtibatı sayılıp sayılamayacağı."
+  },
+  {
+   "set": "olay-seti-2.json",
+   "ad": "d12",
+   "esas": [
+    "5271:237",
+    "5235:12",
+    "5237:148",
+    "5237:149",
+    "5237:241"
+   ],
+   "eski": [
+    "1412:365",
+    "765:495"
+   ],
+   "guven": "yuksek",
+   "konu": "Tefecilikte borç alanın katılma hakkı ve yağma iddiasında ağır ceza mahkemesinin görevi."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n01",
+   "esas": [
+    "4735:20",
+    "4735:25",
+    "4735:26"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Süre verilmeden yapılan ihtara dayalı fesih üzerine verilen ihalelerden yasaklama kararının geçerliliği."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n02",
+   "esas": [
+    "5237:50",
+    "5271:309",
+    "5237:49",
+    "5271:231"
+   ],
+   "eski": [
+    "647:4",
+    "1412:343"
+   ],
+   "guven": "yuksek",
+   "konu": "Çocuğa verilen kısa süreli hapsin seçenek yaptırıma çevrilme zorunluluğu ve kanun yararına bozma."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n03",
+   "esas": [
+    "6100:331",
+    "2577:31",
+    "6100:326"
+   ],
+   "eski": [
+    "1086:417"
+   ],
+   "guven": "yuksek",
+   "konu": "Dava sırasında işlemi geri alan idarenin konusuz kalan davada vekâlet ücretinden sorumluluğu."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n04",
+   "esas": [
+    "5237:29",
+    "5271:152",
+    "5237:81"
+   ],
+   "eski": [
+    "765:51",
+    "765:448"
+   ],
+   "guven": "yuksek",
+   "konu": "Kasten öldürmede haksız tahrik indiriminin oranı ve menfaati çatışan sanıkların ortak müdafii."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n05",
+   "esas": [
+    "4458:197",
+    "6183:55",
+    "6183:58",
+    "4458:238",
+    "4458:195"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Dahilde işlemede teminat iadesinden sonra tahakkuk tebliğ edilmeden ödeme emri düzenlenip düzenlenemeyeceği."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n06",
+   "esas": [
+    "5237:204",
+    "5237:210",
+    "5271:217",
+    "5271:63"
+   ],
+   "eski": [
+    "765:342",
+    "765:349"
+   ],
+   "guven": "orta",
+   "konu": "Çekte sahtecilik mahkûmiyetinin imza incelemesi ve sicil kayıtları eksikken ayakta kalıp kalmayacağı."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n07",
+   "esas": [
+    "5237:89",
+    "5237:61",
+    "5271:307",
+    "5271:231"
+   ],
+   "eski": [
+    "765:459",
+    "1412:326"
+   ],
+   "guven": "yuksek",
+   "konu": "Taksirle yaralamada temel cezanın az belirlenmesi, aleyhe bozma yasağı ve taksirli suçun denetim süresine etkisi."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n08",
+   "esas": [
+    "4721:995",
+    "4721:683"
+   ],
+   "eski": [
+    "743:908",
+    "743:618"
+   ],
+   "guven": "yuksek",
+   "konu": "Belediyenin işgalinde el atmanın önlenmesi ve ecrimisilin hesaplanması."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n09",
+   "esas": [
+    "5846:81",
+    "5237:43",
+    "5271:307",
+    "5271:237"
+   ],
+   "eski": [
+    "765:80",
+    "1412:326",
+    "1412:365"
+   ],
+   "guven": "yuksek",
+   "konu": "Bandrolsüz satışlarda zincirleme suç, bozma sonrası kazanılmış hak ve kurumun katılması."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n10",
+   "esas": [
+    "5237:116",
+    "5271:309"
+   ],
+   "eski": [
+    "765:193",
+    "1412:343"
+   ],
+   "guven": "yuksek",
+   "konu": "Herkese açık markete girmenin işyeri dokunulmazlığını ihlal sayılıp sayılmayacağı ve kanun yararına bozma."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n11",
+   "esas": [
+    "3402:22",
+    "4721:719",
+    "4721:1023"
+   ],
+   "eski": [
+    "743:645",
+    "743:931"
+   ],
+   "guven": "yuksek",
+   "konu": "Kadastro yenilemesinde azalan yüzölçümünün tapuya güvenle geri istenip istenemeyeceği."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n12",
+   "esas": [
+    "5271:141",
+    "5271:142"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Haksız el konulan eşyanın tazminatında fatura mı el koyma günündeki rayiç mi esas alınacağı."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n13",
+   "esas": [
+    "2004:67",
+    "6100:222"
+   ],
+   "eski": [
+    "6762:82",
+    "6762:85"
+   ],
+   "guven": "yuksek",
+   "konu": "İtirazın iptali davası reddedilen alacaklının kötü niyet tazminatından sorumluluğu."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n14",
+   "esas": [
+    "6098:400",
+    "6098:396",
+    "6098:52"
+   ],
+   "eski": [
+    "818:321",
+    "818:44"
+   ],
+   "guven": "yuksek",
+   "konu": "İşçinin işverene verdiği makine zararından sorumluluğu ve kusur oranı."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n15",
+   "esas": [
+    "5237:289",
+    "5237:61",
+    "5237:52",
+    "5237:58"
+   ],
+   "eski": [
+    "765:276",
+    "765:29",
+    "765:81"
+   ],
+   "guven": "yuksek",
+   "konu": "Yedieminin hacizli malı teslim etmemesinde hapis ile adli para cezası arasındaki çelişki ve tekerrür."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n16",
+   "esas": [
+    "5607:3",
+    "5237:7",
+    "5607:gecici 12"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Kişisel kullanım miktarındaki kaçak sigarada suçun oluşması ve sonradan gelen lehe indirim."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n17",
+   "esas": [
+    "4721:713",
+    "3402:14",
+    "3402:17"
+   ],
+   "eski": [
+    "743:639",
+    "766:33"
+   ],
+   "guven": "yuksek",
+   "konu": "Tescil harici bırakılıp Hazine adına yazılan yerin yirmi yıllık zilyetlikle kazanılması."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n18",
+   "esas": [
+    "4688:28",
+    "657:212",
+    "2709:53",
+    "2709:124"
+   ],
+   "eski": [],
+   "guven": "orta",
+   "konu": "Toplu sözleşmedeki yemek ödemesi ile ücretsiz yemek hakkının genel yazıyla sınırlanıp sınırlanamayacağı."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n19",
+   "esas": [
+    "4857:2",
+    "6356:39",
+    "6098:19",
+    "4857:5"
+   ],
+   "eski": [
+    "1475:1",
+    "2822:9",
+    "818:18"
+   ],
+   "guven": "yuksek",
+   "konu": "Muvazaalı alt işverenlikte baştan beri asıl işveren işçisi sayılma ve toplu iş sözleşmesinden yararlanma."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n20",
+   "esas": [
+    "5237:314",
+    "5271:215",
+    "5271:217",
+    "5271:210",
+    "5237:61"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Örgüt üyeliğinde sonradan gelen raporların okunmaması, tanık dinlenmemesi ve gerekçesiz ceza artışı."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n21",
+   "esas": [
+    "5237:192",
+    "5237:54"
+   ],
+   "eski": [
+    "765:405",
+    "765:36"
+   ],
+   "guven": "yuksek",
+   "konu": "Uyuşturucuyu kendiliğinden teslimde etkin pişmanlık indirimi ve maddenin müsaderesi."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n22",
+   "esas": [
+    "5271:119",
+    "5271:116",
+    "5271:217",
+    "5271:206",
+    "2709:38"
+   ],
+   "eski": [
+    "1412:97",
+    "1412:254"
+   ],
+   "guven": "yuksek",
+   "konu": "Hukuka aykırı aramada bulunan uyuşturucunun mahkûmiyete delil olup olamayacağı."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n23",
+   "esas": [
+    "5510:85",
+    "5510:12"
+   ],
+   "eski": [
+    "506:79",
+    "506:130",
+    "506:87",
+    "506:4"
+   ],
+   "guven": "yuksek",
+   "konu": "Santral işini bölerek yaptıran sahibin asgari işçilik fark priminden işveren olarak sorumluluğu."
+  },
+  {
+   "set": "olay-seti-3.json",
+   "ad": "n24",
+   "esas": [
+    "213:94",
+    "6183:58",
+    "6183:55"
+   ],
+   "eski": [],
+   "guven": "yuksek",
+   "konu": "Birlikte oturmayan akrabaya yapılan ihbarname tebliğinin geçerliliği ve ödeme emrinin iptali."
+  }
+ ]
+}

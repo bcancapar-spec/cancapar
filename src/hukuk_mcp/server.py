@@ -9,11 +9,12 @@ import math
 import os
 import re
 import sys
+import threading
 import time
 import traceback
 from dataclasses import asdict
 from datetime import datetime, timezone
-from functools import partial
+from functools import lru_cache, partial
 from typing import Annotated, Any, Callable
 
 from fastmcp import FastMCP
@@ -29,9 +30,11 @@ from .convert import ConvertError, to_markdown
 from .normalize import (
     ONEKLI_KURUL,
     ascii_katla,
+    baska_mahkeme_sozu,
     canonical_birim,
     canonical_phrase,
     court_types_for_birim,
+    daire_acik,
     birim_full_name,
     birim_norm,
     fmt_tr,
@@ -43,8 +46,12 @@ from .normalize import (
     parse_no,
 )
 from .envelope import UYARI_KODLARI, hata
-from .ids import parse_karar_id, parse_mevzuat_ref
+from .ids import KISALTMALAR, MevzuatRef, kanun_yazimi, parse_karar_id, parse_mevzuat_ref, sade_ad
+from . import kanit as kn
+from . import madde_atif
+from . import madde_dizini as md
 from . import mevzuat_madde as mm
+from . import mevzuat_zaman as mz
 from .errors import Bulunamadi, GecersizGirdi, HardStop, KaynakKapali, QueryRejected, SourceChanged, UpstreamError
 from .privacy import check_query
 from .ratelimit import RateLimited
@@ -75,16 +82,16 @@ MAHKEME = {
 }
 
 # Kullanici karari 2026-12-23: emek ve telif bilgisi basarili her cevapta gorunur (ZarfMiddleware ekler).
-YAPIMCI = "hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/hukuk-mcp"
+YAPIMCI = "hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/cancapar"
 INSTRUCTIONS = (
     "Yerel Turk hukuku arastirma sunucusu (ictihat: Yargitay, Danistay, yerel, istinaf, KYB; mevzuat). "
-    "KURALLAR: (1) Karara atiftan once ictihat_dogrula ile kunyeyi ve alintiyi teyit et; sonuc "
-    "teyit_defteri'ne yazilir; atfin yanina kaynak_url linkini koy. (2) Kaynak ~1 istek/6 sn kaldirir: aramalari sirali yap; "
+    "KURALLAR: (1) Karara atiftan once ictihat_dogrula ile kunyeyi ve alintiyi, maddeye atiftan once mevzuat_getir "
+    "(alinti=, tarih=olay tarihi) ile metni ve yururlugu sina; donen kanit metnini avukata degistirmeden goster, "
+    "atfin yanina kaynak_url linkini koy. (2) Kaynak ~1 istek/6 sn kaldirir: aramalari sirali yap; "
     "ayni sorgu onbellekten gelir. (3) Tarih filtresini kaynak sik yok sayar; sunucu yerelde uygular. "
     "(4) Ifade icin tirnak: \"muris muvazaasi\". Operatorler: +zorunlu -haric AND OR NOT; joker/regex yok. "
-    "(5) Madde atfindan once mevzuat_getir ile metni ve yururlugu teyit et. "
-    "(6) Olay anlatilirsa ictihat_onbellekte_ara'yi olay= ile kullan. "
-    "(7) Bunlara dayanan cevabin sonunda yapimci satirini bir kez goster; dilekce metnine yazma."
+    "(5) Olay anlatilirsa ictihat_onbellekte_ara'yi olay= ile kullan. "
+    "(6) Bunlara dayanan cevabin sonunda yapimci satirini bir kez goster; dilekce metnine yazma."
 )
 
 
@@ -221,7 +228,17 @@ class ZarfMiddleware(Middleware):
     Basarili cevaba yapimci satirini ekler; hata cevabi degismez.
     """
 
+    def __init__(self) -> None:
+        self.aktif = 0  # su an calisan arac cagrisi; arka plan okumasi onlara yol verir
+
     async def on_call_tool(self, context, call_next):
+        self.aktif += 1
+        try:
+            return await self._zarfla(context, call_next)
+        finally:
+            self.aktif -= 1
+
+    async def _zarfla(self, context, call_next):
         try:
             r = await call_next(context)
             d = r.structured_content
@@ -253,6 +270,11 @@ _VERISETI_TUR = {"yargitay": "YARGITAYKARARI", "danistay": "DANISTAYKARAR"}
 def _link(doc_id: str) -> str:
     """Kararin resmi sayfasi; avukatin gozle denetimi ve dilekce atfi icin her cevaba yazilir."""
     return f"https://mevzuat.adalet.gov.tr/ictihat/{doc_id}"
+
+
+def _mevzuat_link(mevzuat_id: str) -> str:
+    """Mevzuatin resmi sayfasi (2026-12-23'te 6098 ile acilip metni gosterdigi goruldu)."""
+    return f"https://mevzuat.adalet.gov.tr/mevzuat/{mevzuat_id}"
 
 
 def _veriseti_meta(v: dict) -> dict:
@@ -298,6 +320,10 @@ def _daire_uyumu(daire: str, code: str | None, meta: dict | None) -> tuple[bool 
     """(uyumlu, not). None = mahkeme ayirt edilemiyor: teyit verilmez, aleyhe de sayilmaz."""
     if not meta:
         return False, None
+    if (meta.get("item_type") or "") in _KOD_TEKIL_TURLER and _yerel_mahkeme_adi(daire, code):
+        return False, f"Atifta istinaf ya da ilk derece mahkemesi yaziyor; kayit {meta.get('birim_adi')} kararidir."
+    if (meta.get("item_type") or "") in _KOD_TEKIL_TURLER and (artan := baska_mahkeme_sozu(daire, code)):
+        return None, f"Daire adindaki \"{artan}\" sozu {meta.get('birim_adi')} kaydiyla bagdasmiyor; atif baska bir mahkemeye ait olabilir."
     if (meta.get("item_type") or "") in _KOD_TEKIL_TURLER and meta.get("birim_kodu"):
         return meta["birim_kodu"] == code, None
     if mahkeme_sade(daire).strip() == mahkeme_sade(meta.get("birim_adi") or "").strip():
@@ -315,6 +341,8 @@ def _daire_metinde(alan: dict, code: str | None, meta: dict, markdown: str, note
     b = baslik_kunyesi(markdown)
     metindeki = b["birim_kodu"] if b else None
     tekil = (meta.get("item_type") or "") in _KOD_TEKIL_TURLER
+    if tekil and alan["uyumlu"] is None:  # atiftaki ad baska bir mahkemeye ait olabilir; metin bunu cozmez
+        return False
     if tekil and metindeki:
         alan["metinde"] = b["birim_adi"]
         if (metindeki == code) == (alan["uyumlu"] is True):
@@ -383,8 +411,21 @@ def _tarih_metinde(alan: dict, dt, mt, markdown: str, notes: list[str]) -> bool:
 
 
 _MEVZUAT_TUR = re.compile(r"^[A-Z_]{2,40}$")
-_BOLGELER = ("ana", "ek", "islenemeyen")
 _DURUM = {"bulundu": "BULUNDU", "yok": "YOK", "belirsiz": "BELIRSIZ"}
+_ANA_TURLER = ("KANUN", "KHK", "CB_KARARNAME")
+# Kanunun zaman bakimindan uygulanmasini duzenleyen maddeler (metinleri 2026-12-23'te resmi belgeden okundu).
+ZAMAN_KURALLARI = {"6100": ("6100:448",), "1086": ("6100:448",), "5271": ("5320:4",), "1412": ("5320:4",), "5237": ("5237:7",),
+                   "765": ("5237:7",), "6098": ("6101:1", "6101:7"), "818": ("6101:1", "6101:7"), "5326": ("5326:5",)}
+DERHAL_UYGULANAN = ("6100", "5271")  # yargilama kanunlari: olay eski de olsa yeni usul uygulanir (HMK 448, 5320 m.4)
+MADDE_ONERI, MADDE_ESITLEME_SN = 8, 60.0
+MADDE_KANUN_SN = 25.0  # bu metinler icin en cok beklenen sure
+MADDE_KANUN_AL = 2  # onerilen maddenin kanunu yerelde yoksa bir aramada resmi siteden alinan en cok kanun
+MADDE_NOTU = ("Olaya yakin kararlarin andigi ve metni terimlere uyan maddeler: oneridir, teyit degildir. Olaya uyup uymadigini "
+              "metninden okuyun; uyani sinama alanindaki degerlerle mevzuat_getir'e verip alinti= ile sinayin.")
+_ESKI_KOPYA_SN = 30 * 86400  # denetlenemeyen kopya bundan eskiyse alintiya tam teyit verilmez
+_DIPNOT_EN_COK = 15  # tek maddede bundan cok dipnot olursa son (en yeni) olanlar verilir
+MULGA_NOTU = ("Bu metin yururlukten kaldirilmis mevzuattir; bugunku olaya uygulanmaz, ancak yururlukte oldugu donemdeki olay ve "
+              "davalar icin gecerli olabilir.")
 
 
 def _isaret_dict(i: Any) -> Any:
@@ -427,7 +468,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
     client = client or BedestenClient(settings)
     mcp = FastMCP(name="hukuk-mcp", version=__version__, instructions=INSTRUCTIONS)
     mclient = MevzuatClient(client)  # ayni kurum: ayni hiz sinirlayici ve sert durus
-    mcp.add_middleware(ZarfMiddleware())
+    zarf = ZarfMiddleware()
+    mcp.add_middleware(zarf)
     _arguman_logunu_kapat()  # S9: log'da sorgu yok
     flights = SingleFlight()  # ayni anahtarli eszamanli arama/belge cekimi tek upstream istegine birlesir
     vset, vset_sebep = Veriseti.ac(settings.veriseti_dir, settings.veriseti_db, settings.kopru_path)  # S10b; kapaliysa sebep
@@ -626,7 +668,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
 
     @mcp.tool(annotations=RO, description=(
         "Yargitay/Danistay/yerel/istinaf/KYB kararlarinda arar (Bedesten). Sayfa basina 10 sonuc. "
-        "Tarih verilirse istemci tarafinda da suzulur ve gerekirse birkac sayfa taranir. Sonuc kayitlari kunye olarak onbelleklenir."))
+        "Tarih verilirse yerelde de suzulur, gerekirse birkac sayfa taranir."))
     async def ictihat_ara(
         phrase: Annotated[str, Field(description='Arama ifadesi. Tam cumle: "\\"muris muvazaasi\\"". +zorunlu -haric AND OR NOT. Joker/regex yok.')],
         mahkeme: Annotated[str, Field(description="YARGITAY | DANISTAY | YEREL | ISTINAF | KYB | HEPSI")] = "YARGITAY",
@@ -768,9 +810,9 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             return _err(e)
 
     @mcp.tool(annotations=RO, description=(
-        "Atifi teyit eder: (a) kunye (daire/esas/karar/tarih) kayitla ve resmi metinle uyumlu mu, (b) alinti metinde birebir var mi. "
-        "belge_id yoksa daire+esas_no/karar_no ile belgeyi bulur. Sonuc: TEYIT_EDILDI | KISMI | HATALI | BELIRSIZ. Her cagri teyit defterine yazilir. "
-        "Yaklasik eslesme ASLA teyit sayilmaz. Teyit kunye ve metin eslesmesidir; kararin bir iddiayi destekledigini gostermez."))
+        "Atifi sinar: (a) kunye (daire/esas/karar/tarih) kayitla ve resmi metinle uyumlu mu, (b) alinti metinde birebir var mi. "
+        "belge_id yoksa daire+esas_no/karar_no ile bulur. Sonuc: TEYIT_EDILDI | KISMI | HATALI | BELIRSIZ; kanit = avukata gosterilecek metin. "
+        "Yaklasik eslesme teyit sayilmaz; teyit, kararin iddiayi destekledigini gostermez."))
     async def ictihat_dogrula(
         belge_id: Annotated[str, Field(description="Biliniyorsa karar id'si")] = "",
         alinti: Annotated[str, Field(description="Dilekceye alinacak birebir metin (>=12 karakter)")] = "",
@@ -788,6 +830,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             if kaynak not in KUNYE_KAYNAKLARI:
                 raise GecersizGirdi("kaynak gecersiz. Secenekler: yerel, veriseti, hepsi", "kaynak")
             if daire.strip():
+                daire = daire_acik(daire)
                 code = canonical_birim(daire)
                 if not code and not _yerel_mahkeme_adi(daire, code):
                     raise GecersizGirdi("daire taninmadi. Orn: H11, '11. Hukuk Dairesi', C2, D3, HGK, 'Antalya 2. Asliye Ticaret Mahkemesi'", "daire")
@@ -803,6 +846,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             if tarih.strip() and not dt:
                 raise GecersizGirdi("tarih taninmadi. Bicim: GG.AA.YYYY veya YYYY-MM-DD", "tarih")
             vmeta: dict | None = None
+            aranan = ", ".join(x for x in (" ".join(daire.split()), esas_no and f"E. {esas_no}", karar_no and f"K. {karar_no}", dt and f"T. {fmt_tr(dt)}") if x)
             if not belge_id:
                 if not (esas_no.strip() or karar_no.strip()):
                     raise GecersizGirdi("belge_id ya da (daire + esas_no/karar_no) verilmeli.", "belge_id", "esas_no", "karar_no")
@@ -829,9 +873,10 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                                 res = {"sonuc": "BELIRSIZ", "notlar": notes, "uyari_kodlari": kodlar,
                                        "kunye_durumu": "birden_fazla_aday" if len(vrows) > 1 else "veriseti_adayi",
                                        "adaylar": [_vaday(v, kopru["acik"]) for v in vrows[:10]]}
-                                store.ledger_add(action="dogrula", kind="ictihat", ref=f"{code or ''}|{esas_no}|{karar_no}",
-                                                 detail={"sonuc": "BELIRSIZ", "kunye_durumu": res["kunye_durumu"], "kaynak": "veriseti"})
-                                return res
+                                res["defter_no"] = store.ledger_add(
+                                    action="dogrula", kind="ictihat", ref=f"{code or ''}|{esas_no}|{karar_no}",
+                                    detail={"sonuc": "BELIRSIZ", "kunye_durumu": res["kunye_durumu"], "kaynak": "veriseti"})
+                                return res | {"kanit": kn.karar_kaniti(res, aranan=aranan, alinti_verildi=bool(alinti.strip()))}
                 if not cands and not belge_id and kaynak != "veriseti":
                     types = (MAHKEME["ISTINAF" if "bölge adliye" in tam_ad else "YEREL"] if tam_ad else
                              court_types_for_birim(code) or ["YARGITAYKARARI", "DANISTAYKARAR"])
@@ -852,11 +897,13 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                     _kod(kodlar, "filtre_sorgudan_turetildi")
                 if not cands and not belge_id:
                     res = {"sonuc": "BELIRSIZ", "kunye_durumu": "bulunamadi", "notlar": notes, "uyari_kodlari": kodlar}
-                    store.ledger_add(action="dogrula", kind="ictihat", ref=f"{code or ''}|{esas_no}|{karar_no}", detail=res)
-                    return res
+                    defter_no = store.ledger_add(action="dogrula", kind="ictihat", ref=f"{code or ''}|{esas_no}|{karar_no}", detail=res)
+                    res["defter_no"] = defter_no
+                    return res | {"kanit": kn.karar_kaniti(res, aranan=aranan, alinti_verildi=bool(alinti.strip()))}
                 if len(cands) > 1:
-                    return {"sonuc": "BELIRSIZ", "kunye_durumu": "birden_fazla_aday", "notlar": notes, "uyari_kodlari": kodlar,
-                            "adaylar": [{"id": c["doc_id"], "kaynak_url": _link(c["doc_id"]), "kunye": _kunye(c)} for c in cands[:10]]}
+                    res = {"sonuc": "BELIRSIZ", "kunye_durumu": "birden_fazla_aday", "notlar": notes, "uyari_kodlari": kodlar,
+                           "adaylar": [{"id": c["doc_id"], "kaynak_url": _link(c["doc_id"]), "kunye": _kunye(c)} for c in cands[:10]]}
+                    return res | {"kanit": kn.karar_kaniti(res, aranan=aranan, alinti_verildi=bool(alinti.strip()))}
                 if cands:
                     belge_id = cands[0]["doc_id"]
 
@@ -874,8 +921,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                 (daire.strip() and _daire_uyumu(daire, code, meta)[0] is False)
                 or esas_uy is False
                 or (karar_no.strip() and not no_equal(meta["karar_no"], karar_no)))
-            if kunye_kaynagi == "veriseti" or not meta or ((daire.strip() or dt or esas_uy is None) and not celisti):
-                try:  # kayit tek basina teyit degildir; kunye hic yoksa metnin kendi basligi okunur
+            if kunye_kaynagi == "veriseti" or not meta or ((daire.strip() or dt or esas_no.strip() or karar_no.strip()) and not celisti):
+                try:  # kayit tek basina teyit degildir: yalniz numara verilse de metin okunur; kunye hic yoksa metnin kendi basligi okunur
                     doc, _ = await _ensure_doc(belge_id)
                 except Bulunamadi:
                     if alinti.strip():
@@ -892,7 +939,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             fields: dict[str, dict] = {}
             metin_eksik: list[str] = []  # kayitla uyumlu ama resmi metinle teyit edilemeyen alanlar
             metni_yok = meta is not None and doc is None and not celisti
-            if metni_yok and (daire.strip() or dt or esas_uy is None) and not metin_alinamadi:
+            if metni_yok and (daire.strip() or dt or esas_no.strip() or karar_no.strip()) and not metin_alinamadi:
                 notes.append("Kararin resmi metni alinamadi; kunye yalniz kayitla karsilastirildi, teyit edilmedi.")
             if daire.strip():
                 uy, dnot = _daire_uyumu(daire, code, meta)
@@ -929,7 +976,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             elif any(f["uyumlu"] is False for f in fields.values()):
                 kd = "uyumsuz"
             elif all(f["uyumlu"] is True for f in fields.values()):
-                kd = "uyumlu"
+                kd = "kismi" if metni_yok else "uyumlu"  # metin okunmadan yalniz kayitla tam uyum verilmez
             elif any(f["uyumlu"] for f in fields.values()) and all(f["uyumlu"] or a in metin_eksik for a, f in fields.items()):
                 kd = "kismi"  # kayitla uyumlu; bir alan resmi metinle teyit edilemedi
             else:
@@ -938,8 +985,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             ad, qr = "verilmedi", None
             if kunye_kaynagi == "veriseti":  # Bedesten metninin basindaki numaralar veri seti kunyesiyle karsilastirilir
                 kim = kimlik_capraz_kontrol(doc.markdown, meta["esas_no"], meta["karar_no"]) if doc else {"durum": "dogrulanamadi"}
-                if kim["durum"] == "celisti":
-                    kd = "uyumsuz"
+                if kim["durum"] == "celisti":  # atif kayitla uyumlu olabilir; resmi sayfadaki metin baska kararin
+                    kd = "uyumsuz" if kd == "uyumsuz" else "belirsiz"
                 elif kim["durum"] != "eslesti" and kd in ("uyumlu", "kismi"):
                     kd = "belirsiz"
                     notes.append("Veri setindeki kunye Bedesten metninin basinda dogrulanamadi; teyit verilmedi.")
@@ -966,15 +1013,20 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                 kimlik = kimlik_capraz_kontrol(doc.markdown, meta["esas_no"], meta["karar_no"]) if doc else None
             else:
                 kimlik = _kimlik(doc) if doc else None
-            if kimlik and kimlik["durum"] == "celisti":
+            if kimlik and (kimlik["durum"] == "celisti" or (kimlik.get("baslik_farkli") and kd != "verilmedi")):
                 notes.append("Belge basindaki esas/karar numaralari kayitli kunyeyle UYUSMUYOR; belge baska bir karara ait olabilir. Teyit verilmedi.")
-                if sonuc in ("TEYIT_EDILDI", "KISMI"):
+                if kd != "uyumsuz":  # bu metinde alintinin olmamasi da atfin yanlisligini gostermez
                     sonuc = "BELIRSIZ"
+            elif sonuc == "TEYIT_EDILDI" and kd == "uyumlu" and (kimlik or {}).get("durum") != "eslesti" and kunye_kaynagi != "metin_basligi":
+                sonuc = "KISMI"  # resmi kayit uyumlu, ama metin kendi numarasini tasimiyor
+                notes.append("Kararin esas ve karar numarasi resmi sayfadaki metinde okunamadi (silinmis olabilir); numaralar yalniz resmi kayitla uyumlu.")
             out: dict[str, Any] = {"sonuc": sonuc, "belge_id": belge_id, "kaynak_url": _link(belge_id), "kunye": _kunye(meta) if meta else None,
                                    "kunye_durumu": kd, "alanlar": fields, "alinti_durumu": ad, "notlar": notes,
                                    "uyari_kodlari": kodlar, "kunye_kaynagi": kunye_kaynagi}
             if kimlik:
                 out["kimlik_capraz_kontrol"] = kimlik["durum"]
+                if kimlik.get("baslik_farkli"):
+                    out["baslik_farkli"] = True
             alinti_rolu = None
             if qr and qr.offset is not None and doc is not None:
                 alinti_rolu = rol_bul(bolumle(doc.markdown), qr.offset)
@@ -999,6 +1051,9 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                         "offset": qr.offset if qr else None,  # alinti metni yazilmaz (kullanici karari 2026-12-19)
                         "alinti_parca_rolu": alinti_rolu})
             out["defter_no"] = ledger_id
+            out["kanit"] = kn.karar_kaniti(out, metin=doc.markdown if doc else "", qr=qr, belge_zamani=doc.fetched_at if doc else None,
+                                           sha256=doc.raw_sha256 if doc else "", bastaki=(kimlik or {}).get("bastaki"),
+                                           alinti_verildi=bool(alinti.strip()))
             return out
         except Exception as e:  # noqa: BLE001
             return _err(e)
@@ -1021,46 +1076,216 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             doc, onbellek = await _ensure_doc(kimlik)
             return doc.markdown, onbellek
 
-        await olay_canli.topla(t, liste, metin, partial(asyncio.to_thread, vset.arsivdekiler))
+        async def sira() -> bool:
+            while not t.dur and (t.ara_ver or t.devredildi and (zarf.aktif or _hiz_sirasi_dolu())):
+                await asyncio.sleep(olay_canli.YOKLAMA_SN)
+            return not t.dur
+
+        await olay_canli.topla(t, liste, metin, partial(asyncio.to_thread, vset.arsivdekiler), sira)
+
+    def _hiz_sirasi_dolu() -> bool:
+        s = client.bucket.snapshot()
+        return s.get("sonraki_istek_sn", 0) > 0 or s.get("mevcut_jeton", 1) < 1
+
+    arka_plan: list[tuple[olay_canli.Toplanan, asyncio.Task]] = []  # cevaptan sonra suren okumalar: yeni olay aramasi gelince birakilir
+    doyan: set[str] = set()  # ilk okuma payi tamamlanmis aramalar; yinelenirse siradaki kararlar okunur
+
+    def _arkaya_birak(t: olay_canli.Toplanan, gorev: asyncio.Task) -> None:
+        def bitti(g: asyncio.Task) -> None:
+            arka_plan[:] = [x for x in arka_plan if x[1] is not g]
+            if not g.cancelled() and (e := g.exception()):
+                log.warning("arka planda karar okunamadi: %s", type(e).__name__)
+
+        t.devredildi = True
+        arka_plan.append((t, gorev))
+        gorev.add_done_callback(bitti)
+        asyncio.get_running_loop().call_later(olay_canli.ARKA_SN, setattr, t, "dur", True)
 
     async def _resmi_bitir(t: olay_canli.Toplanan, gorev: asyncio.Task | None, bas: float, olay: str, yakinlik: list,
                            kodlar: list[str], notlar: list[str]) -> dict:
-        """Canli kolun sonucu; suresi dolduysa eldeki metinlerle. Eksiklik kod ve notla soylenir."""
+        """Canli kolun sonucu; sure dolduysa eldeki metinlerle, kalani arka planda okunur. Eksiklik kod ve notla soylenir."""
+        durum = t.durum
         if gorev is not None:
-            await asyncio.wait({gorev}, timeout=max(0.0, olay_canli.SURE_SN - (time.monotonic() - bas)))
+            son, onceki = bas + olay_canli.BEKLE_SN, -1
+            while not gorev.done() and (kalan_sn := son - time.monotonic()) > 0:
+                if (n := len(t.kararlar)) >= olay_canli.METIN and n == onceki:
+                    break  # onceki aramalardan yeterince karar var; onbellekten gelen de kalmadi
+                onceki = n
+                await asyncio.wait({gorev}, timeout=min(kalan_sn, olay_canli.YOKLAMA_SN))
+            anahtar = hashlib.sha256(repr(t.plan).encode()).hexdigest()
             if gorev.done():
                 gorev.result()  # beklenmeyen hata gizlenmez
+                durum = t.durum
+            elif len(t.kararlar) < olay_canli.METIN or anahtar in doyan:
+                durum = "suruyor"
             else:
-                gorev.cancel()
-                t.sebep = "sure doldu"
-        out: dict[str, Any] = {"durum": t.durum, "sebep": t.sebep}
+                durum, t.dur = "tamam", True  # hazir olanlar yeter; siteye fazladan gidilmez
+            (doyan.add if durum == "tamam" else doyan.discard)(anahtar)
+        kararlar, okunacak = list(t.kararlar), min(t.kalan, t.hak)
+        out: dict[str, Any] = {"durum": durum, "sebep": t.sebep}
         if not t.sebep:
             del out["sebep"]
         if t.plan is not None:
-            out |= {"tarih_baslangic": t.plan.bas.isoformat(), "arsivde_olmayan": t.arsivde_olmayan, "okunan": len(t.kararlar)}
+            out |= {"tarih_baslangic": t.plan.bas.isoformat(), "arsivde_olmayan": t.arsivde_olmayan, "okunan": len(kararlar)}
         sirali: list = []
-        if t.kararlar:
-            sirali, out["siralama"] = await asyncio.to_thread(olay_canli.sirala, arayici, olay, t.kararlar, yakinlik)
+        if kararlar:
+            sirali, out["siralama"] = await asyncio.to_thread(olay_canli.sirala, arayici, olay, kararlar, yakinlik)
             notlar.append("resmi.sonuclar: arsivde olmayan yeni kararlar, resmi siteden canli; metinleri resmidir. Onlari da okuyup eleyin.")
             if any("arsive_gore_sira" in s for _, s in sirali):
                 notlar.append("arsive_gore_sira: yeni karar arsiv listesinde olsaydi yakinlikta kacinci olurdu; null = listedekilerin "
                               "hepsinden uzak, cogu ilgisizdir.")
-        if t.kararlar and t.kalan:
+        if durum == "suruyor":
+            _kod(kodlar, "resmi_kol_suruyor")
+            notlar.append(f"Resmi siteden {len(kararlar)} yeni karar okundu, " + (f"{okunacak} karar daha" if okunacak else "kalanlar")
+                          + f" arka planda okunuyor (yaklasik {max(1, okunacak) * settings.rate_refill_s:.0f} sn). Once bu listeyi inceleyin; "
+                          "avukata cevap vermeden ayni aramayi bir kez daha yapin, hepsi birkac saniyede gelir.")
+        elif kararlar and t.kalan:
             notlar.append(f"Resmi sitede arsivde olmayan {t.kalan} aday daha okunmadi; ayni aramayi tekrarlarsaniz siradakiler okunur.")
         out["sonuclar"] = [{"kaynak": "bedesten", "teyit": False, "id": d.doc_id, "kaynak_url": _link(d.doc_id),
                             "mahkeme_birim": f"{COURT_LABEL[d.item_type]} {d.birim_adi}" if d.item_type in ("YARGITAYKARARI", "DANISTAYKARAR") else d.birim_adi,
                             "birim_kodu": d.birim_kodu, "esas_no": d.esas_no, "karar_no": d.karar_no, "karar_tarihi": d.karar_tarihi} | s
                            for d, s in sirali]
-        if t.durum in ("kismi", "alinamadi"):
+        if durum in ("kismi", "alinamadi"):
             _kod(kodlar, "resmi_kol_eksik")
-        if t.durum != "tamam" and (t.durum != "atlandi" or t.plan is None and "arsivde tam" not in t.sebep):
+        if durum == "suruyor" and not gorev.done():
+            _arkaya_birak(t, gorev)
+        if durum not in ("tamam", "suruyor") and (durum != "atlandi" or t.plan is None and "arsivde tam" not in t.sebep):
             eksik = await asyncio.to_thread(vset.eksik_baslangici)
             ad = {"yargitay": "Yargitay", "danistay": "Danistay", "emsal": "istinaf ve ilk derece"}
-            notlar.append("Resmi siteden yeni kararlar " + ("yarim kaldi" if t.durum == "kismi" else "alinmadi") + f" ({t.sebep}). Arsiv su "
+            notlar.append("Resmi siteden yeni kararlar " + ("yarim kaldi" if durum == "kismi" else "alinmadi") + f" ({t.sebep}). Arsiv su "
                           "aylardan sonrasini eksik tutar: " + ", ".join(f"{ad[a]} {g[:7]}" for a, g in sorted(eksik.items())) + ".")
         return out
 
-    async def _olay_ara(olay: str, terimler: str, daire: str, yil: int, limit: int, en_eski_yil: int, resmi: bool) -> dict:
+    dizin_kutusu: dict[str, md.MaddeDizini] = {}
+
+    def _madde_dizini() -> tuple[md.MaddeDizini, int]:
+        """Ilk olay aramasinda acilir ve yerel belgelerle esitlenir; ilk kurulus ~30 sn surer, sonrakiler yalniz degisen belgeyi okur."""
+        with _bolme_kilidi:
+            if "d" not in dizin_kutusu:
+                dizin_kutusu["d"] = md.MaddeDizini(settings.madde_dizini_path)
+            d = dizin_kutusu["d"]
+        return d, d.esitle(store, MADDE_ESITLEME_SN)
+
+    def _hangi_mevzuat(no: str, kalkan: bool, metinler: Callable[[], list[str]]) -> tuple[dict | None, list[dict]]:
+        """(katalog kaydi, []); numara birden cok mevzuattaysa kararlarin adiyla andigi secilir, o da tek degilse (None, adaylar)."""
+        hepsi = store.mevzuat_no_bul(no, "MULGA" if kalkan else "")
+        k = hepsi if kalkan else [x for x in hepsi if x["tur"] in _ANA_TURLER] or hepsi[:1]
+        if len(k) < 2:
+            return (k[0] if k else None), []
+        i = madde_atif.adi_yazan(metinler(), no, [(x["tur"], x["ad"]) for x in k])
+        return (None, k) if i is None else (k[i], [])
+
+    def _madde_satiri(d: md.MaddeDizini, anahtar: str, gun, kalkan: dict | None, hangi: Callable[[str], tuple]) -> dict:
+        no, _, madde = anahtar.partition(":")
+        kayit, adaylar = hangi(no)
+        b = d.bilgi(anahtar, mulga=bool(kalkan), mevzuat_id=kayit["mevzuat_id"]) if kayit else None
+        out: dict[str, Any] = {"kanun_no": no, "madde": madde, "kanun": kayit["ad"] if kayit else None, 
+                               "baslik": kn._DIPNOT_REF.sub("", b["baslik"] or "").strip() or None if b else None,
+                               "yururlukte": "bilinmiyor", "metin": None}
+        if kayit:
+            out["kaynak_url"] = _mevzuat_link(kayit["mevzuat_id"])
+        if b:
+            out["yururlukte"] = b["yururlukte"]
+            if b["tekrar"] == 1:
+                out["metin"] = kn.kirp(" ".join(kn._DIPNOT_REF.sub("", b["metin"]).split()), 350)
+            if gun and not kalkan:
+                belge = store.mevzuat_doc_son(b["mevzuat_id"])
+                bolunmus, zaman = _bol(belge), _zaman_belgesi(belge)
+                durum, m, _ = mm.madde_bul(bolunmus, mm.etiket_coz(madde), bolge="ana", tekrar_sirasi=None)
+                hal = mz.tarihte(m, zaman, gun) if m is not None else {"durum": "BELIRSIZ", "aciklama": "Madde tek olarak belirlenemedi."}
+                out["olay_tarihindeki_hal"] = {k: hal[k] for k in ("durum", "aciklama")}
+                if hal["durum"] == "YURURLUKTE_DEGIL" and no not in DERHAL_UYGULANAN:
+                    out["not"] = "Bu madde olay tarihinde yururlukte degildi; gecmise etkili olup olmadigina zaman_kurallari ile bakin."
+        elif adaylar:
+            out["adaylar"] = [{"id": f"mevzuat:{a['mevzuat_id']}", "ad": a["ad"], "tur": a["tur"]} for a in adaylar[:4]]
+            out["not"] = "Bu numarayi birden cok mevzuat tasiyor ve kararlar adini yazmamis; hangisi oldugunu kararin metninden belirleyin."
+        elif not kayit:
+            out["not"] = ("Bu numara resmi katalogda yok; degisiklik kanunu ya da yururlukten kalkmis bir kanun olabilir. Metnini Resmi "
+                          "Gazete'den bulun." if store.mevzuat_katalog_durum("KANUN")["tamam"] else
+                          "Kanun katalogu yerelde tam degil; bu numarayi mevzuat_ara ile resmi siteden bulun.")
+        elif not kalkan:
+            out["not"] = ("Bu kanunun yereldeki metninde bu madde yok; baska bir kanuna islenmis olabilir."
+                          if store.mevzuat_doc_son(kayit["mevzuat_id"]) else "Metni yerelde yok; mevzuat_getir resmi siteden alir.")
+        if kalkan:
+            yer = f" Bugun yerine {kalkan['yeni']} sayili kanun var." if kalkan["yeni"] else ""
+            out["yururlukte"] = "hayir"
+            out["not"] = ("Bu kanun olay tarihinde yururlukteydi." if kalkan["tarih"] else
+                          "Yururlukten kalkmis bir kanun; olay tarihinde yururlukte olup olmadigi yerel belgelerden okunamadi.") + yer
+        tek = len([k for k in store.mevzuat_no_bul(no, "MULGA" if kalkan else "") if kalkan or k["tur"] in _ANA_TURLER]) < 2
+        yazim = f"mevzuat:{kayit['mevzuat_id']}" if kayit and not tek else f"Mulga {no}" if kalkan else no  # 657 iki ayri kanundur
+        out["sinama"] = {"mevzuat": yazim, "madde": madde} | ({"tarih": fmt_tr(gun)} if gun else {})
+        return out
+
+    def _olay_maddeleri(dizin: tuple[md.MaddeDizini, int], oylar: list[dict], karar_oku, olay: str, terimler: str, gosterilen: list[str], gun) -> dict:
+        """Uygulanacak madde onerileri: kararlarin oyu + maddenin metni. Yalniz yerel belgeler okunur (eksigi _eksik_kanunlari_al alir)."""
+        d, eksik = dizin
+        kalkan = lru_cache(None)(partial(d.kalkan, store))
+
+        def one_alinmaz(no: str) -> bool:
+            """Kalkmis kanun ancak olay tarihinde yururlukteyse ya da bu okunamiyorsa ana listede durur."""
+            k = kalkan(no)
+            return bool(k) and (gun is None or bool(k["tarih"]) and gun.isoformat() >= k["tarih"])
+
+        oy = {x["madde"]: x["kararlar"] for x in oylar}
+        secilen, metinden = md.sec(d, list(oy), olay, terimler, one_alinmaz)
+
+        @lru_cache(None)
+        def hangi(no: str) -> tuple:
+            """Numarayi anan kararlarin metni (en cok 12) ve avukatin kendi anlatimi."""
+            anan = dict.fromkeys(kimlik for k, v in oy.items() if k.partition(":")[0] == no for kimlik in v)
+            return _hangi_mevzuat(no, bool(kalkan(no)), lambda: [olay, terimler, *(karar_oku(x)[1] for x in list(anan)[:12])])
+
+        satirlar = [(k, _madde_satiri(d, k, gun, kalkan(k.partition(":")[0]), hangi)) for k in secilen[:MADDE_ONERI + (4 if gun else 0)]]
+        if gun:  # olay tarihinde yururlukte olan once; kalktigi tarih okunamayan kanun da arkaya gecer, sira bozulmaz
+            satirlar.sort(key=lambda s: (k := kalkan(s[0].partition(":")[0])) is not None and not k["tarih"]
+                          or s[0].partition(":")[0] not in DERHAL_UYGULANAN
+                          and (s[1].get("olay_tarihindeki_hal") or {}).get("durum") == "YURURLUKTE_DEGIL")
+        if store.mevzuat_katalog_durum("KANUN")["tamam"]:  # metni getirilemeyen numara (cogu degisiklik kanunu) bilinenin onune gecmez
+            satirlar.sort(key=lambda s: not kalkan(no := s[0].partition(":")[0]) and hangi(no) == (None, []))
+        oneriler = []
+        for i, (k, x) in enumerate(satirlar[:MADDE_ONERI]):
+            anan = sorted(oy.get(k, []), key=lambda kimlik: gosterilen.index(kimlik) if kimlik in gosterilen else len(gosterilen))
+            x |= {"karar_sayisi": len(anan), "metninden_bulundu": k in metinden, "kararlar": []}
+            for kimlik in anan[:2 if i < 5 else 1]:
+                v, metin = karar_oku(kimlik)
+                s = _vaday(v, vset.kopru_durumu()["acik"])
+                x["kararlar"].append({a: s[a] for a in ("id", "kaynak_url", "mahkeme_birim", "esas_no", "karar_no", "karar_tarihi") if a in s}
+                                     | {"alinti": madde_atif.alinti(metin, k, madde_atif.paketli_siklik().harfli)})
+            oneriler.append(x)
+        out: dict[str, Any] = {"oneriler": oneriler, "not": MADDE_NOTU}
+        if eksik:
+            out["eksik_belge"] = eksik
+            out["not"] += f" Madde dizini hazirlaniyor: {eksik} mevzuat henuz okunmadi, bu oneriler eksik; aramayi yineleyin."
+        if gun is None:
+            out["yururlukten_kalkan_kanunlar"] = [
+                {"kanun_no": no, "madde": m, "karar_sayisi": len(oy[k]), "yerine": e["yeni"],
+                 "tarih": fmt_tr(parse_date(e["tarih"])) if e["tarih"] else None}
+                for k in oy if (e := kalkan((no := k.partition(":")[0]))) and (m := k.partition(":")[2])][:5]
+        else:
+            out["olay_tarihi"] = fmt_tr(gun)
+            kurallar = dict.fromkeys(z for x in oneriler for z in ZAMAN_KURALLARI.get(x["kanun_no"], ()))
+            out["zaman_kurallari"] = [{"kanun_no": z.partition(":")[0], "madde": z.partition(":")[2],
+                                       "metin": kn.kirp(" ".join(b["metin"].split()), 400)} for z in kurallar if (b := d.bilgi(z))]
+        return out
+
+    async def _eksik_kanunlari_al(oneriler: list[dict], sure_sn: float) -> int:
+        """Onerilen maddenin kanunu yerelde yoksa resmi metnini alir (en cok MADDE_KANUN_AL); ilk hatada durur. Alinan sayisini doner."""
+        alinacak: list[str] = []
+        for x in oneriler:
+            mid = (x.get("kaynak_url") or "").rpartition("/")[2]
+            if x["metin"] is None and mid and store.mevzuat_doc_son(mid) is None:
+                alinacak.append(mid)
+        alinan = 0
+        try:
+            async with asyncio.timeout(sure_sn):
+                for mid in list(dict.fromkeys(alinacak))[:MADDE_KANUN_AL]:
+                    await _mevzuat_belge(mid)
+                    alinan += 1
+        except Exception as e:  # noqa: BLE001 - metin alinamadiysa oneri "yerelde yok" notuyla kalir
+            log.warning("onerilen kanunun metni alinamadi: %s", type(e).__name__)
+        return alinan
+
+    async def _olay_ara(olay: str, terimler: str, daire: str, yil: int, limit: int, en_eski_yil: int, resmi: bool, gun=None) -> dict:
         """Olay anlatimina en yakin kararlar: veri setinden (olay.py) ve arsivde olmayanlar resmi siteden (olay_canli.py).
         Hatalar cagiran aracta zarflanir."""
         if vset is None:
@@ -1074,48 +1299,71 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
         if not daire.strip() and vset.kelime is None:
             raise GecersizGirdi("Olay aramasi icin daire gerekli (ornek: 3. Hukuk Dairesi, H3, D8, AYM): kelime dizini kurulu degil.", "daire")
         bas, gorev = time.monotonic(), None
+        dizin = asyncio.create_task(asyncio.to_thread(_madde_dizini))  # karar aramasi surerken hazirlanir
         toplanan = olay_canli.Toplanan(durum="kapali", sebep="resmi=false")
         if resmi:
+            for onceki, _ in arka_plan:
+                onceki.dur = True
             toplanan = olay_canli.Toplanan()
             gorev = asyncio.create_task(_resmi_topla(toplanan, terimler, kod, bool(aym), yil, en_eski_yil))
         try:
             r = await asyncio.to_thread(vset.olay_tara, settings.veriseti_dir, olay, terimler, arayici, birim_kodu=kod,
                                         yil=yil or None, limit=limit, alt_kumeler=aym, en_eski_yil=en_eski_yil or None)
         except BaseException as e:
-            if gorev is not None:
-                gorev.cancel()
+            for g in (gorev, dizin):
+                if g is not None:
+                    g.cancel()
             if isinstance(e, DilimBuyuk):
                 raise GecersizGirdi(str(e), "yil") from None
             raise
-        yakinlik = r.pop("yakinlik", [])
-        kopru = vset.kopru_durumu()
-        kodlar: list[str] = []
-        out = [_vaday(v, kopru["acik"]) | {k: v[k] for k in ("parca", "gerekce", "govde", "benzer_karar_sayisi", "benzer_kararlar")
-                                           if k in v} for v in r.pop("sonuclar")]
-        notlar = ["Anlatima en yakin kararlar; ilgili olmayabilir. Her satirin olay ve gerekcesini okuyun, ayni hukuki sorunu "
-                  "tasimayanlari eleyin; kalani ictihat_getir ile okuyup ictihat_dogrula ile teyit edin."]
-        if r["siralama"] == "anlam":
-            _kod(kodlar, "anlamsal_aday")
-        else:
-            _kod(kodlar, "anlamsal_kapali")
-        if out and not kopru["acik"]:
-            _kod(kodlar, "veriseti_kopru_kapali")
-        if r["kapsam_disi_yil"]:
-            notlar.append(f"Daire cok buyuk: yalniz {r['yillar'][0]}-{r['yillar'][1]} tarandi, {r['kapsam_disi_yil']} eski yil "
-                          "taranmadi. Eski yil icin yil verin.")
-        eski = sum(int(m.group()) < datetime.now().year - 10 for x in out if (m := re.search(r"\d{4}", x["karar_tarihi"] or "")))
-        if eski and not (yil or en_eski_yil):
-            notlar.append(f"{eski} karar 10 yildan eski; tarihini kullaniciya soyleyin, guncel ictihat icin en_eski_yil verip yeniden arayin.")
-        if aym or any(x["alt_kume"].startswith("aym") for x in out):
-            notlar.append(AYM_NOTU)
-        canli = await _resmi_bitir(toplanan, gorev, bas, olay, yakinlik, kodlar, notlar)
-        return {"sonuc_sayisi": len(out), "sonuclar": out, "resmi": canli, "fts5": store.fts, "uyari_kodlari": kodlar, "dilim": r,
-                "notlar": notlar, "veri_notu": VERI_NOTU}
+        try:
+            yakinlik, oylar, karar_oku = r.pop("yakinlik", []), r.pop("madde_oylari"), r.pop("madde_kararlari")
+            gosterilen = r.pop("gosterilen")
+            kopru = vset.kopru_durumu()
+            kodlar: list[str] = []
+            try:
+                oner = partial(asyncio.to_thread, _olay_maddeleri, oylar=oylar, karar_oku=karar_oku, olay=olay, terimler=terimler,
+                               gosterilen=gosterilen, gun=gun)
+                maddeler = await oner(await dizin)
+                toplanan.ara_ver = True  # onerilen kanunun metni, yeni karar metinlerinden once alinir
+                alinan = await _eksik_kanunlari_al(maddeler["oneriler"], MADDE_KANUN_SN) if resmi else 0
+                toplanan.ara_ver = False
+                if alinan:
+                    maddeler = await oner(await asyncio.to_thread(_madde_dizini))
+                    maddeler["not"] += f" Yerelde olmayan {alinan} kanunun metni bu aramada resmi siteden alindi."
+            except Exception as e:  # noqa: BLE001 - madde onerisi yan urundur; karar aramasini dusurmez
+                log.warning("madde onerisi uretilemedi: %s", type(e).__name__)
+                maddeler = {"oneriler": [], "not": "Uygulanacak madde onerisi uretilemedi; kararlar etkilenmedi."}
+                _kod(kodlar, "madde_onerisi_yok")
+            out = [_vaday(v, kopru["acik"]) | {k: v[k] for k in ("parca", "gerekce", "govde", "benzer_karar_sayisi", "benzer_kararlar")
+                                               if k in v} for v in r.pop("sonuclar")]
+            notlar = ["Anlatima en yakin kararlar; ilgili olmayabilir. Her satirin olay ve gerekcesini okuyun, ayni hukuki sorunu "
+                      "tasimayanlari eleyin; kalani ictihat_getir ile okuyup ictihat_dogrula ile teyit edin."]
+            if r["siralama"] == "anlam":
+                _kod(kodlar, "anlamsal_aday")
+            else:
+                _kod(kodlar, "anlamsal_kapali")
+            if out and not kopru["acik"]:
+                _kod(kodlar, "veriseti_kopru_kapali")
+            if r["kapsam_disi_yil"]:
+                notlar.append(f"Daire cok buyuk: yalniz {r['yillar'][0]}-{r['yillar'][1]} tarandi, {r['kapsam_disi_yil']} eski yil "
+                              "taranmadi. Eski yil icin yil verin.")
+            eski = sum(int(m.group()) < datetime.now().year - 10 for x in out if (m := re.search(r"\d{4}", x["karar_tarihi"] or "")))
+            if eski and not (yil or en_eski_yil):
+                notlar.append(f"{eski} karar 10 yildan eski; tarihini kullaniciya soyleyin, guncel ictihat icin en_eski_yil verip yeniden arayin.")
+            if aym or any(x["alt_kume"].startswith("aym") for x in out):
+                notlar.append(AYM_NOTU)
+            canli = await _resmi_bitir(toplanan, gorev, bas, olay, yakinlik, kodlar, notlar)
+            return {"sonuc_sayisi": len(out), "sonuclar": out, "maddeler": maddeler, "resmi": canli, "fts5": store.fts, "uyari_kodlari": kodlar, "dilim": r,
+                    "notlar": notlar, "veri_notu": VERI_NOTU}
+        except BaseException:  # arama iptal edildi: site okumasi da biter
+            toplanan.dur = True
+            raise
 
     @mcp.tool(annotations=RO, description=(
         "Yerel onbellekte tam metin; veri setinde (kaynak=veriseti|hepsi) esas/karar no ile ya da daire/yil dilimi. "
-        "Kullanici olay anlatirsa: olay=anlatim, sorgu=hukuki terimler (resmi siteye bunlar gider), limit=25; "
-        "sonuclar=arsiv, resmi=arsivde olmayan yeniler (~55 sn). Okuyup ilgisizleri eleyin. "
+        "Olay anlatilirsa: olay=anlatim, sorgu=hukuki terimler (resmi siteye bunlar gider), limit=25; "
+        "sonuclar=arsiv, resmi=yeniler (suruyorsa yineleyin), maddeler=madde onerileri. Ilgisizleri eleyin. "
         "Her hukuki sorunu ayri olay= ile arayin. Teyit degildir."))
     async def ictihat_onbellekte_ara(
         sorgu: Annotated[str, Field(min_length=2, description='Kelimeler AND ile birlesir; "tirnakli ifade" korunur')],
@@ -1124,15 +1372,19 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
         daire: str = "",
         yil: Annotated[int, Field(ge=0, le=2100)] = 0,
         olay: Annotated[str, Field(max_length=4000, description="Olay anlatimi (kisi adi yazmadan)")] = "",
-        en_eski_yil: Annotated[int, Field(ge=0, le=2100, description="Olay aramasinda en eski yil")] = 0,
+        en_eski_yil: Annotated[int, Field(ge=0, le=2100, description="olayda en eski yil")] = 0,
         resmi: Annotated[bool, Field(description="resmi siteyi de ara")] = True,
+        olay_tarihi: Annotated[str, Field(description="GG.AA.YYYY")] = "",
     ) -> dict:
         try:
             kaynak = kaynak.strip().lower()
+            gun = parse_date(olay_tarihi) if olay_tarihi.strip() else None
+            if olay_tarihi.strip() and (gun is None or gun > datetime.now(kn.TR_SAATI).date()):
+                raise GecersizGirdi("olay_tarihi GG.AA.YYYY olmali ve gelecekte olmamali.", "olay_tarihi")
             if kaynak not in KUNYE_KAYNAKLARI:
                 raise GecersizGirdi("kaynak gecersiz. Secenekler: yerel, veriseti, hepsi", "kaynak")
             if olay.strip():
-                return await _olay_ara(olay, sorgu, daire, yil, limit, en_eski_yil, resmi)
+                return await _olay_ara(olay, sorgu, daire, yil, limit, en_eski_yil, resmi, gun)
             numara = is_case_no(sorgu)
             kodlar: list[str] = []
             ek: dict = {}
@@ -1184,7 +1436,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
         except Exception as e:  # noqa: BLE001
             return _err(e)
 
-    @mcp.tool(annotations=RO, description="Teyit defterini listeler (yalniz-ekleme kayit): hangi belge ne zaman, hangi hash ile cekildi, hangi atif nasil dogrulandi. ref bos ise son kayitlar.")
+    @mcp.tool(annotations=RO, description="Teyit defterini listeler: hangi belge ne zaman, hangi hash ile cekildi, hangi atif nasil sinandi. ref bos ise son kayitlar.")
     async def teyit_defteri(
         ref: Annotated[str, Field(description="belge_id (opsiyonel)")] = "",
         limit: Annotated[int, Field(ge=1, le=200)] = 20,
@@ -1196,14 +1448,42 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             return _err(e)
 
     # ------------------------------------------------------------------ mevzuat (S12, 15.1)
-    _bolme_onbellek: dict[str, tuple] = {}  # raw_sha256 -> BolmeSonucu (son 4 belge)
+    _bolme_kilidi = threading.RLock()  # madde onerisi bu bellekleri ayri is parcaciginda kullanir
+    _bolme_onbellek: dict[str, tuple] = {}  # raw_sha256 -> BolmeSonucu (son 12 belge)
+    _zaman_onbellek: dict[str, mz.Belge] = {}
+
+    def _kanun_adindan(ref: MevzuatRef) -> tuple[str | None, dict | None, list[dict]]:
+        """Ad katalogdaki resmi adla tam eslesir ve tek yururlukteki kaydi gosterirse o kayit; yoksa adaylar (secim avukatin)."""
+        bulunan = [k for k in store.mevzuat_katalog_ara(ref.deger, "", 100) if k["tur"] in (*_ANA_TURLER, "MULGA", "MULGA_KHK")]
+        if ref.sayi:
+            if not (bulunan := [k for k in bulunan if k["mevzuat_no"] == ref.sayi]):
+                raise GecersizGirdi("Yazilan numara ile ad ayni mevzuati gostermiyor; numarayi ya da adi tek basina verin.", "mevzuat")
+        tam = [k for k in bulunan if sade_ad(k["ad"]) == ref.deger]
+        ana = [k for k in tam if k["tur"] in _ANA_TURLER] or tam
+        if len(ana) == 1:
+            return ana[0]["mevzuat_id"], ana[0], [k for k in tam if k is not ana[0]]
+        if not bulunan:
+            if not store.mevzuat_katalog_durum("KANUN")["tamam"]:
+                raise KaynakKapali("mevzuat_katalog", "KANUN katalogu kurulmadi ya da yarim; ad cozulemedi "
+                                                      "(tools/mevzuat_katalog_kur.py --tur KANUN).")
+            raise Bulunamadi("mevzuat", "Bu adla kayit yok; katalogdaki adlar resmi adlardir. Numarayi verin ya da mevzuat_ara ile arayin.")
+        return None, None, (ana or bulunan)[:6]
 
     def _mevzuat_coz(mevzuat: str) -> tuple[str | None, dict | None, list[dict]]:
-        """(mevzuat_id, katalog_kaydi, adaylar). Numara birden cok kayda denk gelirse id None, adaylar dolu (sessiz secim yok)."""
+        """(mevzuat_id, katalog_kaydi, adaylar). Numara birden cok kayda denk gelirse id None, adaylar dolu (sessiz secim yok).
+
+        Turu yazilmamis numarada kanun, KHK ve CBK once gelir: mulga, tuzuk ve yonetmelik kayitlari ayni numarayi tasisa da
+        belirsizlik sayilmaz (1475 = yururlukteki 14. madde); oteki kayitlar cevapta not olarak soylenir."""
         ref = parse_mevzuat_ref(mevzuat)
         if ref.tur == "id":
             return ref.deger, store.mevzuat_katalog_kaydi(ref.deger), []
+        if ref.tur == "ad":
+            return _kanun_adindan(ref)
         adaylar = store.mevzuat_no_bul(ref.deger, ref.mevzuat_turu)
+        if not ref.mevzuat_turu and (ana_turler := [a for a in adaylar if a["tur"] in _ANA_TURLER]):
+            if len(ana_turler) == 1:
+                return ana_turler[0]["mevzuat_id"], ana_turler[0], [a for a in adaylar if a is not ana_turler[0]]
+            return None, None, ana_turler
         if len(adaylar) == 1:
             return adaylar[0]["mevzuat_id"], adaylar[0], []
         if adaylar:
@@ -1236,49 +1516,100 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                                      "ilk_gozlem": kayit["ilk_gozlem"]})
             return store.mevzuat_doc_son(mevzuat_id), False
 
-        return await flights.do("mevzuat:" + mevzuat_id, load)
+        try:
+            return await flights.do("mevzuat:" + mevzuat_id, load)
+        except (RateLimited, HardStop, UpstreamError):
+            if son is None:
+                raise
+            return son | {"denetlenemedi": True}, True  # resmi metin elde var; "sonuc yok" demek yerine tarihiyle verilir
 
     def _bol(belge: dict):
+        with _bolme_kilidi:
+            return _bol_kilitli(belge)
+
+    def _bol_kilitli(belge: dict):
         h = belge["raw_sha256"]
         if h not in _bolme_onbellek:
             try:
                 metin, _ = mm.html_metne(belge["raw"])
             except ValueError:
                 raise SourceChanged("onbellekteki mevzuat belgesi cozulemedi") from None
-            if len(_bolme_onbellek) >= 4:
+            if len(_bolme_onbellek) >= 12:
                 _bolme_onbellek.pop(next(iter(_bolme_onbellek)))
             _bolme_onbellek[h] = (mm.maddelere_bol(metin),)
         return _bolme_onbellek[h][0]
 
     async def _madde(mevzuat: str, madde: str, tekrar_sirasi: int | None, bolge: str) -> dict:
-        if bolge not in _BOLGELER:
-            raise GecersizGirdi("bolge ana, ek ya da islenemeyen olabilir.", "bolge")
+        if bolge not in mm.BOLGELER:
+            raise GecersizGirdi("bolge ana, ek, islenemeyen ya da eski_metin olabilir.", "bolge")
         etiket = mm.etiket_coz(madde)
         if etiket is None:
             raise GecersizGirdi("madde bicimi taninmadi (orn. 5, 5/A, ek 3, gecici 1, mukerrer 257).", "madde")
         mid, kayit, adaylar = _mevzuat_coz(mevzuat)
         kodlar: list[str] = [] if AYRISTIRICI_DOGRULANDI else ["mevzuat_dogrulanmadi"]
         if mid is None:
-            return {"durum": "BELIRSIZ", "aciklama": "Bu numara birden cok mevzuata denk geliyor; adaylardan birinin id'sini verin.",
+            return {"durum": "BELIRSIZ", "aciklama": "Bu numara ya da ad tek bir mevzuati gostermiyor; adaylardan uygun olanin id'sini verin.",
                     "adaylar": [{"id": f"mevzuat:{a['mevzuat_id']}", **{k: a[k] for k in ("mevzuat_no", "ad", "tur", "rg_tarihi")}}
                                 for a in adaylar], "uyari_kodlari": kodlar}
         belge, onbellekten = await _mevzuat_belge(mid)
-        durum, m, aciklama = mm.madde_bul(_bol(belge), etiket, bolge=bolge, tekrar_sirasi=tekrar_sirasi)
+        bolunmus = _bol(belge)
+        durum, m, aciklama = mm.madde_bul(bolunmus, etiket, bolge=bolge, tekrar_sirasi=tekrar_sirasi)
+        mulga = bool(kayit) and kayit["tur"].startswith("MULGA")
+        yururluk = lambda m: "hayir" if mulga else "bilinmiyor" if kayit is None and m.yururlukte == "evet" else m.yururlukte  # noqa: E731
+        notlar = [MULGA_NOTU] if mulga else []
+        if belge.get("denetlenemedi"):
+            _kod(kodlar, "mevzuat_yerel_kopya")
+            notlar.append(f"Resmi site su an yanit vermedi; metnin {kn.zaman(belge['son_gozlem'])} tarihli yerel kopyasi verildi.")
+        if adaylar:
+            notlar.append("Ayni numarali ya da ayni adli baska kayit: " + "; ".join(f"mevzuat:{a['mevzuat_id']} ({a['tur']}, {a['ad']})" for a in adaylar[:4]))
         out: dict[str, Any] = {
             "mevzuat": {"id": f"mevzuat:{mid}", **({k: kayit[k] for k in ("mevzuat_no", "ad", "tur", "rg_tarihi", "rg_sayisi")}
                                                     if kayit else {})},
+            "kaynak_url": _mevzuat_link(mid),
             "madde": etiket.anahtar(), "bolge": bolge, "durum": _DURUM.get(durum, "BELIRSIZ"), "aciklama": aciklama or None,
             "belge": {"raw_sha256": belge["raw_sha256"], "kodlama": belge["kodlama"], "ilk_gozlem": belge["ilk_gozlem"],
                       "son_gozlem": belge["son_gozlem"], "onbellekten": onbellekten},
             "uyari_kodlari": kodlar,
         }
         if m is not None:
-            out.update(tekrar_sirasi=m.tekrar_sirasi, baslik=m.baslik, yururlukte=m.yururlukte,
-                       degisiklik_zinciri=mm.degisiklik_zinciri(m), isaretler=[_isaret_dict(i) for i in m.isaretler])
-            if m.yururlukte != "evet" or out["degisiklik_zinciri"]:
+            out.update(tekrar_sirasi=m.tekrar_sirasi, baslik=m.baslik, yururlukte=yururluk(m),
+                       degisiklik_zinciri=mm.degisiklik_zinciri(m) + mm.dipnot_degisiklikleri(m),
+                       isaretler=[_isaret_dict(i) for i in m.isaretler])
+            if m.numara_notu:
+                out["numara_notu"] = m.numara_notu
+            if kayit is None:
+                out["katalogda_yok"] = True
+                notlar.append(kn.KATALOGSUZ_NOT)
+            if out["yururlukte"] != "evet" or out["degisiklik_zinciri"]:
                 out["yururluk_notu"] = YURURLUK_NOTU
-        out["_m"] = m
+            if m.dipnotlar:
+                out["dipnotlar"] = [kn.kirp(d, 600) for d in m.dipnotlar[-_DIPNOT_EN_COK:]]
+                if len(m.dipnotlar) > _DIPNOT_EN_COK:
+                    notlar.append(f"Maddenin {len(m.dipnotlar)} dipnotu var; son {_DIPNOT_EN_COK} tanesi verildi.")
+                if kn.uygulama_kayitlari(m.dipnotlar):
+                    _kod(kodlar, "mevzuat_uygulama_kaydi")
+                    if gecis := kn.gecis_hukumleri(bolunmus.maddeler, out["madde"].partition(":")[2], m.dipnotlar):
+                        out["gecis_hukumleri"] = [kn.kirp(g, 1200) for g in gecis[:3]]
+        if notlar:
+            out["notlar"] = notlar
+        if m is None and tekrar_sirasi is None:
+            ayni = [x for x in bolunmus.maddeler if x.bolge == bolge and x.etiket == etiket]
+            if len(ayni) > 1:  # mulga kanunlarda ayni maddenin farkli tarihlerdeki metinleri art arda yazilidir
+                out["tekrarlar"] = [{"tekrar_sirasi": x.tekrar_sirasi, "baslangic": " ".join(x.metin.split())[:200]} for x in ayni[:10]]
+        out["_m"], out["_bolunmus"], out["_belge"] = m, bolunmus, belge
         return out
+
+    def _zaman_belgesi(belge: dict) -> mz.Belge:
+        with _bolme_kilidi:
+            return _zaman_belgesi_kilitli(belge)
+
+    def _zaman_belgesi_kilitli(belge: dict) -> mz.Belge:
+        h = "zaman:" + belge["raw_sha256"]
+        if h not in _zaman_onbellek:
+            if len(_zaman_onbellek) >= 12:
+                _zaman_onbellek.pop(next(iter(_zaman_onbellek)))
+            _zaman_onbellek[h] = mz.belge_oku(mm.html_metne(belge["raw"])[0])
+        return _zaman_onbellek[h]
 
     @mcp.tool(annotations=RO, description="Yerel mevzuat katalogunda numara ya da adla arar; id mevzuat_getir'e verilir.")
     async def mevzuat_ara(
@@ -1293,6 +1624,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             q = (ifade or "").strip()
             if not q:
                 raise GecersizGirdi("ifade bos.", "ifade")
+            ad, sayi = kanun_yazimi(q)
+            q = sayi or (ad if ad in KISALTMALAR.values() else q)
             satirlar = store.mevzuat_no_bul(q, tur) if q.isdigit() else store.mevzuat_katalog_ara(q, tur, limit)
             kodlar: list[str] = []
             turler = [tur] if tur else ([d["tur"] for d in store.mevzuat_katalog_durumlari()] or ["KANUN"])
@@ -1312,27 +1645,74 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             return _err(e)
 
     @mcp.tool(annotations=RO, description=(
-        "Madde (fikra/bent) metnini resmi belgeden getirir: BULUNDU/YOK/BELIRSIZ, yururluk, "
-        "degisiklik zinciri. ilk_gozlem yururluk tarihi degildir."))
+        "Madde (fikra/bent) metnini resmi belgeden getirir: yururluk, degisiklik zinciri, dipnotlar. tarih verilirse o gunku hal; "
+        "alinti verilirse sonuc ve kanit doner. ilk_gozlem yururluk tarihi degildir."))
     async def mevzuat_getir(
-        mevzuat: Annotated[str, Field(description="6098, KHK 375, CBK 1 ya da mevzuat:<id>")],
+        mevzuat: Annotated[str, Field(description="6098, TMK, KHK 375, Mulga 818 ya da mevzuat:<id>")],
         madde: Annotated[str, Field(description="5, 5/A, ek 3, gecici 1")],
         fikra: Annotated[int | None, Field(ge=1)] = None,
         bent: str = "",
         tekrar_sirasi: Annotated[int | None, Field(ge=1)] = None,
         bolge: str = "ana",
-        tarih: Annotated[str, Field(description="GG.AA.YYYY")] = "",
+        tarih: Annotated[str, Field(description="Olay tarihi: madde o gun ayni miydi")] = "",
+        alinti: Annotated[str, Field(description="Maddede sinanacak metin")] = "",
     ) -> dict:
         try:
-            if tarih and parse_date(tarih) is None:
-                raise GecersizGirdi("tarih GG.AA.YYYY olmali.", "tarih")
+            bugun = datetime.now(kn.TR_SAATI).date()
+            t = parse_date(tarih) if tarih.strip() else None
+            if tarih.strip() and (t is None or t > bugun):
+                raise GecersizGirdi("tarih GG.AA.YYYY olmali ve gelecekte olmamali.", "tarih")
+            alinti = alinti.strip()
             out = await _madde(mevzuat, madde, tekrar_sirasi, bolge)
-            m = out.pop("_m", None)
-            if tarih:
-                out["tarihsel_surum"] = False
-                _kod(out["uyari_kodlari"], "mevzuat_tarihsel_surum_yok")
-            if m is None:
+            m, bolunmus, belge = out.pop("_m", None), out.pop("_bolunmus", None), out.pop("_belge", None)
+            hal = None
+            if t and m is not None:
+                hal = mz.tarihte(m, _zaman_belgesi(belge), t)
+                if hal["durum"] == "YURURLUKTE_DEGIL" and (eskiler := mz.kaldirdiklari(bolunmus.maddeler)):
+                    hal["kaldirdigi_mevzuat"] = [f"{e['no']} sayılı {e['ad']}" for e in eskiler[:5]]
+                    for e in eskiler[:5]:
+                        for k in store.mevzuat_no_bul(e["no"], "MULGA")[:1]:
+                            hal["notlar"].append(f"{e['no']} sayili eski kanunun metni: mevzuat:{k['mevzuat_id']}")
+                out["tarihteki_hal"] = hal
+            if t:
+                out["tarihsel_surum"] = bool(hal and hal["durum"] == "AYNI")
+                if not out["tarihsel_surum"]:
+                    _kod(out["uyari_kodlari"], "mevzuat_tarihsel_surum_yok")
+
+            def bitir(sinama: kn.MaddeAlintisi | None, sonuc: str = "BELIRSIZ", neden: str = "") -> dict:
+                """Defter kaydi ve (alinti verildiyse) kanit. Alinti metni deftere yazilmaz, yalniz ozeti yazilir."""
+                detay = {"madde": out.get("madde"), "fikra": fikra, "bent": bent or None, "durum": out["durum"],
+                         "yururlukte": out.get("yururlukte")}
+                if t:
+                    detay.update(tarih=fmt_tr(t), tarihteki_hal=hal["durum"] if hal else None)
+                if alinti:
+                    out.update(sonuc=sonuc, alinti_durumu=sinama.qr.durum if sinama else "sinanamadi")
+                    detay.update(sonuc=sonuc, alinti_durumu=out["alinti_durumu"], offset=sinama.qr.offset if sinama else None,
+                                 alinti_sha256=hashlib.sha256(alinti.encode()).hexdigest())
+                if "mevzuat" in out:
+                    out["defter_no"] = store.ledger_add(
+                        action="dogrula" if alinti else "madde", kind="mevzuat", ref=out["mevzuat"]["id"], source_url=out["kaynak_url"],
+                        sha256=out["belge"]["raw_sha256"], detail=detay)
+                    if alinti:
+                        out["kanit"] = kn.madde_kaniti(out, sonuc=sonuc, neden=neden, s=sinama, url=out["kaynak_url"],
+                                                       dipnotlar=m.dipnotlar if m is not None else [])
                 return out
+
+            if m is None:
+                if not alinti:
+                    return out
+                if "tekrarlar" in out:
+                    ayni = [x for x in bolunmus.maddeler if x.bolge == bolge and x.etiket.anahtar() == out["madde"]]
+                    sinamalar = [(x, *kn.maddede_sina(x.metin, alinti)) for x in ayni]
+                    bulunan = [s for s in sinamalar if s[1].durum in ("birebir", "normalize")]
+                    _, qr, duz = (bulunan or sinamalar)[0]
+                    if qr.durum != "cok_kisa":
+                        ek = ", ".join(f"tekrar_sirasi={s[0].tekrar_sirasi}" for s in bulunan)
+                        return bitir(kn.MaddeAlintisi(qr, duz), "KISMI" if bulunan else "HATALI",
+                                     f"Madde belgede {len(ayni)} ayrı metinle yazılı; alıntı şu sıradaki metinde var: {ek}. Hangi tarihte geçerli olduğu metinden okunmalı."
+                                     if bulunan else f"Madde belgede {len(ayni)} ayrı metinle yazılı; alıntı hiçbirinde yok.")
+                return bitir(None, neden="Madde resmi belgede bulunamadı; alıntı sınanamadı." if out["durum"] == "YOK"
+                             else "Madde tek olarak belirlenemedi; alıntı sınanamadı.")
             metin = m.metin
             if fikra is not None or bent:
                 try:
@@ -1343,16 +1723,39 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                            fikra_bent_aciklama=fa or None)
                 if fd != "bulundu":
                     out["durum"] = _DURUM.get(fd, "BELIRSIZ")
-                    return out
+                    return bitir(None, neden="Fıkra ya da bent resmi metinde belirlenemedi; alıntı sınanamadı.") if alinti else out
+            if alinti:
+                qr, duz = kn.maddede_sina(metin, alinti)
+                sinama = kn.MaddeAlintisi(qr, duz)
+                if qr.durum == "yok" and bolge == "ana":
+                    sinama.onceki = kn.onceki_metinde(bolunmus.maddeler, m, alinti)
+                if qr.durum == "yok":
+                    sinama.eski = kn.eski_ibareli(duz, alinti, (hal["eski_ibareler"] if hal else []) + mz.eski_ibareler(m))
+                    if metin is not m.metin and kn.maddede_sina(m.metin, alinti)[0].durum in ("birebir", "normalize"):
+                        out["maddenin_baska_yerinde"] = True
+                    sinama.baska_maddede = kn.baska_maddeler(bolunmus.maddeler, alinti, m)
+                    if sinama.eski:
+                        out["eski_metin"] = sinama.eski
+                    if sinama.baska_maddede:
+                        out["baska_maddede"] = sinama.baska_maddede
+                iptal, iptal_dipnotlari = kn.iptal_etkisi(m.metin, sinama, mz.iptal_kayitlari(m), t or bugun)
+                if iptal_dipnotlari:
+                    out["iptal_kayitlari"] = iptal_dipnotlari[:3]
+                sonuc, neden = kn.madde_sonucu(sinama, yururlukte=out["yururlukte"], tarihte=hal, iptal=iptal,
+                                               bugun=None if t else mz.tarihte(m, _zaman_belgesi(belge), bugun))
+                if belge.get("denetlenemedi"):
+                    neden += (f" Resmi site yanıt vermediği için metnin güncelliği şu an denetlenemedi "
+                              f"(elimizdeki kopya: {kn.zaman(belge['son_gozlem'])}).")
+                    if sonuc == "TEYIT_EDILDI" and _yas_sn(belge["son_gozlem"]) > _ESKI_KOPYA_SN:
+                        sonuc = "KISMI"
+                if out.get("maddenin_baska_yerinde"):
+                    neden = "Alıntı bu maddede var, ancak gösterilen fıkra ya da bentte değil."
             n = settings.page_chars
             if metin and len(metin) > n:
                 metin = metin[:n]
                 _kod(out["uyari_kodlari"], "mevzuat_metin_kesildi")
             out.update(metin=metin, veri_notu=VERI_NOTU)
-            store.ledger_add(action="madde", kind="mevzuat", ref=out["mevzuat"]["id"], sha256=out["belge"]["raw_sha256"],
-                             detail={"madde": out["madde"], "fikra": fikra, "bent": bent or None, "durum": out["durum"],
-                                     "yururlukte": out.get("yururlukte")})
-            return out
+            return bitir(sinama, sonuc, neden) if alinti else bitir(None)
         except Exception as e:  # noqa: BLE001
             return _err(e)
 
@@ -1365,7 +1768,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
     ) -> dict:
         try:
             out = await _madde(mevzuat, madde, tekrar_sirasi, bolge)
-            out.pop("_m", None)
+            for gecici in ("_m", "_bolunmus", "_belge"):
+                out.pop(gecici, None)
             return out
         except Exception as e:  # noqa: BLE001
             return _err(e)
@@ -1393,7 +1797,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                                else {"durum": "kapali", "sebep": iz.get("sebep") or "izin durumu bilinmiyor"}),
         }
 
-    @mcp.tool(annotations=RO, description="Sunucu, onbellek ve hiz sinirlayici durumu. canli=true tek bir hafif upstream istegi ile erisimi dener.")
+    @mcp.tool(annotations=RO, description="Sunucu, onbellek ve hiz siniri durumu. canli=true tek hafif istekle erisimi dener.")
     async def kaynak_durumu(canli: bool = False) -> dict:
         try:
             out: dict[str, Any] = {

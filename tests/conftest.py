@@ -29,6 +29,7 @@ DECISIONS = [
 
 DOC_100001 = (
     "<html><head><meta charset='utf-8'></head><body>"
+    "<p>11. Hukuk Dairesi         2021/35162 E.  ,  2021/9017 K.</p>"  # gercek metinlerin ilk satiri (75/75 olculdu, 2026-12-23)
     "<h1>T.C. YARGITAY 11. HUKUK DAİRESİ</h1>"
     "<p>Dava, ticari defterlerin delil niteliği ve şirket ortaklığından çıkarma istemine ilişkindir.</p>"
     "<p>Mahkemece “Taşınmazın  devrinin   gerçek bir satış olmadığı” gerekçesiyle davanın kabulüne karar verilmiştir.</p>"

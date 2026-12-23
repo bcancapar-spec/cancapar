@@ -2,10 +2,10 @@
 
 Gereken: [uv](https://docs.astral.sh/uv/), Git, en az 16 GB bellek. Önce depoyu indirin, sonraki komutları depo klasöründe çalıştırın:
 ```powershell
-git clone https://github.com/bcancapar-spec/hukuk-mcp
+git clone https://github.com/bcancapar-spec/cancapar
 ```
 ```powershell
-cd hukuk-mcp
+cd cancapar
 ```
 Sunucu yalnız 1. ve 2. adımla da açılır; o durumda karar ve mevzuat resmi siteden aranır, olaydan arama kapalı kalır.
 
@@ -40,7 +40,7 @@ Claude Desktop: Ayarlar, Geliştirici, Yapılandırmayı Düzenle ile açılan d
 ```
 Uygulamayı tamamen kapatıp yeniden açın.
 
-## 3. Karar arşivi (5,5 GB indirme, dizinlerle yaklaşık 15 GB)
+## 3. Karar arşivi (5,5 GB indirme, dizinlerle yaklaşık 23 GB)
 İndirir ve her dosyayı özetiyle doğrular:
 ```powershell
 & "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/hf_veri_seti_indir.py
@@ -52,6 +52,15 @@ Künye dizini:
 Kelime dizini (15 GB boş yer ister; 16 çekirdekli bilgisayarda 17 dakika sürdü):
 ```powershell
 & "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/veriseti_kelime_dizini_kur.py
+```
+
+Sıradaki iki dosya aramayı hızlandırır; ikincisi olmadan daire verilmeyen aramada isabet de düşer. Önce Claude'u kapatın. Metin deposu (6,6 GB; kurulurken 10 GB boş yer ister, 4 dakika sürdü):
+```powershell
+& "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/metin_deposu_kur.py
+```
+Kök listesi (1,9 GB; kurulurken 4 GB boş yer ister, 5 dakika sürdü):
+```powershell
+& "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/kok_listesi_kur.py
 ```
 
 ## 4. Küçük model (yaklaşık 0,5 GB)
@@ -87,7 +96,21 @@ Resmi siteden 6 saniye arayla yaklaşık 50 istekle alınır:
 & "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/mevzuat_katalog_kur.py --tur KANUN --tur KHK --tur CB_KARARNAME
 ```
 
-## 7. Denetim
+Kararlarda en çok anılan kanunların metnini önceden almak isteğe bağlıdır (205 kanun, 10 saniye arayla en az 35 dakika). Alınmamış kanunun metni ilk gerektiğinde kendiliğinden gelir. Site durdurursa araç da durur; ertesi gün aynı komut kaldığı yerden sürer:
+```powershell
+& "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/mevzuat_besle.py
+```
+
+Olaydan maddeye giden dizin ilk olay aramasında kendiliğinden kurulur (yaklaşık 40 saniye); ayrı komut gerekmez.
+
+## 7. Önceki sürümden geçiş
+Claude'u kapatın, depo klasöründe yeni kodu alın ve 1. adımdaki kurulum komutunu yineleyin:
+```powershell
+git pull
+```
+0.1 sürümünde metin deposu ve kök listesi yoktu; 3. adımın son iki komutunu çalıştırın. Başka dosyayı yeniden kurmak gerekmez.
+
+## 8. Denetim
 Claude'a "kaynak durumunu göster" deyin. `kaynak_durumu` hangi parçanın açık, hangisinin neden kapalı olduğunu söyler. Sonra olayı anlatın: "Müvekkilim ... Bu olaya yakın Yargıtay kararlarını bul ve kullanacağımız kararları teyit et."
 
 ## Veri klasörünün izni

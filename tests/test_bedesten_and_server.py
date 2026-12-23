@@ -183,7 +183,9 @@ async def test_dogrula_case_difference_is_normalize_but_teyit(server):
     assert r["sonuc"] == "TEYIT_EDILDI" and r["alinti_durumu"] == "normalize"
 
 
-async def test_dogrula_unknown_meta_is_kismi(server):
+async def test_dogrula_unknown_meta_is_kismi(server, fake):
+    fake.belgeler["100001"] = ("<html><body><p>Haklı sebeple ortaklıktan çıkarma, ancak son çare olarak başvurulabilecek bir "
+                               "yoldur.</p></body></html>").encode()  # kendi kunyesini tasimayan metin
     r = await call(server, "ictihat_dogrula", belge_id="100001", daire="H11", alinti="Haklı sebeple ortaklıktan çıkarma, ancak son çare")
     assert r["kunye_durumu"] == "bilinmiyor" and r["sonuc"] == "KISMI"
 

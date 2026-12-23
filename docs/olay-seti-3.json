@@ -1,0 +1,498 @@
+{
+ "surum": 1,
+ "aciklama": "Dairesiz olay aramasi icin ucuncu set: 24 karar, tohum 231226 (19 Yargitay, 5 Danistay; karar yili 2015 ve sonrasi, metin 2.500-20.000 harf, onceki setlerin daire/yil dilimleri disindan, daire basina en cok 2). Sirasi ayni tohumla karistirildi: ilk 12 'ayar', son 12 'teyit'. Anlatim, kararin olay bolumunden gundelik dille yazildi; kararin alti kelimelik hicbir dizisi anlatimda gecmez (betikle denetlendi). Anlatimi ve terimleri ayni model yazdi; onceki setlerde terimleri karari gormeyen ayri bir model yazmisti, bu fark sonuclari iyimser gosterebilir. Hicbir arama sonucu gorulmeden kaydedildi.",
+ "gecme_sarti": {
+  "yazildigi_an": "2026-12-23 01:50, hicbir arama kosulmadan",
+  "ayar_kumesi": "Bu dosyadaki 12 'ayar' olayi + docs/olay-seti.json 'teyit' 12 + docs/olay-seti-2.json 'dairesiz' 12 = 36 olay. Eski 24 olay daha once goruldugu icin yalniz ayar sayilir.",
+  "kazanma": "36 ayar olayinda hedefin ilk 10'da bulundugu olay sayisi bugunkunden en az 1 fazla ve MRR dusuk degil; ya da ilk 10 esit ve MRR en az 0,02 yuksek. Ayrica yalniz yeni 12 ayar olayinda ilk 10 dusmez.",
+  "teyit": "Secilen tek ayar 12 'teyit' olayinda bir kez bugunku yolla birlikte kosulur: ilk 10 sayisi bugunkunden az degil ve MRR en cok 0,02 dusuk.",
+  "avukat_puani": "docs/avukat-puanlari-1.json olaylarinda ilk 5'e giren puanli kararlarin ortalamasi bugunkunden 0,1'den fazla dusmez.",
+  "sure": "Ortalama sure bugunku yoldan (metin deposu ve ayni anda daire aramasi acikken) en cok 3 sn uzun.",
+  "karar_basina_uc_parca": "Tasarim bolum 2 madde 3: yalniz 12 'teyit' olayinda ilk 5 ortusmesi en az 0,85 ve ilk 10 isabeti en cok 1 eksikse acilir.",
+  "aksi": "Sartlardan biri tutmazsa degisiklik acilmaz ve raporda yazilir."
+ },
+ "ayar": [
+  {
+   "ad": "n01",
+   "birim": "D13",
+   "yil": 2022,
+   "hedef": "786642200",
+   "olay": "Müvekkil şirket bir üniversite hastanesindeki ışın tedavisi cihazlarının bakımını üstlenmişti. Cihaz bahar aylarında üst üste bozuldu, teknik ekip her seferinde gidip tamir etti ama makine birkaç gün sonra yine durdu. Hastane bir uyarı yazısı gönderdi ama bu yazıda bize arızayı gidermek için gün sayısı verilmemişti. Sonra işi sözleşmeye uygun yapmadığımızı söyleyip anlaşmayı bozdu, ardından bakanlık şirketi bir yıl boyunca bütün devlet ihalelerinden men etti. Süre tanınmadan yapılan uyarıya dayanan bu yasak iptal edilir mi?",
+   "terimler": [
+    "ihalelere katılmaktan yasaklama",
+    "on gün süreli ihtar",
+    "sözleşmenin feshi",
+    "taahhüdün yerine getirilmemesi",
+    "bakım onarım hizmet alımı",
+    "4735 sayılı Kanun",
+    "tıbbi cihaz arızası"
+   ],
+   "daire_tahmini": [
+    "D13",
+    "IDDK"
+   ]
+  },
+  {
+   "ad": "n02",
+   "birim": "C2",
+   "yil": 2025,
+   "hedef": "1152844700",
+   "olay": "Çocuk yaştaki müvekkil hırsızlıktan iki buçuk aylık bir hapis cezası aldı. Önce hüküm geri bırakılmıştı, denetim döneminde yeni bir olaya karışınca mahkeme cezayı olduğu gibi açıkladı. Daha önce hiç cezaevi cezası almamış. Bu kadar kısa bir cezanın küçükler bakımından para cezası veya kamuya yararlı iş gibi başka bir yaptırıma dönüştürülmesi mecburi değil mi, kesinleşmiş karara karşı ne yapılabilir?",
+   "terimler": [
+    "suça sürüklenen çocuk",
+    "kısa süreli hapis cezası",
+    "seçenek yaptırımlara çevirme",
+    "hükmün açıklanmasının geri bırakılması",
+    "hırsızlık",
+    "kanun yararına bozma",
+    "denetim süresi"
+   ],
+   "daire_tahmini": [
+    "C2",
+    "C6"
+   ]
+  },
+  {
+   "ad": "n03",
+   "birim": "D7",
+   "yil": 2024,
+   "hedef": "1123962000",
+   "olay": "Hırdavat ithal eden müvekkil malların Kore'den geldiğini belirtip düşük gümrük vergisinden yararlandı. Gümrük, menşe belgesinin kurallara uygun olmadığını söyleyip fark vergi ve ceza çıkardı. Biz dava açtıktan sonra idare hatasını görüp işlemi kendisi geri aldı, mahkeme de dava konusuz kaldı diyerek karar vermedi ama vekalet ücretini idareye yükledi. İdare bu ücreti ödemek istemiyor. İşlemi dava sırasında geri alan idare karşı tarafın avukatlık ücretinden sorumlu tutulur mu?",
+   "terimler": [
+    "konusuz kalan dava",
+    "vekalet ücreti",
+    "ek tahakkuk",
+    "menşe beyanı",
+    "tercihli tarife",
+    "gümrük vergisi para cezası",
+    "karar verilmesine yer olmadığı"
+   ],
+   "daire_tahmini": [
+    "D7",
+    "D3"
+   ]
+  },
+  {
+   "ad": "n04",
+   "birim": "C1",
+   "yil": 2024,
+   "hedef": "1096489800",
+   "olay": "İki kişi birlikte bir adamı öldürmekten yargılanıyor. İlk karar, aralarında çıkar çatışması olmasına rağmen ikisini aynı avukat savunduğu için bozulmuştu. Yeniden yapılan yargılamada yine ceza verildi, ölenin önceden onlara yaptığı haksız davranışlar yüzünden cezada indirim uygulandı. İndirimin oranı az bulunuyor, ayrıca suçun niteliğine de itiraz var. Üst mahkeme bu durumda tahrik indiriminin oranını nasıl değerlendiriyor?",
+   "terimler": [
+    "kasten öldürme",
+    "haksız tahrik indirimi",
+    "menfaat çatışması",
+    "aynı müdafi",
+    "savunma hakkı",
+    "bozma sonrası yargılama",
+    "suç vasfı"
+   ],
+   "daire_tahmini": [
+    "C1",
+    "CGK"
+   ]
+  },
+  {
+   "ad": "n05",
+   "birim": "D7",
+   "yil": 2020,
+   "hedef": "637472100",
+   "olay": "Tekstil firması müvekkil, ürettiği malı yurt dışına satmak kaydıyla kumaşı vergisiz getirmişti. Taahhüdünü kapattı, teminatlarını geri aldı. Yıllar sonra ihracat evrakının gerçek olmadığı ileri sürüldü; gümrük vergi, damping farkı, fon payı, faiz ve ceza için doğrudan ödeme emri gönderdi. Oysa teminat iade edildikten sonra önce ayrıca vergi tahakkuku yapılıp tebliğ edilmesi gerekmez miydi, bu ödeme emri iptal edilir mi?",
+   "terimler": [
+    "dahilde işleme izin belgesi",
+    "ödeme emri",
+    "ihracat taahhüdü",
+    "geçici ithalat",
+    "dampinge karşı vergi",
+    "KKDF cezai faiz",
+    "ek tahakkuk tebliği"
+   ],
+   "daire_tahmini": [
+    "D7",
+    "VDDK"
+   ]
+  },
+  {
+   "ad": "n06",
+   "birim": "C11",
+   "yil": 2016,
+   "hedef": "223927600",
+   "olay": "Bir firmadan boş çek yaprakları çalınmış, sonra doldurulup piyasaya sürülmüş. Müvekkil çeklerde ilk ciroyu şirket adına atmış görünüyor ve sahtecilikten ceza aldı. O tarihte şirketin başında olmadığını, mahkemenin yerine kayyum tayin ettiğini, imzanın kendisine ait olmadığını söylüyor. Ticaret sicili kayıtları getirtilmedi, çeki alan firmanın çalışanı dinlenmedi, yazı ve imza incelemesi de eksik yapıldı. Bu eksikliklerle verilen mahkumiyet ayakta kalır mı?",
+   "terimler": [
+    "resmi belgede sahtecilik",
+    "çalıntı çek",
+    "ciro imzası",
+    "şirkete kayyum atanması",
+    "imza incelemesi bilirkişi",
+    "eksik araştırma",
+    "ticaret sicil kaydı"
+   ],
+   "daire_tahmini": [
+    "C11",
+    "C15"
+   ]
+  },
+  {
+   "ad": "n07",
+   "birim": "C12",
+   "yil": 2015,
+   "hedef": "141957500",
+   "olay": "Müvekkil araçla çarptığı kişinin kemiğinin kırılmasına ve hayati tehlike geçirmesine yol açtı, kazada bütün kusur onda bulundu. Mahkeme dört ay gibi alt sınıra yakın bir ceza verdi, yalnız sanık temyiz etti. Ağır yaralanma ve tam kusur varken temel cezanın az belirlenmesi, karşı taraf itiraz etmediyse sanığın aleyhine bozma nedeni olur mu? Bir de sanığın eski ertelenmiş kararlarının açıklanması için o mahkemelere haber verilmesine hükmedilmiş; oysa bu yeni suç kasıtlı işlenmedi.",
+   "terimler": [
+    "taksirle yaralama",
+    "tam kusur",
+    "temel cezanın belirlenmesi",
+    "aleyhe temyiz yokluğu",
+    "kemik kırığı hayati tehlike",
+    "hükmün açıklanmasının geri bırakılması ihbarı",
+    "kasıtlı suç şartı"
+   ],
+   "daire_tahmini": [
+    "C12",
+    "C9"
+   ]
+  },
+  {
+   "ad": "n08",
+   "birim": "H7",
+   "yil": 2025,
+   "hedef": "1145067400",
+   "olay": "Müvekkilin tarlasını belediye izinsiz kullanıp üstüne çay bahçesi, yol ve çocuk parkı yaptı. Daha önce açtığımız davayı kazandık, karar kesinleşti ama yer boşaltılmadı. Şimdi hem müdahalenin durdurulmasını hem de geçmiş beş yılın kullanım karşılığı parayı istiyoruz. Bilirkişi işgal edilen kısımları ayrı ayrı gösterdi. İlk yılın bedeli boş arazinin kirasına göre mi bulunur, sonraki yıllar nasıl artırılır?",
+   "terimler": [
+    "el atmanın önlenmesi",
+    "ecrimisil",
+    "belediye haksız işgal",
+    "emsal kira araştırması",
+    "ÜFE artışı",
+    "kal",
+    "fen bilirkişi raporu"
+   ],
+   "daire_tahmini": [
+    "H7",
+    "H1"
+   ]
+  },
+  {
+   "ad": "n09",
+   "birim": "C19",
+   "yil": 2015,
+   "hedef": "152990100",
+   "olay": "Müvekkil farklı tarihlerde birkaç kez bandrolsüz kitap ve CD satarken yakalandı, her biri için ayrı ceza verildi. Olaylar kısa aralıklarla olmuş ve arada yeni bir iddianame düzenlenmemiş. Tek bir zincir içinde değerlendirilip bir ceza verilip artırılması gerekmez mi? Ayrıca ilk kararda sadece para cezası uygun görülmüşken bozmadan sonra hapis cezası da eklendi, kültür müdürlüğü de davaya katılan olarak kabul edilip lehine avukatlık ücreti yazıldı.",
+   "terimler": [
+    "bandrolsüz eser satışı",
+    "zincirleme suç",
+    "5846 sayılı Kanun",
+    "hukuki kesinti",
+    "lehe kanun",
+    "davaya katılma hakkı",
+    "seçimlik ceza"
+   ],
+   "daire_tahmini": [
+    "C19",
+    "C7"
+   ]
+  },
+  {
+   "ad": "n10",
+   "birim": "C2",
+   "yil": 2023,
+   "hedef": "1025992900",
+   "olay": "Müvekkil akşamüstü açık olan bir markete müşteri gibi girip raftan ucuz bir gıda ürünü aldı ve parasını ödemeden çıktı. Hırsızlığın yanında bir de iş yerine izinsiz girmekten ceza verilmiş. Oysa dükkan o saatte herkese açıktı, içeri girmek için ayrıca izin almak gerekmiyordu. Bu ikinci suçtan beraat etmesi gerekmez miydi, karar kesinleştiği için hangi yola başvurulabilir?",
+   "terimler": [
+    "iş yeri dokunulmazlığının ihlali",
+    "marketten hırsızlık",
+    "örtülü rıza",
+    "mutat olarak girilen yer",
+    "beraat",
+    "kanun yararına bozma",
+    "çalışma saatleri"
+   ],
+   "daire_tahmini": [
+    "C2",
+    "C6"
+   ]
+  },
+  {
+   "ad": "n11",
+   "birim": "H8",
+   "yil": 2026,
+   "hedef": "1209353900",
+   "olay": "Müvekkil köyde on dört dönüm olarak satın aldığı tarlasının, kadastro haritalarının yenilenmesinden sonra yaklaşık yarıya düştüğünü öğrendi. Aradaki altı buçuk dönüm komşunun parseline geçmiş görünüyor. Mahkeme, yetmişli yıllardaki ilk ölçümde sınırın yanlış çizildiğini, yeni çalışmada arazideki doğal ve değişmeyen sınırın esas alındığını söyleyip davayı reddetti. Tapuda yazan alana güvenerek alan kişi eksilen kısmı geri isteyebilir mi?",
+   "terimler": [
+    "uygulama kadastrosu",
+    "22/a yenileme",
+    "yüzölçümü eksikliği",
+    "sınırlandırma hatası",
+    "tesis kadastrosu",
+    "doğal sabit sınır",
+    "kadastro tespitine itiraz"
+   ],
+   "daire_tahmini": [
+    "H8",
+    "H16"
+   ]
+  },
+  {
+   "ad": "n12",
+   "birim": "C12",
+   "yil": 2022,
+   "hedef": "790205500",
+   "olay": "Müvekkilin iki buçuk ton çayına kaçak ve bozuk gıda şüphesiyle el konuldu. Kaçakçılıktan dava açılmadı, bozuk gıda suçundan da beraat etti. Çayların bedelini devletten istedik, mahkeme fatura fiyatına kar ekleyerek hesaplanan parayı hükmetti. Karşı taraf hesabın yanlış olduğunu söylüyor. Bu durumda ödenecek tazminat fatura üzerinden mi, yoksa malın alındığı gün piyasada kaç para ettiğine göre mi belirlenir?",
+   "terimler": [
+    "koruma tedbirleri nedeniyle tazminat",
+    "haksız el koyma",
+    "CMK 141",
+    "el koyma tarihindeki piyasa değeri",
+    "beraat kararı",
+    "maddi tazminat hesabı",
+    "kaçak çay"
+   ],
+   "daire_tahmini": [
+    "C12",
+    "CGK"
+   ]
+  }
+ ],
+ "teyit": [
+  {
+   "ad": "n13",
+   "birim": "H19",
+   "yil": 2020,
+   "hedef": "583085000",
+   "olay": "Müvekkil şirket mal sattığını söyleyip fatura kesti, para ödenmeyince icraya koydu, karşı taraf itiraz etti. İtirazın kaldırılması için dava açtık ama iki tarafın defterlerinde de bu alışveriş görünmüyor, tanığımız malı başka birinin aldığını söyledi, o kişinin de karşı firmayla ilgisi çıkmadı. Dava reddedildi, bir de müvekkile yüzde yirmi tazminat yüklendi. Alacağını ispat edememek tek başına kötü niyet sayılır mı?",
+   "terimler": [
+    "itirazın iptali",
+    "kötü niyet tazminatı",
+    "fatura alacağı",
+    "malın teslimi ispat",
+    "ticari defterler",
+    "haksız takip",
+    "icra inkar tazminatı"
+   ],
+   "daire_tahmini": [
+    "H19",
+    "H11"
+   ]
+  },
+  {
+   "ad": "n14",
+   "birim": "H9",
+   "yil": 2021,
+   "hedef": "634573500",
+   "olay": "Tekstil fabrikası sahibi müvekkil, on yılı aşkın süredir çalışan baskı ustasının makinenin başından ayrılması yüzünden pahalı bir parçanın kırıldığını söylüyor ve yenisinin bedelini işçiden istiyor. İşçi, bakımların zamanında yapılmadığını, benzer arızaların daha önce de olduğunu, davanın kendi alacak davasına karşı baskı için açıldığını savunuyor. Bilirkişi hem işçinin ihmali var hem de başka nedenler olabilir demiş. İşçinin sorumluluğu ve kusur oranı nasıl belirlenir?",
+   "terimler": [
+    "işçinin işverene verdiği zarar",
+    "özen borcu",
+    "kusur oranı",
+    "makine arızası",
+    "işveren tazminat davası",
+    "çelişkili bilirkişi raporu",
+    "hakkaniyet indirimi"
+   ],
+   "daire_tahmini": [
+    "H9",
+    "H22"
+   ]
+  },
+  {
+   "ad": "n15",
+   "birim": "C8",
+   "yil": 2017,
+   "hedef": "390129000",
+   "olay": "Müvekkile haczedilen eşyalar emanet edilmişti, satış günü malları teslim etmeyince hakkında ceza davası açıldı. Mahkeme hapis cezasını en alttan verirken para cezasını gerekçe göstermeden yüksek tuttu, sabıkası buna uygun olmadığı halde mükerrir saydı. Alacaklı tarafın avukatı duruşmalara gelmediği için lehine ücret de yazılmadı. Hapis ve para cezası arasındaki bu tutarsızlık ve tekerrür uygulaması düzeltilebilir mi?",
+   "terimler": [
+    "muhafaza görevini kötüye kullanma",
+    "hacizli mal yediemin",
+    "tekerrür",
+    "adli para cezası gün sayısı",
+    "alt sınırdan uzaklaşma",
+    "katılan vekalet ücreti",
+    "TCK 289"
+   ],
+   "daire_tahmini": [
+    "C8",
+    "C16"
+   ]
+  },
+  {
+   "ad": "n16",
+   "birim": "C19",
+   "yil": 2020,
+   "hedef": "625101400",
+   "olay": "İki arkadaş üzerlerinde gümrüksüz sigarayla yakalandı. Kişi başına düşen paket sayısı az, ikisi de baştan beri içmek için aldıklarını söylüyor, satış yaptıklarına dair bir görüntü ya da tanık yok. Yine de mahkeme ikisini de kaçak mal ticaretinden mahkum etti. Kişisel tüketim sınırında kalan miktar için ceza verilebilir mi, sonradan çıkan ve değeri düşük eşyada indirim getiren kanun da uygulanır mı?",
+   "terimler": [
+    "kaçak sigara",
+    "kişisel kullanım miktarı",
+    "ticari maksat",
+    "şüpheden sanık yararlanır",
+    "5607 sayılı Kanun",
+    "lehe kanun değişikliği",
+    "eşyanın değerinin hafif olması"
+   ],
+   "daire_tahmini": [
+    "C19",
+    "C7"
+   ]
+  },
+  {
+   "ad": "n17",
+   "birim": "H1",
+   "yil": 2024,
+   "hedef": "1042892200",
+   "olay": "Müvekkil şehir kenarında yıllardır kullandığı bir yeri kendi adına kaydettirmek istiyor. Arazi eskiden yapılan ölçümlerde kimsenin üstüne yazılmamış, daha sonra devlet orayı arsa olarak kendi adına kaydettirmiş. Mahkeme eski hava fotoğraflarını getirtip ziraatçı ve harita uzmanlarıyla yerinde inceleme yaptı, uzun süreli kullanımın ispatlandığını kabul edip kaydın iptaline karar verdi. Hazine buna itiraz ediyor. Böyle bir yer yirmi yılı aşan kullanımla kazanılabilir mi?",
+   "terimler": [
+    "tapu iptali ve tescil",
+    "tescil harici bırakılan yer",
+    "zilyetlikle kazanma",
+    "stereoskopik hava fotoğrafı",
+    "Hazine adına idari tescil",
+    "imar ihya",
+    "yirmi yıllık zilyetlik"
+   ],
+   "daire_tahmini": [
+    "H8",
+    "H1"
+   ]
+  },
+  {
+   "ad": "n18",
+   "birim": "IDDK",
+   "yil": 2023,
+   "hedef": "1096716500",
+   "olay": "Ambulans istasyonunda çalışan sağlık personeli için imzalanan toplu sözleşmede yemek yerine para ödenmesi kararlaştırılmıştı. Bakanlık sonradan bir yazı göndererek bu parayı alanların hastane yemekhanesinde yemek yerse ücret ödemesi gerektiğini bildirdi. Müvekkil sendika, yönetmelikte bu çalışanlara ücretsiz yemek hakkı tanındığını, genel yazıyla bunun kısıtlanamayacağını ileri sürüyor. Hem para hem ücretsiz yemek verilmesi mükerrer ödeme sayılır mı?",
+   "terimler": [
+    "tayın bedeli",
+    "112 acil sağlık personeli",
+    "yiyecek yardımı yönetmeliği",
+    "toplu sözleşme",
+    "genel yazının iptali",
+    "sendika davası",
+    "mükerrer yararlanma"
+   ],
+   "daire_tahmini": [
+    "D12",
+    "IDDK"
+   ]
+  },
+  {
+   "ad": "n19",
+   "birim": "H22",
+   "yil": 2018,
+   "hedef": "476961100",
+   "olay": "Müvekkil bir termik santralde yıllarca farklı taşeron firmaların işçisi gibi gösterildi, ihale değişse de aynı işe devam etti. Emirleri santralin kendi yöneticileri veriyor, mesaiyi onlar belirliyor, bütün araç gereç de onlara ait. Baştan beri asıl kurumun işçisi sayılmasını ve kadrolu işçilerle arasındaki ücret farkını istiyoruz. Müvekkil sendikaya üye değil. Emsal işçi ücreti nasıl araştırılır, toplu sözleşmedeki haklardan yararlanabilir mi?",
+   "terimler": [
+    "muvazaalı alt işveren ilişkisi",
+    "asıl işveren işçisi sayılma",
+    "eşit davranma ilkesi",
+    "emsal işçi ücreti",
+    "toplu iş sözleşmesinden yararlanma",
+    "sendika üyeliği",
+    "ilave tediye"
+   ],
+   "daire_tahmini": [
+    "H9",
+    "H22"
+   ]
+  },
+  {
+   "ad": "n20",
+   "birim": "C3",
+   "yil": 2026,
+   "hedef": "1194335200",
+   "olay": "Müvekkil gizli yapılanma içinde yer aldığı iddiasıyla terör örgütü üyeliğinden ceza aldı. Karardan sonra dosyaya onun kimlerle görüştüğünü ve yapıdaki yerini gösterdiği söylenen yeni analiz raporları geldi ama bunlar kendisine okunup savunması sorulmadı. Raporda ondan sorumlu oldukları yazılan kişilerin kim olduğu araştırılmadı, tanık olarak dinlenmediler. Ayrıca ceza da gerekçesiz şekilde alt sınırın üstünde belirlendi. Bu eksiklikler bozma sebebi olur mu?",
+   "terimler": [
+    "silahlı terör örgütüne üyelik",
+    "mahrem yapı",
+    "veri analiz raporu",
+    "CMK 217",
+    "tanık dinlenmesi",
+    "eksik araştırma",
+    "temel cezanın alt sınırdan uzaklaşılması"
+   ],
+   "daire_tahmini": [
+    "C3",
+    "C16"
+   ]
+  },
+  {
+   "ad": "n21",
+   "birim": "C10",
+   "yil": 2023,
+   "hedef": "959997100",
+   "olay": "Polis yolda müvekkilin kimliğine bakarken, ortada hiçbir şüphe yokken müvekkil üzerindeki uyuşturucuyu kendisi çıkarıp teslim etti. Yerel mahkeme bu davranış nedeniyle cezada indirim yaptı, istinaf ise indirimi kaldırıp cezayı ağırlaştırdı. Kendiliğinden teslim etmesi suçun ortaya çıkmasına yardım sayılıp indirim gerektirmez mi? Ayrıca emanetteki maddelerin yok edilmesi yerine devlete geçirilmesine karar verilmeliydi deniyor.",
+   "terimler": [
+    "uyuşturucu madde ticareti",
+    "etkin pişmanlık",
+    "TCK 192/3",
+    "kendiliğinden teslim",
+    "kimlik kontrolü",
+    "müsadere",
+    "istinafta cezanın ağırlaştırılması"
+   ],
+   "daire_tahmini": [
+    "C10",
+    "C20"
+   ]
+  },
+  {
+   "ad": "n22",
+   "birim": "C10",
+   "yil": 2025,
+   "hedef": "1117188800",
+   "olay": "İki kişi uyuşturucu sattıkları gerekçesiyle ağır ceza aldı. Savunmaları maddeyi kendileri içmek için bulundurdukları yönünde. Yapılan aramanın izninin ve uygulanışının kurallara aykırı olduğunu, bulunanların delil sayılamayacağını söylüyorlar. Mahkeme iyi hal indirimi de yapmadı, birine tekrar suç işleyenlere uygulanan rejimi uyguladı. Aramadaki usulsüzlük iddiası mahkumiyeti çürütür mü?",
+   "terimler": [
+    "uyuşturucu madde ticareti",
+    "hukuka aykırı arama",
+    "arama kararı",
+    "kullanmak için bulundurma",
+    "takdiri indirim",
+    "tekerrür",
+    "hukuka aykırı delil"
+   ],
+   "daire_tahmini": [
+    "C10",
+    "C20"
+   ]
+  },
+  {
+   "ad": "n23",
+   "birim": "H10",
+   "yil": 2024,
+   "hedef": "1058706200",
+   "olay": "Müvekkil şirket elektrik üretmek için rüzgar santrali kurdu, türbinleri ve inşaat işlerini ayrı ayrı firmalara yaptırdı. Sosyal güvenlik kurumu, bu işte çalışanlar için yeterli bildirim yapılmadığını söyleyip maliyet üzerinden fark prim borcu çıkardı. Biz işi bütünüyle başkalarına verdiğimizi, işveren olmadığımızı savunuyoruz. Santralin sahibi olup işi bölerek yaptıran şirket bu primlerden sorumlu tutulur mu?",
+   "terimler": [
+    "eksik işçilik",
+    "fark prim borcu",
+    "asıl işveren",
+    "anahtar teslimi iş",
+    "rüzgar enerjisi santrali",
+    "asgari işçilik incelemesi",
+    "menfi tespit SGK"
+   ],
+   "daire_tahmini": [
+    "H10",
+    "H21"
+   ]
+  },
+  {
+   "ad": "n24",
+   "birim": "D3",
+   "yil": 2021,
+   "hedef": "674376100",
+   "olay": "Vergi dairesi müvekkile geçmiş bir yılın katma değer vergisi ve cezaları için ödeme emri gönderdi. Oysa daha önce kendisine ulaşan bir ihbarname yok. Kağıt, evde bulunmadığı sırada amcasına imza karşılığı bırakılmış; amca aslında başka şehirde oturuyor, o gün aynı binanın başka dairesindeki oğlunu ziyarete gelmiş. Birlikte oturmayan akrabaya yapılan bu bildirim geçerli mi, borç kesinleşmiş sayılır mı?",
+   "terimler": [
+    "usulsüz tebligat",
+    "ödeme emri",
+    "ihbarname",
+    "aynı konutta oturan",
+    "vergi ziyaı cezası",
+    "kesinleşmemiş alacak",
+    "213 sayılı Kanun tebliğ"
+   ],
+   "daire_tahmini": [
+    "D3",
+    "D4"
+   ]
+  }
+ ]
+}
