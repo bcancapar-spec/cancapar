@@ -115,7 +115,8 @@ Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. 
 - **Bir günlük tarih kayması.** Doğru tarihe "hatalı", bir gün önceki yanlış tarihe "doğrulandı" deniyordu. Gerçek kararlarla yapılan ölçüm olmasa görülmeyecekti.
 - **Değişen maddeye "değişmedi" denmesi.** TBK m.344'ün 2019 değişikliği yalnız dipnotta yazıyordu ve gözden kaçıyordu. Şimdi dipnotlar ve kanun sonundaki yürürlük tabloları da okunuyor.
 - **Dipnot tek başına yanıltabiliyor.** TBK m.344'ün dipnotu "bu madde 8 yıl süreyle uygulanmaz" der; asıl hüküm yalnız tacirlerin ve tüzel kişilerin işyeri kiralarını kapsar ve kanunun sonunda yazılıdır. Kanıt artık ikisini birlikte gösteriyor.
-- **6 saniye her zaman yetmiyor.** Uzun çekimlerde site yine durdurdu. 23 Aralık gecesi temel kanunların yerel kopyaları alınırken site 429 verdi ve çekim yarısına gelmeden durduruldu.
+- **6 saniye her zaman yetmiyor.** 19 Aralık'ta uzun bir çekimin yaklaşık 50. isteğinde site 429 verdi.
+- **Her duruş siteden değildir.** 23 Aralık gecesi temel kanunların yerel kopyaları alınırken araç durdu; bu belgede önce "site 429 verdi" yazıyordu. Yanlıştı: site uyarı vermemişti, aynı anda arama yapılınca araç kendi bekleme sınırına takılmıştı.
 - **Daha küçük model daha hızlı olmadı.** BİLGE'nin 4 bite indirilmesi belirgin bir kazanç vermedi; süreyi okunan metnin uzunluğu belirliyor.
 - **Yapay zeka çipi hız kazandırmadı.** Küçük model bu birimde parça başına 52, grafik biriminde 11-14 milisaniye sürdü. Kullanılmadı.
 - **Düşük öncelikle çalıştırmak bilgisayarı korumadı, aramayı kilitledi.** Dört denemenin üçü 38 saniyede bitmedi. Yerine boş çekirdek bırakmak seçildi.
