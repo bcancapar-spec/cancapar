@@ -148,15 +148,15 @@ class KelimeDizini:
     @classmethod
     def ac(cls, yol: Path, commit: str, satir: int) -> tuple[Optional["KelimeDizini"], str]:
         if not yol.is_file():
-            return None, "Kelime dizini yok; olay aramasi daire ister. Kurmak icin: python tools/veriseti_kelime_dizini_kur.py"
+            return None, "Kelime dizini yok; olay aramasi daire ister. Kurmak icin: kaynak_durumu(arsiv_kur=true)"
         try:
             con = cls._baglan(yol)
             m = dict(con.execute("SELECT anahtar, deger FROM meta").fetchall())
         except sqlite3.Error:
-            return None, "Kelime dizini okunamadi; yeniden kurun (tools/veriseti_kelime_dizini_kur.py)."
+            return None, "Kelime dizini okunamadi; yeniden kurun: kaynak_durumu(arsiv_kur=true)."
         if (m.get("surum"), m.get("commit"), m.get("satir_sayisi")) != (str(DIZIN_SURUMU), commit, str(satir)):
             con.close()
-            return None, "Kelime dizini baska bir veri seti surumuyle kurulmus; yeniden kurun (tools/veriseti_kelime_dizini_kur.py)."
+            return None, "Kelime dizini baska bir veri seti surumuyle kurulmus; yeniden kurun: kaynak_durumu(arsiv_kur=true)."
         d = cls(yol, con, satir)
         d.hizli, d.hizli_sebep = KokListesi.ac(liste_yolu(yol), commit, satir, DIZIN_SURUMU, SIK_ORAN)
         return d, ""
@@ -209,7 +209,7 @@ class KelimeDizini:
         self.hizli.close()
         self.hizli = None
         self.hizli_sebep = (f"Kok listesi bozuk: {e}; arama kelime dizininin kendisiyle, daha az isabetli suruyor. Yeniden kurun "
-                            "(tools/kok_listesi_kur.py).")
+                            "(kaynak_durumu(arsiv_kur=true)).")
 
     def _fts(self, secilen: list[list[str]], suzgecler: list[dict], n: int) -> list[list[list[int]]]:
         """Her suzgec ve her liste icin bir sorgu; hepsi ayni anda, her baglantida ayni anda tek sorgu."""

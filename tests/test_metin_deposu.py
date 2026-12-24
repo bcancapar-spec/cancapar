@@ -120,7 +120,7 @@ async def test_depo_yoksa_asil_dosyalardan_ayni_sonuc(msrv, monkeypatch):
     srv = ac()
     assert beklenen and await _ara(srv) == beklenen
     d = await _durum(srv)
-    assert d["metin_deposu"] == "kapali" and "tools/metin_deposu_kur.py" in d["metin_deposu_sebep"]
+    assert d["metin_deposu"] == "kapali" and "arsiv_kur=true" in d["metin_deposu_sebep"]
 
 
 @pytest.mark.parametrize("anahtar", ["commit", "satir_sayisi", "surum"])

@@ -63,7 +63,7 @@ from .store import Store
 from .model_sureci import SurecKodlayici
 from .olay import OlayArayici
 from .olay import durum as olay_durumu
-from . import olay_canli
+from . import arsiv_kur, olay_canli, yerlesik
 from .parca import MAHKEME_ROLLERI, PARCA_SURUMU, bolumle, rol_bul
 from .sorgu import SorguHatasi, coz, mantiksal_mi
 from .verify import (anilan_kararlari_cikar, baslik_kunyesi, kimlik_capraz_kontrol, kurul_esas_no, locate, mahkeme_sade,
@@ -473,6 +473,32 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
     _arguman_logunu_kapat()  # S9: log'da sorgu yok
     flights = SingleFlight()  # ayni anahtarli eszamanli arama/belge cekimi tek upstream istegine birlesir
     vset, vset_sebep = Veriseti.ac(settings.veriseti_dir, settings.veriseti_db, settings.kopru_path)  # S10b; kapaliysa sebep
+    arsiv_adimi = (arsiv_kur.oku(settings) or {}).get("adim")
+
+    def _arsivi_yokla() -> None:
+        """Arsiv sunucu acikken kuruluyorsa biten adimlar hemen kullanilir; Claude'un yeniden acilmasi beklenmez."""
+        nonlocal vset, vset_sebep, arsiv_adimi
+        adim = (arsiv_kur.oku(settings) or {}).get("adim")
+        if adim != arsiv_adimi:
+            vset, vset_sebep = Veriseti.ac(settings.veriseti_dir, settings.veriseti_db, settings.kopru_path)
+            arsiv_adimi = adim
+
+    def _onarim() -> str:
+        """Kurulmus ama acilamayan arsiv: sebep ve ne yapilacagi."""
+        return vset_sebep if "arsiv_kur=true" in vset_sebep else f"{vset_sebep} Onarmak için: kaynak_durumu(arsiv_kur=true)."
+
+    def _arsivsiz_olay(daire: str) -> KaynakKapali | None:
+        """Olay aramasi acilamiyorsa simdi ne yapilacagi; arsiv hic yoksa ya da kurulumu suruyorsa."""
+        d = arsiv_kur.durum(settings)
+        if vset is None and (d["durum"] == "bitti" if d else settings.veriseti_db.is_file()):
+            return KaynakKapali("veriseti", _onarim())
+        eksik = vset is None or (vset.kelime is None and not daire.strip() and d is not None)
+        if not eksik and not arsiv_kur.arama_bekler(d):
+            return None
+        return KaynakKapali("veriseti", "Olayı şimdi resmi sitede arayın: ictihat_ara ile her hukuki sorun için 2-3 ayrı ifade deneyin (belirleyici "
+                                        'kelimelerin başına + koyun: +kilometre +"gizli ayıp"), çıkan kararları ictihat_dogrula ile sınayın. '
+                                        f"{d['aciklama'] if d else arsiv_kur.TANITIM}")
+
     # Olay anlatimiyla arama; modeller ilk kullanimda ayri surecte acilir. Kodlayici disaridan verilirse ikinci de disaridan gelir.
     arayici = OlayArayici(kodlayici or partial(SurecKodlayici, "ilk"),
                           yeniden or (None if kodlayici else partial(SurecKodlayici, "yeniden")))
@@ -1288,8 +1314,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
     async def _olay_ara(olay: str, terimler: str, daire: str, yil: int, limit: int, en_eski_yil: int, resmi: bool, gun=None) -> dict:
         """Olay anlatimina en yakin kararlar: veri setinden (olay.py) ve arsivde olmayanlar resmi siteden (olay_canli.py).
         Hatalar cagiran aracta zarflanir."""
-        if vset is None:
-            raise KaynakKapali("veriseti", vset_sebep)
+        if kapali := _arsivsiz_olay(daire):
+            raise kapali
         aym = aym_alt_kumeleri(daire) if daire.strip() else None
         kod = canonical_birim(daire) if daire.strip() and not aym else None
         if en_eski_yil > datetime.now().year:
@@ -1377,6 +1403,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
         olay_tarihi: Annotated[str, Field(description="GG.AA.YYYY")] = "",
     ) -> dict:
         try:
+            _arsivi_yokla()
             kaynak = kaynak.strip().lower()
             gun = parse_date(olay_tarihi) if olay_tarihi.strip() else None
             if olay_tarihi.strip() and (gun is None or gun > datetime.now(kn.TR_SAATI).date()):
@@ -1469,8 +1496,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             return ana[0]["mevzuat_id"], ana[0], [k for k in tam if k is not ana[0]]
         if not bulunan:
             if not store.mevzuat_katalog_durum("KANUN")["tamam"]:
-                raise KaynakKapali("mevzuat_katalog", "KANUN katalogu kurulmadi ya da yarim; ad cozulemedi "
-                                                      "(tools/mevzuat_katalog_kur.py --tur KANUN).")
+                raise KaynakKapali("mevzuat_katalog", "KANUN katalogu kurulmadi ya da yarim; ad cozulemedi. "
+                                                      "mevzuat_ara ile arayin ya da mevzuat:<id> verin.")
             raise Bulunamadi("mevzuat", "Bu adla kayit yok; katalogdaki adlar resmi adlardir. Numarayi verin ya da mevzuat_ara ile arayin.")
         return None, None, (ana or bulunan)[:6]
 
@@ -1506,8 +1533,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             yer = f"{turler[0]} katalogunda" if len(turler) == 1 else f"{', '.join(turler)} kataloglarinda"
             raise Bulunamadi("mevzuat", f"Numara yerel {yer} yok. Katalog kaynagin listeledigi kayitlardan kurulur; yeni ya da "
                                         "degistirici mevzuat listede olmayabilir. mevzuat_ara ile adla arayin ya da mevzuat:<id> verin.")
-        raise KaynakKapali("mevzuat_katalog", f"{ana} katalogu kurulmadi ya da yarim; numara cozulemedi. mevzuat:<id> verin "
-                                              f"ya da katalogu kurun (tools/mevzuat_katalog_kur.py --tur {ana}).")
+        raise KaynakKapali("mevzuat_katalog", f"{ana} katalogu kurulmadi ya da yarim; numara cozulemedi. mevzuat_ara "
+                                              "ile adla arayin ya da mevzuat:<id> verin.")
 
     async def _mevzuat_belge(mevzuat_id: str) -> tuple[dict, bool]:
         son = store.mevzuat_doc_son(mevzuat_id)
@@ -1784,6 +1811,14 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
         except Exception as e:  # noqa: BLE001
             return _err(e)
 
+    def _arsiv_durumu(kur: bool) -> dict | None:
+        if kur:
+            return arsiv_kur.baslat(settings)
+        d = arsiv_kur.durum(settings)
+        if d and d["durum"] == "bitti" and vset is None:
+            return {"durum": "acilamadi", "aciklama": f"Karar arşivi kurulmuş ama açılamıyor. {_onarim()}"}
+        return d or ({"durum": "kurulu_degil", "aciklama": arsiv_kur.TANITIM} if vset is None else None)
+
     def _yetenekler() -> dict:
         """Her yetenek: durum (acik | kapali | durduruldu) ve kapali/durdurulmus ise kisa sebep (15.3)."""
         snap = client.bucket.snapshot()
@@ -1799,7 +1834,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                         {"durum": "acik", "sebep": "madde ayristirici gercek belgede canli dogrulanmadi; cevaplar uyari tasir"}),
             "mevzuat_katalog": ({"durum": "acik", "kayit": kat["kayit"], "turler": kat_turleri} if kat["tamam"] else
                                 {"durum": "kapali", "kayit": kat["kayit"], "turler": kat_turleri, "sebep": f"KANUN katalogu kurulmadi "
-                                 f"ya da yarim ({kat['kayit']}/{kat['toplam'] or '?'}); tools/mevzuat_katalog_kur.py"}),
+                                 f"ya da yarim ({kat['kayit']}/{kat['toplam'] or '?'}); mevzuat_ara resmi siteden arar"}),
             "veriseti": vset.durum() if vset is not None else {"durum": "kapali", "sebep": vset_sebep},
             "anlamsal": (olay_durumu() | {"yeniden_siralama": arayici.yeniden_durumu()} if vset is not None else {"durum": "kapali", "sebep": "veri seti kapali"}),
             "fts5": {"durum": "acik"} if store.fts else {"durum": "kapali", "sebep": "SQLite FTS5 yok; yerel arama LIKE yedegiyle calisir."},
@@ -1807,15 +1842,18 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                                else {"durum": "kapali", "sebep": iz.get("sebep") or "izin durumu bilinmiyor"}),
         }
 
-    @mcp.tool(annotations=RO, description="Sunucu, onbellek ve hiz siniri durumu. canli=true tek hafif istekle erisimi dener.")
-    async def kaynak_durumu(canli: bool = False) -> dict:
+    @mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True}, description=(
+        "Sunucu ve arsiv durumu. canli=true resmi siteyi dener. arsiv_kur=true: kullanici isteyince karar arsivini kurar (5,5 GB iner)."))
+    async def kaynak_durumu(canli: bool = False, arsiv_kur: bool = False) -> dict:
         try:
+            _arsivi_yokla()
+            arsiv = await asyncio.to_thread(_arsiv_durumu, arsiv_kur)
             out: dict[str, Any] = {
                 "surum": __version__, "veritabani": store.stats(), "hiz_siniri": client.bucket.snapshot(),
                 "ayarlar": {"aralik_sn": settings.rate_refill_s, "yeniden_deneme": settings.retries,
                             "arama_onbellek_sn": settings.search_ttl_s, "sayfa_karakter": settings.page_chars,
                             "en_uzun_bekleme_sn": settings.rate_max_wait_s},
-                "yetenekler": _yetenekler(),
+                "yetenekler": _yetenekler(), **({"karar_arsivi": arsiv} if arsiv else {}),
             }
             if canli:
                 t = time.perf_counter()
@@ -1836,7 +1874,11 @@ def main() -> None:
     # Hukuk verisi yerelde kalsin: FastMCP'nin PyPI surum kontrolunu kapat, bannerı gösterme.
     os.environ.setdefault("FASTMCP_CHECK_FOR_UPDATES", "off")
     logging.basicConfig(stream=sys.stderr, level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
-    create_server().run(show_banner=False)
+    ayar = Settings.from_env()
+    store = Store(ayar.db_path)
+    yerlesik.yerlestir(ayar, store)  # yeni kurulumda kanun listesi ve resmi baglanti kaydi programla gelir
+    arsiv_kur.surdur(ayar)
+    create_server(ayar, store=store).run(show_banner=False)
 
 
 if __name__ == "__main__":

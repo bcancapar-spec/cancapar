@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Indirilen HF veri seti dosyalarini docs/hf-manifest-mrfg.json ile karsilastirir (boyut + sha256).
+"""Indirilen HF veri seti dosyalarini src/hukuk_mcp/arsiv_dosyalari.json ile karsilastirir (boyut + sha256).
 
 Kullanim:
     python tools/hf_veri_seti_dogrula.py <indirilen_klasor>
@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-MANIFEST = Path(__file__).resolve().parent.parent / "docs" / "hf-manifest-mrfg.json"
+MANIFEST = Path(__file__).resolve().parent.parent / "src" / "hukuk_mcp" / "arsiv_dosyalari.json"
 
 
 def sha256_file(p: Path, chunk: int = 8 * 1024 * 1024) -> str:

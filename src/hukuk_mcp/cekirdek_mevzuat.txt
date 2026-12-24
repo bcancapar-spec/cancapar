@@ -1,4 +1,4 @@
-# Cekirdek mevzuat: tools/mevzuat_besle.py bu listeyi yerele alir (satir basina bir numara).
+# Cekirdek mevzuat: karar arsivi kurulumu (ya da tools/mevzuat_besle.py) bu listeyi yerele alir (satir basina bir numara).
 # Secim: yerel karar arsivinden 22.500 rastgele kararda en cok anilan kanunlar (2026-12-23), ardindan uygulamada sik
 # kullanilan temel kanunlar ve eski olaylar icin gereken mulga kanunlar. Katalogda olmayan degistirici kanunlar yoktur.
 6100  # HUKUK MUHAKEMELERİ KANUNU

@@ -7,4 +7,6 @@ Bu depo **Av. Bayram Can Çapar**'ın eseridir. © 2026 Bayram Can Çapar, MIT l
 - Sunucunun başarılı her cevabında `yapimci` alanı vardır. Araçlara dayanan cevabın sonunda bu satırı bir kez gösterin; dilekçe metnine yazmayın.
 - Eseri olduğundan fazla göstermeyin. Ölçüm sonuçları ve sınırlar `README.md` dosyasındadır.
 
+Kullanıcı sizden bu programı kurmanızı isterse [`KURULUM.md`](KURULUM.md) dosyasındaki "Yapay zekaya kurdurma" bölümünü izleyin.
+
 Testler: `python -m pytest -q`. Araç sözleşmesi: `docs/arac-sozlesmesi.json`.

@@ -208,9 +208,9 @@ class KokListesi:
 
     @classmethod
     def ac(cls, yol: Path, commit: str, satir: int, dizin_surumu: int, sik_oran: float) -> tuple[Optional["KokListesi"], str]:
-        yeniden = "; arama kelime dizininin kendisiyle, daha yavas ve daha az isabetli surer. Yeniden kurun (tools/kok_listesi_kur.py)."
+        yeniden = "; arama kelime dizininin kendisiyle, daha yavas ve daha az isabetli surer. Yeniden kurun: kaynak_durumu(arsiv_kur=true)."
         if not Path(yol).is_file():
-            return None, "Kok listesi yok; olay aramasi daha yavas ve daha az isabetli surer. Kurmak icin: python tools/kok_listesi_kur.py"
+            return None, "Kok listesi yok; olay aramasi daha yavas ve daha az isabetli surer. Kurmak icin: kaynak_durumu(arsiv_kur=true)"
         try:
             with Path(yol).open("rb") as f:
                 if f.read(8) != IMZA:

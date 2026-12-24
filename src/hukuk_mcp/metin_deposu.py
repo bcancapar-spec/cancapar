@@ -197,17 +197,17 @@ class MetinDeposu:
     @classmethod
     def ac(cls, yol: Path, commit: str, satir: int) -> tuple[Optional["MetinDeposu"], str]:
         if not Path(yol).is_file():
-            return None, "Metin deposu yok; metinler asil dosyalardan daha yavas okunur. Kurmak icin: python tools/metin_deposu_kur.py"
+            return None, "Metin deposu yok; metinler asil dosyalardan daha yavas okunur. Kurmak icin: kaynak_durumu(arsiv_kur=true)"
         d = cls(yol)
         try:
             m = dict(d._baglan().execute("SELECT anahtar, deger FROM meta").fetchall())
         except sqlite3.Error:
             d.close()
-            return None, "Metin deposu acilamadi; metinler asil dosyalardan okunur. Yeniden kurun (tools/metin_deposu_kur.py)."
+            return None, "Metin deposu acilamadi; metinler asil dosyalardan okunur. Yeniden kurun: kaynak_durumu(arsiv_kur=true)."
         if (m.get("surum"), m.get("commit"), m.get("satir_sayisi")) != (str(DEPO_SURUMU), commit, str(satir)):
             d.close()
             return None, ("Metin deposu baska bir veri seti surumuyle kurulmus; metinler asil dosyalardan okunur, yeniden kurun "
-                          "(tools/metin_deposu_kur.py).")
+                          "(kaynak_durumu(arsiv_kur=true)).")
         return d, ""
 
     def _baglan(self) -> sqlite3.Connection:

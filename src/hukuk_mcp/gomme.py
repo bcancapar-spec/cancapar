@@ -1,6 +1,6 @@
 """Anlamsal getirme katmani (TASARIM S14): yerel gomme modeliyle karar parcalarinin vektorleri ve kosinus arama.
 
-- Hicbir kod modeli INDIRMEZ (15.5). Model dosyalari kullanici onayiyla ayrica indirilir; kodlayici acilmadan once her
+- Bu modul modeli INDIRMEZ (15.5). Kucuk model yalniz kullanici arsivi kurmasini isteyince, sabit surumle iner (arsiv_kur.py); kodlayici acilmadan once her
   dosya SHA-256 ile dogrulanir, tutmazsa kodlayici acilmaz.
 - Yalniz karari veren dairenin gorusunu tasiyan bolumler kodlanir (gerekce, sonuc, basliksiz govde); taraf iddiasi,
   alt mahkeme gorusu ve karsi oy kodlanmaz (parca.py).

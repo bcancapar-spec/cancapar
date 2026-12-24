@@ -248,7 +248,7 @@ async def test_dosya_yoksa_onceki_secimle_ayni_sonuc(hsrv, monkeypatch):
     srv = ac()
     assert beklenen and await _ara(srv) == beklenen
     d = await _durum(srv)
-    assert d["kok_listesi"] == "kapali" and "tools/kok_listesi_kur.py" in d["kok_listesi_sebep"]
+    assert d["kok_listesi"] == "kapali" and "arsiv_kur=true" in d["kok_listesi_sebep"]
 
 
 @pytest.mark.parametrize("bozma", ["bas", "surum", "kisa", "govde"])
@@ -271,7 +271,7 @@ async def test_bozuk_dosya_aramayi_durdurmaz(hsrv, monkeypatch, bozma):
     assert await _ara(srv) == beklenen
     d = await _durum(srv)
     if bozma != "govde":  # govde yalniz bozuk koke rastlaninca anlasilir
-        assert d["kok_listesi"] == "kapali" and "kok_listesi_kur.py" in d["kok_listesi_sebep"]
+        assert d["kok_listesi"] == "kapali" and "arsiv_kur=true" in d["kok_listesi_sebep"]
     assert "tahliye" not in json.dumps(d)
 
 

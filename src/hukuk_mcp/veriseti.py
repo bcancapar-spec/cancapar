@@ -20,13 +20,14 @@ import os
 import random
 import re
 import sqlite3
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from itertools import zip_longest
 from pathlib import Path
-from typing import Any, Iterator, Optional
+from typing import Any, Iterator, Optional, Sequence
 
 from . import madde_atif
 from .normalize import canonical_birim, fmt_tr, parse_date, parse_no, tr_lower
@@ -34,7 +35,7 @@ from .kelime_dizini import KelimeDizini, daire_oyu, dizin_yolu, liste_birlestir
 from .metin_deposu import DepoHatasi, MetinDeposu, depo_yolu
 from .olay import ADAY, RRF_K, ModelYok, OlayArayici, ayir, gosterim, kok_listeleri, tekil
 
-SABIT_COMMIT = "e9062174adcdee8386b94cebd01df7264268e86b"  # docs/hf-manifest-mrfg.json ile ayni olmali (test)
+SABIT_COMMIT = "e9062174adcdee8386b94cebd01df7264268e86b"  # arsiv_dosyalari.json ile ayni olmali (test)
 SEMA_SURUMU = 1
 KUNYE_SUTUNLARI = ["document_id", "source", "court", "esas_no", "karar_no", "karar_tarihi"]
 # Kimlik alani Bedesten documentId bicimindeki alt kumeler (kopru adayi). AYM alt kumeleri UUID kullanir.
@@ -96,6 +97,10 @@ def _terim_deseni(t: str) -> re.Pattern:
 
 class VerisetiHatasi(RuntimeError):
     """Dizin kurulamadi (manifest tutmadi, dosya eksik, yol disari cikiyor). Mesaj kullanici girdisi tasimaz."""
+
+
+class DosyaBozuk(VerisetiHatasi):
+    """Veri seti dosyasi eksik ya da icerigi manifestle ayni degil; yeniden indirmekle duzelir."""
 
 
 def _sha256(p: Path) -> str:
@@ -165,11 +170,11 @@ def indeks_kur(kok: Path, db: Path, manifest: dict, *, hash_dogrula: bool = True
     for f in sorted(manifest["dosyalar"], key=lambda x: x["path"]):
         p = _dosya_yolu(kok, f["path"])
         if not p.is_file():
-            raise VerisetiHatasi(f"dosya eksik: {f['path']}")
+            raise DosyaBozuk(f"dosya eksik: {f['path']}")
         if p.stat().st_size != f["size"]:
-            raise VerisetiHatasi(f"boyut farkli: {f['path']}")
+            raise DosyaBozuk(f"boyut farkli: {f['path']}")
         if hash_dogrula and _sha256(p) != f["sha256"]:
-            raise VerisetiHatasi(f"sha256 farkli: {f['path']}")
+            raise DosyaBozuk(f"sha256 farkli: {f['path']}")
         dosyalar.append((f, p))
         log(f"dogrulandi   {f['path']}")
     import pyarrow.parquet as pq  # istege bagli bagimlilik: yalniz burada
@@ -244,11 +249,17 @@ def eksik_baslangici(db: sqlite3.Connection) -> dict[str, str]:
 class Veriseti:
     def __init__(self, con: sqlite3.Connection, meta: dict, kopru_yolu: Path):
         self._db, self.meta, self.kopru_yolu = con, meta, Path(kopru_yolu)
+        self._kilit = threading.Lock()
         self.kelime: Optional[KelimeDizini] = None
         self.kelime_sebep = ""
         self.depo: Optional[MetinDeposu] = None
         self.depo_sebep = ""
         self._eksik: Optional[dict[str, str]] = None
+
+    def _oku(self, sql: str, deger: Sequence[Any] = ()) -> list[sqlite3.Row]:
+        """Baglantinin tek okuma yolu. Ayni anda iki is parcacigi okursa Python'un sqlite3'u satirlari karistirir; sorgu bitene dek tek is."""
+        with self._kilit:
+            return self._db.execute(sql, deger).fetchall()
 
     def eksik_baslangici(self) -> dict[str, str]:
         """Arsivin eksik basladigi gun, alt kume basina. Ilk hesap ~10 sn; sonuc veri seti surumuyle dosyada saklanir."""
@@ -262,7 +273,7 @@ class Veriseti:
             except (OSError, ValueError, KeyError, TypeError):
                 pass
         if self._eksik is None:
-            dosya = self._db.execute("PRAGMA database_list").fetchone()["file"]
+            dosya = self._oku("PRAGMA database_list")[0]["file"]
             con = sqlite3.connect(f"{Path(dosya).as_uri()}?mode=ro", uri=True)  # ayri baglanti: aramayi bekletmez
             try:
                 self._eksik = eksik_baslangici(con)
@@ -278,7 +289,7 @@ class Veriseti:
         """Verilen Bedesten belge numaralarindan arsivde olanlar."""
         if not kimlikler:
             return set()
-        return {r["document_id"] for r in self._db.execute(
+        return {r["document_id"] for r in self._oku(
             f"SELECT document_id, alt_kume FROM kunye WHERE document_id IN ({','.join('?' * len(kimlikler))})", kimlikler)
             if r["alt_kume"] in BEDESTEN_ALT_KUMELERI}
 
@@ -288,14 +299,14 @@ class Veriseti:
         if kok is None:
             return None, "HUKUK_VERISETI_DIR tanimli degil (S10b)."
         if not Path(db).is_file():
-            return None, "Kunye dizini yok. Once: python tools/veriseti_indeksle.py"
+            return None, "Karar arsivi kurulu degil. Kurmak icin: kaynak_durumu(arsiv_kur=true)"
         try:
             con = sqlite3.connect(f"{Path(db).resolve().as_uri()}?mode=ro", uri=True, check_same_thread=False)
             con.row_factory = sqlite3.Row
             meta = {r["anahtar"]: r["deger"] for r in con.execute("SELECT anahtar, deger FROM meta")}
             dosyalar = con.execute("SELECT yol, boyut, mtime_ns FROM dosya").fetchall()
         except sqlite3.Error:
-            return None, "Kunye dizini okunamadi; yeniden kurun (tools/veriseti_indeksle.py)."
+            return None, "Kunye dizini okunamadi; yeniden kurun: kaynak_durumu(arsiv_kur=true)."
         sebep = ""
         if meta.get("sema_surumu") != str(SEMA_SURUMU):
             sebep = "Kunye dizini baska bir surumle kurulmus; yeniden kurun."
@@ -325,7 +336,8 @@ class Veriseti:
         return v, ""
 
     def close(self) -> None:
-        self._db.close()
+        with self._kilit:  # suren okuma bitsin
+            self._db.close()
         if self.kelime is not None:
             self.kelime.close()
         if self.depo is not None:
@@ -341,7 +353,7 @@ class Veriseti:
         try:
             r = json.loads(self.kopru_yolu.read_text(encoding="utf-8"))
         except FileNotFoundError:
-            return {"acik": False, "sebep": "20 kararlik Bedesten karsilastirmasi yapilmadi (tools/veriseti_karsilastir.py)."}
+            return {"acik": False, "sebep": "Resmi siteyle karsilastirma kaydi yok; Claude yeniden acilinca programla gelen kayit yerine konur."}
         except (OSError, ValueError):
             return {"acik": False, "sebep": "Karsilastirma raporu okunamadi."}
         n = r.get("n") if isinstance(r, dict) else None
@@ -370,15 +382,15 @@ class Veriseti:
         if birim_kodu:
             kosul.append("birim_kodu=?")
             deger.append(birim_kodu)
-        satirlar = self._db.execute(
+        satirlar = self._oku(
             f"SELECT * FROM kunye WHERE {' AND '.join(kosul)} ORDER BY karar_tarihi DESC, document_id LIMIT ?",
-            (*deger, -1 if uygun else max(1, min(int(limit), 100)))).fetchall()
+            (*deger, -1 if uygun else max(1, min(int(limit), 100))))
         sonuc = [self._sonuc(s) for s in satirlar]
         return [s for s in sonuc if uygun(s)][:limit] if uygun else sonuc
 
     def kimlikle_bul(self, document_id: str) -> Optional[dict]:
         """Bedesten belge numarasinin kunyesi; bu numarayi tasiyan tek satir yoksa None."""
-        s = [r for r in self._db.execute("SELECT * FROM kunye WHERE document_id=? LIMIT 3", (document_id,)).fetchall()
+        s = [r for r in self._oku("SELECT * FROM kunye WHERE document_id=? LIMIT 3", (document_id,))
              if r["alt_kume"] in BEDESTEN_ALT_KUMELERI]
         return self._sonuc(s[0]) if len(s) == 1 else None
 
@@ -423,8 +435,8 @@ class Veriseti:
             deger.append(birim_kodu)
         if alt_kumeler:
             # Alt kumenin satirlari dosya basina ardisiktir: satir numarasi araligi, tabloyu bastan taramaz.
-            araliklar = self._db.execute("SELECT ilk_rowid, son_rowid FROM dosya WHERE son_rowid >= ilk_rowid AND alt_kume IN "
-                                         f"({','.join('?' * len(alt_kumeler))}) ORDER BY ilk_rowid", alt_kumeler).fetchall()
+            araliklar = self._oku("SELECT ilk_rowid, son_rowid FROM dosya WHERE son_rowid >= ilk_rowid AND alt_kume IN "
+                                  f"({','.join('?' * len(alt_kumeler))}) ORDER BY ilk_rowid", alt_kumeler)
             kosul.append("(" + (" OR ".join(["rowid BETWEEN ? AND ?"] * len(araliklar)) or "0") + ")")
             deger += [x for a in araliklar for x in (a["ilk_rowid"], a["son_rowid"])]
         return kosul, deger
@@ -441,7 +453,7 @@ class Veriseti:
         elif yil:
             kosul.append("karar_yil=?")
             deger.append(int(yil))
-        return self._db.execute(f"SELECT rowid, * FROM kunye WHERE {' AND '.join(kosul)} ORDER BY rowid", deger).fetchall()
+        return self._oku(f"SELECT rowid, * FROM kunye WHERE {' AND '.join(kosul)} ORDER BY rowid", deger)
 
     @staticmethod
     def _dilim_metinleri(kok: Path, satirlar: list[sqlite3.Row]) -> Iterator[tuple[sqlite3.Row, str]]:
@@ -473,7 +485,7 @@ class Veriseti:
             except DepoHatasi as e:
                 self.depo = None
                 self.depo_sebep = (f"Metin deposu bozuk: {e}. Metinler asil dosyalardan okunuyor; yeniden kurun "
-                                   "(tools/metin_deposu_kur.py).")
+                                   "(kaynak_durumu(arsiv_kur=true)).")
                 depo.close()
         return {s["rowid"]: (s, m) for s, m in self._dilim_metinleri(kok, satirlar)}
 
@@ -537,7 +549,7 @@ class Veriseti:
         else:
             genel = self.kelime.ara(kokler, OY_ADAYI, **donem)
             hepsi = tekil(genel)
-            birim = dict(self._db.execute(f"SELECT rowid, birim_kodu FROM kunye WHERE rowid IN ({','.join('?' * len(hepsi))})", hepsi).fetchall())
+            birim = dict(self._oku(f"SELECT rowid, birim_kodu FROM kunye WHERE rowid IN ({','.join('?' * len(hepsi))})", hepsi))
             daireler = daire_oyu(genel, birim, OY_DAIRESI)
             yerel = self.kelime.dairelerde_ara_yerel(kokler, YEREL_DERINLIK, daireler, **donem) if daireler else None
             if yerel is not None:
@@ -548,13 +560,13 @@ class Veriseti:
                 # Kelime sirasi: birlesik listelerin ilkleri, sonra ikincileri...; ardindan yalniz anlatim ve yalniz terim listeleri.
                 ids = [i for j in range(len(kokler)) for dilim in zip_longest(*(g[j] for g in gruplar)) for i in dilim if i is not None]
             ids = list(dict.fromkeys(ids))
-        satirlar = self._db.execute(f"SELECT rowid, * FROM kunye WHERE rowid IN ({','.join('?' * len(ids))})", ids).fetchall()
+        satirlar = self._oku(f"SELECT rowid, * FROM kunye WHERE rowid IN ({','.join('?' * len(ids))})", ids)
         metin = self._aday_metinleri(kok, satirlar)
         kosul, deger = self._dilim_kosulu(birim_kodu, alt_kumeler)
         if yil or en_eski_yil:
             kosul.append(f"{_yil_ifadesi(alt_kumeler)}{'=' if yil else '>='}?")
             deger.append(int(yil or en_eski_yil))
-        kapsam = (self._db.execute(f"SELECT COUNT(*) FROM kunye WHERE {' AND '.join(kosul)}", deger).fetchone()[0]
+        kapsam = (self._oku(f"SELECT COUNT(*) FROM kunye WHERE {' AND '.join(kosul)}", deger)[0][0]
                   if kosul else self.kunye_sayisi)
         dagilim = Counter(s["mahkeme"] or s["alt_kume"] for s in satirlar)
         return [metin[i] for i in ids if i in metin], {
@@ -572,8 +584,8 @@ class Veriseti:
             ifade = _yil_ifadesi(alt_kumeler)
             kosul, deger = self._dilim_kosulu(birim_kodu, alt_kumeler)
             toplam = 0
-            for y, n in self._db.execute(f"SELECT {ifade} y, COUNT(*) FROM kunye WHERE {' AND '.join(kosul)} AND {ifade} >= ? "
-                                         "GROUP BY y ORDER BY y DESC", [*deger, int(en_eski_yil or 1)]).fetchall():
+            for y, n in self._oku(f"SELECT {ifade} y, COUNT(*) FROM kunye WHERE {' AND '.join(kosul)} AND {ifade} >= ? "
+                                      "GROUP BY y ORDER BY y DESC", [*deger, int(en_eski_yil or 1)]):
                 toplam += n
                 if disarida or (toplam > DILIM_SATIR_TAVANI and en_eski is not None):
                     disarida += 1
@@ -597,13 +609,13 @@ class Veriseti:
         for alt, n in dagilim.items():
             if alt not in BEDESTEN_ALT_KUMELERI:
                 raise ValueError("bu alt kume Bedesten kimligi tasimiyor; orneklenmez")
-            araliklar = [(d["ilk_rowid"], d["son_rowid"]) for d in self._db.execute(
+            araliklar = [(d["ilk_rowid"], d["son_rowid"]) for d in self._oku(
                 "SELECT ilk_rowid, son_rowid FROM dosya WHERE alt_kume=? AND son_rowid >= ilk_rowid ORDER BY yol", (alt,))]
             toplam = sum(b - a + 1 for a, b in araliklar)
             for sira in rng.sample(range(toplam), min(max(0, int(n)), toplam)):
                 for a, b in araliklar:
                     if sira <= b - a:
-                        s = self._db.execute("SELECT * FROM kunye WHERE rowid=?", (a + sira,)).fetchone()
+                        s = self._oku("SELECT * FROM kunye WHERE rowid=?", (a + sira,))[0]
                         break
                     sira -= b - a + 1
                 out.append(self._sonuc(s) | {"dosya": s["dosya"], "satir_grubu": s["satir_grubu"], "satir": s["satir"]})

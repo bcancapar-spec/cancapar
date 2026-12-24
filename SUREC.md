@@ -71,6 +71,13 @@ Her adım aynı sırayla yürüdü: önce ihtiyaç ve kural yazıldı, sonra tes
 - Avukatın dilekçede kullandığı yazımlar denendi. "818 sayılı Borçlar Kanunu" ve "765 sayılı TCK" belirsiz, "556 sayılı KHK" bulunamadı dönüyordu; artık metin geliyor ve yürürlükten kalktığı yazılıyor.
 - Kurulum belgesi yürürlükten kalkmış kanunların listesini almıyordu; komuta eklendi.
 
+### 24 Aralık, akşam: yapay zeka bilmeyen hukukçu da kurabilsin (0.3.0)
+- **İstek:** programı bilgisayardan anlamayan bir hukukçu da kurabilsin; "tek tık" ya da "tek cümle" yetsin.
+- **Çözüm:** Claude Desktop için tek dosyalık uzantı; karar arşivi için sohbete yazılan tek cümle. İndirme, dizinler, küçük model ve temel kanunlar arka planda sırayla kurulur, yarıda kalırsa kaldığı adımdan sürer. Anlatım [`HUKUKCULAR-ICIN.md`](https://github.com/bcancapar-spec/cancapar/blob/main/HUKUKCULAR-ICIN.md) dosyasındadır.
+- **Boş bir kullanıcı klasöründe baştan kurunca çıkan eksikler:** arşiv kararlarını resmi siteye bağlayan karşılaştırma kaydı yalnız geliştirme bilgisayarındaydı; kanun listesi ve temel kanunlar ayrı komut istiyordu; program, pakette olmayan komutlara yönlendiriyordu; arka plandaki kurulum Claude kapanınca kapanıyordu. Hepsi giderildi.
+- **Kesinti denemesi:** kurulum süreci indirmenin ortasında zorla kapatıldı. Program yeniden açılınca biten adımları atladı ve dosyayı kaldığı bayttan sürdürdü. Yayından önce yapılan ayrı bir kod incelemesi sekiz eksik daha buldu (internet kesilince kendiliğinden sürmeme, içeriği bozuk kalan dosyada takılma, yarım dosya yüzünden yanlış "disk dolu" uyarısı gibi); hepsi testiyle birlikte giderildi.
+- **Süre:** geliştirme bilgisayarında (16 çekirdek, 32 GB bellek) indirmeden sonraki hazırlık 25 dakika sürdü. Kanun metinleri resmi siteden 10 saniye arayla alınır; 209 metin yaklaşık 35 dakika eder.
+
 ## 5. Kanıt nasıl çalışır
 
 Sohbetteki model bir kararı ya da maddeyi kullanmadan önce sınar. Kararda `ictihat_dogrula`, maddede `mevzuat_getir` (alıntı ve gerekirse olay tarihiyle) çağrılır. Cevaptaki `kanit` alanı avukata olduğu gibi gösterilebilir. Gerçek bir örnek:
@@ -131,17 +138,21 @@ Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. 
 - **Madde önerisinde büyük modelin sırası işe yaramadı.** "Olaya en yakın kararların andığı madde daha ağır basmalı" düşüncesi 13 kuralla denendi; hiçbiri doğru maddeyi ilk 5'e daha çok getirmedi. Sade kural kaldı.
 - **Tek soruyla yöntem seçilmez.** İlk arama ölçütü tek bir kira sorusuydu ve yöntemleri ayırt edemiyordu. Olay seti bu yüzden kuruldu ve ayrıca yayımlandı.
 
+- **"Kurulum belgesi var" yetmedi.** 0.2 sürümlerinin belgesi izlenince arşiv kararları resmi bağlantı taşımıyordu; geliştirme bilgisayarında her şey hazır durduğu için görülmedi. Kurulum artık boş bir klasörde, kullanıcının izleyeceği yoldan deneniyor.
+
+- **Aynı anda iki arama birbirinin satırını alabiliyordu.** 0.2.1 ve öncesinde karar arşivinin künye dizini kilitsiz okunuyordu. Aynı anda iki istek gelirse arama hata verebiliyor, seyrek olarak bir isteğe ötekinin karar satırı dönebiliyordu. Yük altında düşen bir test araştırılınca bulundu; 0.3.0'da okuma tek sıraya alındı ve bunu sınayan test eklendi. Teyit aracı bu dizinden yalnız adayı alır ve sonucu resmi metinle ayrıca karşılaştırır; bozuk bir aday teyidin çıkmamasına yol açabilirdi.
+
 ## 8. Bilinen eksikler
 
 - Arşiv 2026'nın bir bölümünü içermiyor; yeni kararlar yalnız resmi siteden, sınırlı sayıda gelir.
-- Listedeki 205 temel kanunun metni geliştirme bilgisayarında hazır (24 Aralık 2026), ama pakete konmadı. Yeni kurulumda her kanun ilk gerektiğinde resmi siteden kendiliğinden alınır (bir aramada en çok iki kanun).
+- 205 temel kanunun metni pakette yoktur; arşiv kurulumunun son adımı bunları resmi siteden 10 saniye arayla alır. Arşivsiz kurulumda her kanun ilk gerektiğinde kendiliğinden gelir.
 - Madde önerisi bulunan kararlara dayanır. Yeni çıkan kanunun maddesi, ona dayanan karar az olduğu için geride kalabilir.
 - Aranan karar bazı olaylarda aday listesine hiç girmiyor (daire verilmeyen 48 olayın 22'si). Sıralama ne kadar iyi olursa olsun bu kararlar bulunamaz.
 - Maddelerin eski metni çoğu değişiklikte resmi belgede yer almıyor. Bu durumda sistem eski metni uydurmaz, bulunamadığını yazar.
 - "Ek Geçici Madde" başlıklı maddeler tek tek getirilemiyor (en çok 5434 ve eski 506 sayılı Kanunda). Başka maddeye karıştırılmıyor, metin uyarı taşıyor.
 - Eski kanunla aynı numarayı bugün başka bir metin taşıyorsa önce o gelir; eski kanunun kaydı notta yazar. Örnek: 6570 bugün İstanbul Tahkim Merkezi Kanunu'dur, eski kira kanunu "Mülga 6570" yazılarak istenir.
 - Yönetmelik ve tebliğler kapsamda değildir.
-- Sistem yalnız Windows 11'de ve tek bilgisayarda denendi.
+- Sistem yalnız Windows 11'de ve tek bilgisayarda denendi. Yeni kurulum aynı bilgisayarda, boş bir kullanıcı klasöründe ve Claude Desktop'ın kullandığı komutla denendi; uzantı Claude Desktop penceresinden başka bir bilgisayara henüz kurulmadı.
 
 ## 9. Sırada ne var
 

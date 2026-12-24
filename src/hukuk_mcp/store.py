@@ -385,6 +385,21 @@ class Store:
             self._db.commit()
         return len(kayitlar)
 
+    def mevzuat_listesi_yukle(self, durum: list[dict], kayitlar: list[dict]) -> int:
+        """Programla gelen resmi liste (yerlesik.py). Var olan kayit ve tur durumu degismez; alinma tarihi listenin kendisinindir."""
+        with self._lock:
+            once = self._db.total_changes
+            for k in kayitlar:
+                rg = parse_date(k["rg_tarihi"])
+                self._db.execute("INSERT OR IGNORE INTO mevzuat_katalog VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (
+                    k["mevzuat_id"], k["mevzuat_no"], k["ad"], ascii_katla(k["ad"]), k["tur"], k["mukerrer"], k["rg_tarihi"],
+                    rg.isoformat() if rg else None, k["rg_sayisi"], k["tertip"], k["guncelleme"], k["goruldu"]))
+            yazilan = self._db.total_changes - once
+            for d in durum:
+                self._db.execute("INSERT OR IGNORE INTO mevzuat_katalog_durum VALUES(?,?,1,?)", (d["tur"], d["toplam"], d["guncelleme"]))
+            self._db.commit()
+        return yazilan
+
     @staticmethod
     def _katalog_satiri(r: sqlite3.Row) -> dict:
         return {"mevzuat_id": r["mevzuat_id"], "mevzuat_no": r["mevzuat_no"], "ad": r["ad"], "tur": r["tur"],

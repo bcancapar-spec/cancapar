@@ -4,7 +4,9 @@ Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MC
 
 **Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
 
-Sürüm 0.2.1. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
+Sürüm 0.3.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
+
+**Yapay zeka bilmeyen hukukçular için kurulum ve kullanım: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md).** Claude Desktop'a tek dosyayla kurulur: [hukuk-mcp.mcpb](https://github.com/bcancapar-spec/cancapar/releases/latest/download/hukuk-mcp.mcpb).
 
 > Resmi bir kurumla bağlantısı yoktur ve hukuki tavsiye vermez. Bulunan karar **adaydır**; dilekçeye yalnız `ictihat_dogrula` ile teyit edilen ve sizin okuduğunuz karar girmelidir.
 
@@ -50,7 +52,12 @@ Kanıt metnin varlığını gösterir; kararın iddiayı desteklediğini göster
 Araçların tam sözleşmesi: [`docs/arac-sozlesmesi.json`](docs/arac-sozlesmesi.json).
 
 ## Kurulum
-Adımlar [`KURULUM.md`](KURULUM.md) dosyasındadır. Karar arşivi ve modeller depoda yoktur; kaynaklarından ayrıca indirilir. Bütün parçalarla yaklaşık 29 GB disk gerekir. BİLGE'nin çevrilmesi sırasında geçici olarak daha fazlası kullanılır.
+Üç yol var:
+- **Claude Desktop, tek dosya:** `hukuk-mcp.mcpb` dosyasını Settings, Extensions sayfasına sürükleyin. Python kurmanız gerekmez.
+- **Claude Code, tek cümle:** kurulumu Claude'a yaptırın; cümle [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md) dosyasındadır.
+- **Elle:** [`KURULUM.md`](KURULUM.md).
+
+Karar arşivi ve küçük model pakette yoktur. Kurulumdan sonra sohbete "karar arşivini kur" yazınca kaynaklarından iner ve arka planda hazırlanır; 30 GB boş disk ve en az 16 GB bellek ister. Arşivsiz kurulumda karar ve mevzuat resmi siteden aranır. Büyük model (BİLGE) isteğe bağlıdır ve elle kurulur.
 
 ## Gizlilik
 - Olay anlatımı resmi siteye gönderilmez; yalnız hukuki terimler gider. T.C. kimlik numarası, e-posta, telefon veya IBAN içeren sorgu hiç gönderilmez.
@@ -91,7 +98,7 @@ Mevzuat alıntı sınaması 212 kanun metninde ölçüldü (`tools/teyit_olc.py`
 - "Ek Geçici Madde" başlıklı maddeler (en çok 5434 ve eski 506 sayılı Kanunda) tek tek getirilemez. Başka maddeye karıştırılmaz; metin uyarı taşır.
 - Yönetmelik ve tebliğ yoktur.
 - "Karar bulunamadı" kararın olmadığını göstermez.
-- Testler yalnız Windows ve Python 3.14 ile çalıştırıldı.
+- Testler yalnız Windows'ta, Python 3.13 ve 3.14 ile çalıştırıldı.
 
 ## Emek ve atıf
 Bu çalışma Av. Bayram Can Çapar'ın eseridir; kod onun yönetiminde yapay zeka aracıyla yazıldı (ayrıntı [`SUREC.md`](SUREC.md)). Sunucunun başarılı her cevabı `yapimci` alanında şu satırı taşır ve sohbetteki modelden bunu cevabın sonunda bir kez göstermesi istenir:

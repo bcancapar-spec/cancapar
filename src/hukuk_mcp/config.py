@@ -42,7 +42,7 @@ class Settings:
     search_ttl_s: int = 24 * 3600
     page_chars: int = 12000
     mevzuat_ttl_s: int = 24 * 3600  # mevzuat tam belgesi bu sureden eskiyse yeniden cekilir (kanun degisiklik riski)
-    veriseti_dir: Optional[Path] = None  # HUKUK_VERISETI_DIR: indirilen HF parquet koku (S10b); yoksa kaynak kapali
+    veriseti_dir: Optional[Path] = None  # HUKUK_VERISETI_DIR: arsiv dosyalarinin klasoru (S10b); verilmezse home/veriseti
 
     @property
     def db_path(self) -> Path:
@@ -80,5 +80,5 @@ class Settings:
             search_ttl_s=_i("HUKUK_SEARCH_TTL_S", cls.search_ttl_s),
             page_chars=_i("HUKUK_PAGE_CHARS", cls.page_chars),
             mevzuat_ttl_s=_i("HUKUK_MEVZUAT_TTL_S", cls.mevzuat_ttl_s),
-            veriseti_dir=Path(os.environ["HUKUK_VERISETI_DIR"]) if os.environ.get("HUKUK_VERISETI_DIR") else None,
+            veriseti_dir=Path(os.environ.get("HUKUK_VERISETI_DIR") or home / "veriseti"),
         )

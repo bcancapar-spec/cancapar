@@ -5,6 +5,8 @@ import ast
 import base64
 import hashlib
 import json
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx
@@ -85,7 +87,7 @@ def _kopru_yaz(yol: Path, **degisen):
 # ------------------------------------------------------------------ dizin kurma
 
 def test_sabit_commit_manifestle_ayni():
-    m = json.loads((KOK / "docs" / "hf-manifest-mrfg.json").read_text(encoding="utf-8"))
+    m = json.loads((KOK / "src" / "hukuk_mcp" / "arsiv_dosyalari.json").read_text(encoding="utf-8"))
     assert vs.SABIT_COMMIT == m["commit"]
 
 
@@ -142,7 +144,7 @@ def test_acma_kapali_sebepleri(kurulu, tmp_path):
     v, sebep = vs.Veriseti.ac(None, db, kopru)
     assert v is None and "HUKUK_VERISETI_DIR" in sebep
     v, sebep = vs.Veriseti.ac(kok, tmp_path / "yok.sqlite3", kopru)
-    assert v is None and "veriseti_indeksle" in sebep
+    assert v is None and "arsiv_kur=true" in sebep
     v, sebep = vs.Veriseti.ac(tmp_path / "baska_kok", db, kopru)
     assert v is None and "klasor" in sebep
     v, sebep = vs.Veriseti.ac(kok, db, kopru)
@@ -246,6 +248,33 @@ def vs_server(kurulu, tmp_path, fake):
     cl = BedestenClient(ayar, transport=httpx.MockTransport(up), sleep=_nosleep)
     yield create_server(ayar, store=st, client=cl), up, ayar
     st.close()
+
+
+def test_ayni_anda_okuyanlar_birbirinin_satirini_almaz(kurulu, tmp_path):
+    # Tek baglantiyi kilitsiz paylasan iki arama yanlis ya da eksik satir aliyordu (24.12.2026: 13.245 sorguda 202 bozuk sonuc).
+    kok, _, db = kurulu
+    v, sebep = vs.Veriseti.ac(kok, db, tmp_path / "kopru.json")
+    assert v, sebep
+    kimlikler = [r[0] for r in sqlite3.connect(db).execute(
+        f"SELECT document_id FROM kunye WHERE alt_kume IN ({','.join('?' * len(vs.BEDESTEN_ALT_KUMELERI))}) "
+        "GROUP BY document_id HAVING COUNT(*)=1", tuple(vs.BEDESTEN_ALT_KUMELERI))]
+    dogru = {k: v.kimlikle_bul(k) for k in kimlikler}
+    assert len(kimlikler) >= 2 and all(dogru.values())
+
+    def oku(t: int) -> list[str]:
+        bozuk = []
+        for i in range(1500):
+            k = kimlikler[(i + t) % len(kimlikler)]
+            try:
+                if v.kimlikle_bul(k) != dogru[k] or v.arsivdekiler([k]) != {k}:
+                    bozuk.append("yanlis satir")
+            except Exception as e:  # noqa: BLE001 - bozulmanin turu degisir (IndexError, InterfaceError, SystemError)
+                bozuk.append(type(e).__name__)
+        return bozuk
+
+    with ThreadPoolExecutor(4) as havuz:
+        assert [b for liste in havuz.map(oku, range(4)) for b in liste] == []
+    v.close()
 
 
 async def test_kaynak_durumu_veriseti_acik_ve_kopru(vs_server):

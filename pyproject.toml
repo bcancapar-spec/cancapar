@@ -1,6 +1,6 @@
 [project]
 name = "hukuk-mcp"
-version = "0.2.1"
+version = "0.3.0"
 description = "Yerel calisan, onbellekli ve teyit defterli Turk hukuku MCP sunucusu"
 readme = "README.md"
 authors = [{name = "Bayram Can Çapar"}]
@@ -33,7 +33,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-hukuk_mcp = ["*.json"]
+hukuk_mcp = ["*.json", "*.txt"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

@@ -20,7 +20,7 @@ from pathlib import Path
 from hukuk_mcp.config import Settings
 from hukuk_mcp.veriseti import VerisetiHatasi, birim_indeksi_ekle, indeks_kur
 
-MANIFEST = Path(__file__).resolve().parent.parent / "docs" / "hf-manifest-mrfg.json"
+MANIFEST = Path(__file__).resolve().parent.parent / "src" / "hukuk_mcp" / "arsiv_dosyalari.json"
 
 
 def main(argv: list[str] | None = None) -> int:
