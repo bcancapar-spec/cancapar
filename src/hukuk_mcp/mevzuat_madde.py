@@ -393,17 +393,17 @@ _DIPNOT_REF = re.compile(r"\[(\d{1,4})\]")
 _DIPNOT_GOVDE = re.compile(r"\[(\d{1,4})\]\s*\S")
 
 _MADDE_BASLIGI = re.compile(
-    r"(?:(?P<onek>ek|gecici|mukerrer)\s+)?madde\s*(?P<sayi>\d{1,4})(?!\d)"
+    r"(?:(?P<onek>ek|gecici|muvakkat|mukerrer)\s+)?madde\s*(?P<sayi>\d{1,4})(?!\d)"
     r"(?:\s*/\s*(?P<harf>[a-z])(?![a-z0-9]))?"
     r"(?:\s+(?P<muk>mukerrer)(?![a-z]))?")
-# Madde basligina benzeyen ama turu desteklenmeyen satir ("Ek Gecici Madde 1 -", "Muvakkat Madde 2 -"): sinir sayilir,
+# Madde basligina benzeyen ama turu desteklenmeyen satir ("Ek Gecici Madde 1 -"): sinir sayilir,
 # icerigi hicbir maddeye baglanmaz (onceki maddeye eklenmesi yanlis-pozitif olurdu).
 _BILINMEYEN_BASLIK = re.compile(rf"(?:[a-z]+\.?\s+){{1,3}}madde\s*\d{{1,4}}(?:\s*/\s*[a-z])?\s*(?:{_T}|$)")
 
 _SIRA_SOZU = r"(?:[a-z]+\s+)?[a-z]*(?:nci|ncu)"  # birinci, ikinci, ucuncu, on birinci...
 _YAPI_SOZU = r"(?:alt\s+)?(?:kisim|bolum|kitap|ayirim|kesim|fasil|bap)"
 _YAPI_BASLIGI = re.compile(
-    rf"(?:(?:{_SIRA_SOZU}|\d{{1,3}}\s*\.|son)\s+{_YAPI_SOZU}|{_YAPI_SOZU}\s+(?:[ivxlc]+|\d{{1,3}}))(?![a-z0-9])")
+    rf"(?:(?:{_SIRA_SOZU}|\d{{1,3}}\s*\.|son)\s+{_YAPI_SOZU}|{_YAPI_SOZU}\s+(?:{_T}\s*)?(?:[ivxlc]+|\d{{1,3}}))(?![a-z0-9])")
 
 _ISLENEMEYEN = re.compile(r"islenemeyen\s+hukum|sayili\s+(?:ana\s+)?kanuna\s+islenemeyen$|yururluge\s+giris\s+tarih[a-z]*\s+gosterir")
 _CETVEL = re.compile(
@@ -448,7 +448,7 @@ def _baslik_coz(satir: str, k: str | None = None) -> _BaslikSatiri | None:
             onek, muk = m["onek"], m["muk"]
             if muk and onek:  # "Ek Madde 5 mukerrer" gibi bilesik bicim desteklenmez
                 return _BaslikSatiri(None, govde)
-            tur = "mukerrer" if muk else (onek or "ana")
+            tur = "mukerrer" if muk else _ONEK_TURU.get(onek, "ana")
             harf = _buyuk(satir[m.start("harf")]) if m["harf"] else ""
             return _BaslikSatiri(MaddeEtiketi(tur, int(m["sayi"]), harf), govde)
     if _BILINMEYEN_BASLIK.match(k):
@@ -566,12 +566,36 @@ def _yapisik_dipnotlari_ayir(satirlar: list[str], tanimlar: dict[int, int]) -> N
 
 
 _ESKI_METIN = re.compile(r"\(\s*\d{1,2}/\d{1,2}/\d{4}\s+tarih(?:li)?\s+ve\s+\d+\s+sayili\s+[a-z]+\s+huk(?:mu|um)dur")
+# Mulga kanun belgesinin on bolumu numarali listelerden olusur: "2 - 9/3/1954 tarih ve 6333 sayili Kanun ile yururlukten
+# kaldirilmis ... hukumlerin metinleri". Son satir cogu belgede "14 - ... Turk Kanunu Medenisinin tam metni"dir.
+_ESKI_LISTE = re.compile(rf"\d{{1,3}}\s*{_T}\s*\d{{1,2}}/\d{{1,2}}/\d{{4}}\s+tarih(?:li)?\s+ve\s.{{1,300}}?\bhukumler")
+_TAM_METIN = re.compile(rf"\d{{1,3}}\s*{_T}\s*(?=\S).{{1,300}}?\b(?:tam|tum)\s+metni\s*[.:]?")
+_ESKI_PARCA = re.compile(rf"(?:(?P<onek>ek|gecici)\s+)?madde\s*(?P<sayi>\d{{1,4}})(?!\d)(?:\s*/\s*(?P<harf>[a-z])(?![a-z0-9]))?.{{1,80}}?(?=\(\s*\d{{1,2}}/)")
 
 
-def _eski_metinleri_ayir(bloklar: list[_Blok], satirlar: list[str]) -> None:
-    """Mulga kanun belgeleri once maddelerin degisiklikten onceki metinlerini, sonra kanunun kendisini yazar (canli 765,
-    818, 647). Belge '(... sayili Kanunun hukmudur.)' notlu maddeyle basliyorsa, notsuz 1-2-3 dizisine kadar olan
-    maddeler 'eski_metin' bolgesidir; dizi bulunamazsa ayrim yapilmaz."""
+def _eski_parca(satir: str, k: str) -> _BaslikSatiri | None:
+    """On bolumde 'Madde 453 fikra uc - (... sayili Kanunun hukmudur.)': maddenin yalniz bir parcasinin eski metni."""
+    n = _ESKI_METIN.search(k)
+    if n is None or "madde" not in k[:n.start()]:
+        return None
+    m = _ESKI_PARCA.match(k)
+    if m is None or m.end() != n.start():
+        return _BaslikSatiri(None, "")  # numarasiz parca: sinir sayilir, icerigi baska maddeye baglanmaz
+    harf = _buyuk(satir[m.start("harf")]) if m["harf"] else ""
+    return _BaslikSatiri(MaddeEtiketi(m["onek"] or "ana", int(m["sayi"]), harf), satir[n.start():].strip())
+
+
+def _eski_metinleri_ayir(bloklar: list[_Blok], satirlar: list[str], tam: int | None, son_liste: int | None) -> None:
+    """Mulga kanun belgeleri once maddelerin degisiklikten onceki metinlerini, sonra kanunun kendisini yazar (canli 743, 765,
+    818, 647). Sinir sirasiyla: 'tam metni' satiri (`tam`); 1-2-3 diye baslayan son liste (`son_liste`; canli 506, 1475);
+    '(... sayili Kanunun hukmudur.)' notlu maddelerden sonra gelen notsuz 1-2-3 dizisi. Hicbiri yoksa ayrim yapilmaz."""
+    if tam is None and son_liste is not None:
+        ilk = [(b.etiket.tur, b.etiket.sayi) for b in bloklar[son_liste:] if b.tur == "madde" and b.bolge == "ana"][:3]
+        tam = son_liste if ilk == [("ana", 1), ("ana", 2), ("ana", 3)] else None
+    if tam is not None:
+        for b in bloklar[:tam]:
+            b.bolge = "eski_metin"
+        return
     mad = [b for b in bloklar if b.tur == "madde" and b.bolge == "ana"]
     notlu = [bool(_ESKI_METIN.search(_katla(" ".join(satirlar[i] for i in [b.satir, *b.satirlar[:1]])[:240]))) for b in mad]
     if not mad or not notlu[0]:
@@ -613,11 +637,21 @@ def maddelere_bol(metin: str) -> BolmeSonucu:
 
     bolge = "ana"
     bloklar = [_Blok("baslangic", -1, bolge, False)]
+    on_bolum = False  # mulga kanun belgesinde maddelerin eski metinlerini siralayan listelerin icinde miyiz
+    tam = son_liste = None  # kanunun kendisinin basladigi blok
     for i, s in enumerate(satirlar):
         if i in dipnot_satiri:
             continue
         k = _katla(s)
-        b = _baslik_coz(s, k)
+        if (on_bolum or not any(x.tur == "madde" for x in bloklar)) and _ESKI_LISTE.match(k):
+            on_bolum, bolge, son_liste = True, "ana", len(bloklar)
+            bloklar.append(_Blok("bolge", i, bolge, True))
+            continue
+        if on_bolum and _TAM_METIN.fullmatch(k):
+            on_bolum, bolge, tam = False, "ana", len(bloklar)
+            bloklar.append(_Blok("bolge", i, bolge, False))
+            continue
+        b = _baslik_coz(s, k) or (_eski_parca(s, k) if on_bolum else None)
         if b is not None:
             if b.etiket is None:
                 uyarilar.append(f"{i + 1}. satir madde basligina benziyor ama taninmadi; icerigi hicbir maddeye "
@@ -655,7 +689,7 @@ def maddelere_bol(metin: str) -> BolmeSonucu:
         blok.baslik = onceki.satirlar[bas:]
         del onceki.satirlar[bas:]
 
-    _eski_metinleri_ayir(bloklar, satirlar)
+    _eski_metinleri_ayir(bloklar, satirlar, tam, son_liste)
     _eksik_numaralari_tamamla(bloklar, uyarilar)
 
     maddeler: list[Madde] = []
@@ -734,13 +768,13 @@ def yururluk_tahmini(govde: str) -> str:
 # --------------------------------------------------------------------------- etiket sorgusu
 
 _SORGU = re.compile(
-    r"(?:(?P<onek>ek|gecici|gec\.|mukerrer|muk\.)\s*)?"
+    r"(?:(?P<onek>ek|gecici|gec\.|muvakkat|mukerrer|muk\.)\s*)?"
     r"(?:(?:madde|mad\.|md\.?|m\.)\s*)?"
     r"(?P<sayi>\d{1,4})"
     r"(?:\s*/\s*(?P<harf>[a-z]))?"
     r"(?:\s+(?P<muk>mukerrer|muk\.))?"
     r"\s*\.?")
-_ONEK_TURU = {"ek": "ek", "gecici": "gecici", "gec.": "gecici", "mukerrer": "mukerrer", "muk.": "mukerrer"}
+_ONEK_TURU = {"ek": "ek", "gecici": "gecici", "gec.": "gecici", "muvakkat": "gecici", "mukerrer": "mukerrer", "muk.": "mukerrer"}
 
 
 def etiket_coz(s: str) -> MaddeEtiketi | None:

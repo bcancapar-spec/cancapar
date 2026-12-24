@@ -9,7 +9,7 @@ Hata mesaji girdiyi yankilamaz.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .errors import GecersizGirdi
 from .normalize import ascii_katla
@@ -51,6 +51,8 @@ _MEVZUAT_TURLU = re.compile(r"^([a-z_]{3,13})\s+(\d{1,9})$")  # tuzuk ve yonetme
 MEVZUAT_TUR_ONEKLERI = {"kanun": "KANUN", "khk": "KHK", "cbk": "CB_KARARNAME", "cb_kararname": "CB_KARARNAME",
                         "mulga": "MULGA", "mulga_khk": "MULGA_KHK", "mulga_cbk": "MULGA_CBK", "tuzuk": "TUZUK",
                         "yonetmelik": "YONETMELIK", "cb_yonetmelik": "CB_YONETMELIK"}
+MULGA_KARSILIGI = {"KANUN": "MULGA", "KHK": "MULGA_KHK", "CB_KARARNAME": "MULGA_CBK"}
+_MULGA_SOZU = re.compile(r"(?<![a-z0-9])mulga\s+")
 _MEVZUAT_ORNEK = ("Numara (orn. 6098), kisaltma ya da resmi ad (TMK, Turk Medeni Kanunu), turuyle numara (KHK 375, CBK 1, Kanun 269, Mulga 818) ya da mevzuat_ara sonucundaki id "
                   "(orn. mevzuat:102921) verin.")
 
@@ -91,7 +93,7 @@ def kanun_yazimi(s: str) -> tuple[str, str]:
 class MevzuatRef:
     tur: str  # "no" (mevzuat numarasi) | "ad" (sade_ad bicimli kanun adi); ikisi de katalogdan cozulur | "id" (kaynagin mevzuatId'si)
     deger: str
-    mevzuat_turu: str = ""  # "no" icin istege bagli kaynak tur kodu (KANUN, KHK, CB_KARARNAME); bos = kurulu tum kataloglar
+    mevzuat_turu: str = ""  # istege bagli kaynak tur kodu (KANUN, KHK, CB_KARARNAME, MULGA); bos = kurulu tum kataloglar
     sayi: str = ""  # "ad" icin yaninda yazilan numara: ikisi ayni kanunu gostermeli
 
 
@@ -109,11 +111,15 @@ def parse_mevzuat_ref(s: str | None) -> MevzuatRef:
         if ns.strip().lower() != MEVZUAT_NS or not KIMLIK_DESENI.match(deger.strip()):
             raise GecersizGirdi("mevzuat kimligi bicimi gecersiz. " + _MEVZUAT_ORNEK, "mevzuat")
         return MevzuatRef("id", deger.strip())
-    turlu = _MEVZUAT_TURLU.match(ascii_katla(t))
+    k = ascii_katla(t)
+    turlu = _MEVZUAT_TURLU.match(k)
     if turlu and turlu.group(1) in MEVZUAT_TUR_ONEKLERI:
         return MevzuatRef("no", turlu.group(2), MEVZUAT_TUR_ONEKLERI[turlu.group(1)])
     if _MEVZUAT_NO.match(t):
         return MevzuatRef("no", t)
+    if m := _MULGA_SOZU.search(k):  # "556 sayili mulga KHK", "Mulga KHK 556", "mulga Borclar Kanunu"
+        r = parse_mevzuat_ref(k[:m.start()] + k[m.end():])
+        return replace(r, mevzuat_turu=MULGA_KARSILIGI.get(r.mevzuat_turu or "KANUN", r.mevzuat_turu))
     ad, sayi = kanun_yazimi(t)
     if sayi and ad in _NUMARA_ADI:
         return MevzuatRef("no", sayi, _NUMARA_ADI[ad])

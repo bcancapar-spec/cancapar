@@ -91,9 +91,9 @@ uv pip install --python "$env:USERPROFILE\.venvs\hukuk-model\Scripts\python.exe"
 ```
 
 ## 6. Mevzuat listesi
-Resmi siteden 6 saniye arayla yaklaşık 50 istekle alınır:
+Resmi siteden 6 saniye arayla yaklaşık 60 istekle alınır. Son iki tür, yürürlükten kalkmış kanun ve KHK listesidir (818, 765, KHK 556 gibi):
 ```powershell
-& "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/mevzuat_katalog_kur.py --tur KANUN --tur KHK --tur CB_KARARNAME
+& "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/mevzuat_katalog_kur.py --tur KANUN --tur KHK --tur CB_KARARNAME --tur MULGA --tur MULGA_KHK
 ```
 
 Kararlarda en çok anılan kanunların metnini önceden almak isteğe bağlıdır (205 kanun, 10 saniye arayla en az 35 dakika). Alınmamış kanunun metni ilk gerektiğinde kendiliğinden gelir. Site durdurursa araç da durur; ertesi gün aynı komut kaldığı yerden sürer:
@@ -108,6 +108,12 @@ Claude'u kapatın, depo klasöründe yeni kodu alın ve 1. adımdaki kurulum kom
 ```powershell
 git pull
 ```
+0.2.0 ve öncesinin kurulum belgesi yürürlükten kalkmış kanunların listesini almıyordu. Bir kez çalıştırın (yaklaşık 10 istek):
+```powershell
+& "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" tools/mevzuat_katalog_kur.py --tur MULGA --tur MULGA_KHK
+```
+Madde dizini yeni sürümde ilk olay aramasında kendiliğinden yeniden kurulur.
+
 0.1 sürümünde metin deposu ve kök listesi yoktu; 3. adımın son iki komutunu çalıştırın. Başka dosyayı yeniden kurmak gerekmez.
 
 ## 8. Denetim

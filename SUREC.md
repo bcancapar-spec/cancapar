@@ -65,6 +65,12 @@ Her adım aynı sırayla yürüdü: önce ihtiyaç ve kural yazıldı, sonra tes
 - Bilgisayarın üç işlem birimi de denendi. İki model grafik biriminde çalışıyor; işlemcide çalışan parça en az iki çekirdeği boş bırakıyor; büyük model bellekte 5 GB boş yer yoksa açılmıyor.
 - Gerçek sunucuyla farklı hukuk dallarından olaylar denendi ve testlerin görmediği kusurlar çıktı: kanun kısaltması tanınmıyordu, Kat Mülkiyeti Kanunu'nun yayım tarihi resmi sayfadaki yazım hatası yüzünden okunmuyordu, aynı numarayı taşıyan iki kanundan yanlışının adı gösterilebiliyordu, metni yerelde olmayan kanun boş dönüyordu, resmi katalogda bulunmayan değişiklik kanunları asıl kanunun önüne geçebiliyordu. Hepsi düzeltildi.
 
+### 24 Aralık: temel kanunlar ve yürürlükten kalkmış kanunlar (0.2.1)
+- Listedeki 205 temel kanunun kalan metinleri 30 saniye arayla alındı (107 metin). Site uyarı vermedi.
+- İnen metinler denetlenince bir kusur çıktı. Yürürlükten kalkmış kanunların resmi belgesi önce maddelerin eski hallerini, sonra kanunun kendisini yazıyor; sistem ikisini karıştırıyordu. Eski Medeni Kanun'un (743) asıl metni ekler bölümü sanıldığı için maddeleri bulunamıyor ya da belirsiz dönüyordu; eski Sosyal Sigortalar Kanunu'nda (506) 53, eski İş Kanunu'nda (1475) 33 madde birden çok kez görünüyordu. Düzeltildi: üç kanunda da her madde bir kez görünüyor, eski hali ayrıca duruyor.
+- Avukatın dilekçede kullandığı yazımlar denendi. "818 sayılı Borçlar Kanunu" ve "765 sayılı TCK" belirsiz, "556 sayılı KHK" bulunamadı dönüyordu; artık metin geliyor ve yürürlükten kalktığı yazılıyor.
+- Kurulum belgesi yürürlükten kalkmış kanunların listesini almıyordu; komuta eklendi.
+
 ## 5. Kanıt nasıl çalışır
 
 Sohbetteki model bir kararı ya da maddeyi kullanmadan önce sınar. Kararda `ictihat_dogrula`, maddede `mevzuat_getir` (alıntı ve gerekirse olay tarihiyle) çağrılır. Cevaptaki `kanit` alanı avukata olduğu gibi gösterilebilir. Gerçek bir örnek:
@@ -91,6 +97,7 @@ Kanıtın sınırı da kanıtta yazılıdır: metnin varlığı gösterilir, kar
 |---|---|---|
 | Bozulan ya da uydurulan künye ve alıntılar (21 Aralık, 10 deneme) | Hiçbirine "doğru" denmedi | geçti |
 | 98 kanun metninde alıntı sınaması (23 Aralık) | 3.000 doğru alıntının hepsi bulundu; bozulan 3.000, sayısı değiştirilen 846 ve başka maddeye yazılan 2.922 alıntının hepsi yakalandı | geçti |
+| 212 kanun metninde alıntı sınaması (24 Aralık) | 6.241 doğru alıntının hepsi bulundu; bozulan 6.241, sayısı değiştirilen 1.640 ve başka maddeye yazılan 6.057 alıntının hepsi yakalandı | geçti |
 | Bilinen kanun değişikliklerinin tarihi (52 deneme) | 48'i beklendiği gibi. Kalan 4'ün ikisinde beklentinin kendisi yanlıştı, ikisinde sistem temkinli cevap verdi | |
 | Olay aramasında kaynak kararın ilk 10'a girmesi (48 olay, daire ve yıl verilmiş) | Küçük modelle 26, BİLGE ile 29 | geçti |
 | Olay araması, ilk yöntem (12 olay) | Kaynak karar 5 olayda ilk 10'da (şart 6) | **geçmedi**, yöntem değişti |
@@ -115,8 +122,8 @@ Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. 
 - **Bir günlük tarih kayması.** Doğru tarihe "hatalı", bir gün önceki yanlış tarihe "doğrulandı" deniyordu. Gerçek kararlarla yapılan ölçüm olmasa görülmeyecekti.
 - **Değişen maddeye "değişmedi" denmesi.** TBK m.344'ün 2019 değişikliği yalnız dipnotta yazıyordu ve gözden kaçıyordu. Şimdi dipnotlar ve kanun sonundaki yürürlük tabloları da okunuyor.
 - **Dipnot tek başına yanıltabiliyor.** TBK m.344'ün dipnotu "bu madde 8 yıl süreyle uygulanmaz" der; asıl hüküm yalnız tacirlerin ve tüzel kişilerin işyeri kiralarını kapsar ve kanunun sonunda yazılıdır. Kanıt artık ikisini birlikte gösteriyor.
-- **6 saniye her zaman yetmiyor.** 19 Aralık'ta uzun bir çekimin yaklaşık 50. isteğinde site 429 verdi.
-- **Her duruş siteden değildir.** 23 Aralık gecesi temel kanunların yerel kopyaları alınırken araç durdu; bu belgede önce "site 429 verdi" yazıyordu. Yanlıştı: site uyarı vermemişti, aynı anda arama yapılınca araç kendi bekleme sınırına takılmıştı.
+- **6 saniye her zaman yetmiyor.** 19 Aralık'ta uzun bir çekimin yaklaşık 50. isteğinde site 429 verdi. Toplu işlerde aralık bu yüzden uzatıldı.
+- **Her duruş siteden değildir.** 23 Aralık gecesi temel kanunlar alınırken araç durdu ve kayda "site 429 verdi" yazıldı. Yanlıştı: site uyarı vermemişti; aynı anda arama yapılınca araç kendi bekleme sınırına takılmıştı. Araç şimdi sırasını bekliyor ve duruşun kimden geldiğini ayrı yazıyor.
 - **Daha küçük model daha hızlı olmadı.** BİLGE'nin 4 bite indirilmesi belirgin bir kazanç vermedi; süreyi okunan metnin uzunluğu belirliyor.
 - **Yapay zeka çipi hız kazandırmadı.** Küçük model bu birimde parça başına 52, grafik biriminde 11-14 milisaniye sürdü. Kullanılmadı.
 - **Düşük öncelikle çalıştırmak bilgisayarı korumadı, aramayı kilitledi.** Dört denemenin üçü 38 saniyede bitmedi. Yerine boş çekirdek bırakmak seçildi.
@@ -127,16 +134,18 @@ Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. 
 ## 8. Bilinen eksikler
 
 - Arşiv 2026'nın bir bölümünü içermiyor; yeni kararlar yalnız resmi siteden, sınırlı sayıda gelir.
-- 205 temel kanunun yarısının metni yerelde hazır; ötekiler ilk gerektiğinde resmi siteden kendiliğinden alınır (bir aramada en çok iki kanun).
+- Listedeki 205 temel kanunun metni geliştirme bilgisayarında hazır (24 Aralık 2026), ama pakete konmadı. Yeni kurulumda her kanun ilk gerektiğinde resmi siteden kendiliğinden alınır (bir aramada en çok iki kanun).
 - Madde önerisi bulunan kararlara dayanır. Yeni çıkan kanunun maddesi, ona dayanan karar az olduğu için geride kalabilir.
 - Aranan karar bazı olaylarda aday listesine hiç girmiyor (daire verilmeyen 48 olayın 22'si). Sıralama ne kadar iyi olursa olsun bu kararlar bulunamaz.
 - Maddelerin eski metni çoğu değişiklikte resmi belgede yer almıyor. Bu durumda sistem eski metni uydurmaz, bulunamadığını yazar.
+- "Ek Geçici Madde" başlıklı maddeler tek tek getirilemiyor (en çok 5434 ve eski 506 sayılı Kanunda). Başka maddeye karıştırılmıyor, metin uyarı taşıyor.
+- Eski kanunla aynı numarayı bugün başka bir metin taşıyorsa önce o gelir; eski kanunun kaydı notta yazar. Örnek: 6570 bugün İstanbul Tahkim Merkezi Kanunu'dur, eski kira kanunu "Mülga 6570" yazılarak istenir.
 - Yönetmelik ve tebliğler kapsamda değildir.
 - Sistem yalnız Windows 11'de ve tek bilgisayarda denendi.
 
 ## 9. Sırada ne var
 
-Gerçek dosyalarda deneme, eksik kanun metinleri, 2026 kararlarının arşive eklenmesi ve ikinci bilgisayara kurulum. Toplu çekim resmi siteye yük bindirdiği için ayrıca karara bağlanacaktır.
+Gerçek dosyalarda deneme, 2026 kararlarının arşive eklenmesi ve ikinci bilgisayara kurulum. Toplu çekim resmi siteye yük bindirdiği için ayrıca karara bağlanacaktır.
 
 ## 10. Bu belgede olmayanlar
 

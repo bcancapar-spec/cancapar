@@ -21,7 +21,7 @@ from . import mevzuat_zaman as mz
 from .olay import BAGLAC, ONEK, katla
 from .store import Store
 
-SURUM = "2"  # ayristirici ya da bicim degisince artirilir; dizin kendiliginden yeniden kurulur
+SURUM = "3"  # ayristirici ya da bicim degisince artirilir; dizin kendiliginden yeniden kurulur
 BASLIK_AGIRLIGI = 3.0
 METIN_KOK_TAVANI = 4000  # cok uzun maddenin yalniz bas kismi dizine girer
 RRF_K, METIN_AGIRLIGI = 20, 0.5

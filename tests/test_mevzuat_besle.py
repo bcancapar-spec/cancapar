@@ -5,6 +5,7 @@ import dataclasses
 import httpx
 import pytest
 
+from hukuk_mcp.pacer import SharedPacer
 from hukuk_mcp.sources.bedesten import BedestenClient
 from hukuk_mcp.sources.mevzuat import MevzuatClient, MevzuatKaydi
 from tests.conftest import _nosleep
@@ -58,7 +59,54 @@ async def test_eskiyen_metin_istenirse_tazelenir(settings, kat):
 async def test_engelde_hemen_durur(settings, kat, kod):
     up = Up([200, kod])
     r = await besle(istemci(settings, up), kat, ["9901", "9902", "9903"], log=lambda *_: None)
-    assert r["durdu"] is True and r["alinan"] == 1 and up.cagri == 2 and r["sebep"]
+    assert r["durdu"] is True and r["alinan"] == 1 and up.cagri == 2 and ("429" in r["sebep"]) == (kod == 429)
+
+
+class Saat:
+    """Uyuyunca ilerleyen saat: beklemeler gercekten beklenmeden sayilir."""
+
+    def __init__(self):
+        self.t, self.uykular = 1000.0, []
+
+    def __call__(self):
+        return self.t
+
+    async def uyu(self, sn):
+        self.uykular.append(sn)
+        self.t += sn
+
+
+def _ortak(settings, up, saat):
+    """Aractaki istemci ile calisan sunucunun ayni hiz kaydini paylasmasi."""
+    sinir = SharedPacer(settings.pacer_path, interval_s=6.0, clock=saat, sleep=saat.uyu)
+    ayar = dataclasses.replace(settings, retries=0, rate_max_wait_s=12.0)
+    return MevzuatClient(BedestenClient(ayar, transport=httpx.MockTransport(up), bucket=sinir, sleep=saat.uyu)), sinir
+
+
+async def test_yerel_sira_beklenir_site_uyarisi_sayilmaz(settings, kat):
+    # 2026-12-23 02:17: ayni anda arama yapilinca sira 12 sn'yi asti; arac bunu "429" diye yazip durdu, oysa site uyari vermemisti.
+    up, saat = Up(), Saat()
+    ist, sinir = _ortak(settings, up, saat)
+    for _ in range(4):
+        sinir._reserve(None)  # calisan sunucunun istekleri sirayi 24 sn ileri aldi
+    r = await besle(ist, kat, ["9901", "9902"], log=lambda *_: None, bekle=saat.uyu)
+    assert (r["alinan"], r["durdu"], r["sebep"], up.cagri) == (2, False, "", 2)
+
+
+async def test_sitenin_uyarisi_baska_surecten_gelse_de_durdurur(settings, kat):
+    up, saat = Up(), Saat()
+    ist, sinir = _ortak(settings, up, saat)
+    sinir.penalize(60)
+    r = await besle(ist, kat, ["9901"], log=lambda *_: None, bekle=saat.uyu)
+    assert r["durdu"] and "429" in r["sebep"] and up.cagri == 0
+
+
+async def test_uzun_aralik_calisan_sunucuyu_kilitlemez(settings, kat):
+    # Aralik aracin kendi beklemesidir; ortak hiz kaydina 30 sn yazilsaydi avukatin aramasi 12 sn sinirina takilirdi.
+    up, saat = Up(), Saat()
+    ist, sinir = _ortak(settings, up, saat)
+    r = await besle(ist, kat, ["9901", "9902", "9903"], aralik_sn=30.0, log=lambda *_: None, bekle=saat.uyu)
+    assert r["alinan"] == 3 and saat.t - 1000.0 >= 60 and sinir.snapshot()["sonraki_istek_sn"] <= 6.0
 
 
 async def test_gecici_ariza_atlanir_ust_uste_ikincide_durur(settings, kat):

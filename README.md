@@ -4,7 +4,7 @@ Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MC
 
 **Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
 
-Sürüm 0.2.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
+Sürüm 0.2.1. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
 
 > Resmi bir kurumla bağlantısı yoktur ve hukuki tavsiye vermez. Bulunan karar **adaydır**; dilekçeye yalnız `ictihat_dogrula` ile teyit edilen ve sizin okuduğunuz karar girmelidir.
 
@@ -14,7 +14,7 @@ Sürüm 0.2.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararlar
 - **Teyit.** Künye (daire, esas, karar, tarih) ve alıntı resmi metinle karşılaştırılır. Belirsiz durumda "doğru" demez; `BELIRSIZ` ya da `KISMI` döner.
 - **Kanıt.** Sohbetteki model bir kararı ya da kanun maddesini kullanmadan önce resmi metne karşı sınar ve sonucu avukata kanıtıyla sunar: resmi sayfa, metnin alındığı zaman, resmi metinden ilgili bölüm, belgenin parmak izi (SHA-256).
 - **Yeni kararlar.** Arşivde olmayan yeni kararlar aynı aramada resmi siteden de aranır. Arşivin sonucu hazırsa cevap beklemez; yeni kararların kalanı arka planda okunur ve arama tekrarlanınca gelir.
-- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir. Kanun numarasıyla, adıyla ya da kısaltmasıyla istenir ("6098", "Türk Medeni Kanunu", "TMK"). Maddeden yapılan alıntı sınanır; olay tarihi verilirse maddenin o gün aynı olup olmadığı söylenir.
+- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir. Kanun numarasıyla, adıyla ya da kısaltmasıyla istenir ("6098", "Türk Medeni Kanunu", "TMK"). Yürürlükten kalkmış kanunlar da atıftaki yazımıyla bulunur ("818 sayılı Borçlar Kanunu", "765 sayılı TCK", "556 sayılı KHK") ve yürürlükte olmadıkları cevapta yazılır. Maddeden yapılan alıntı sınanır; olay tarihi verilirse maddenin o gün aynı olup olmadığı söylenir.
 - **Resmi bağlantı.** Bedesten kimliği taşıyan her kararın yanında `mevzuat.adalet.gov.tr` adresi bulunur.
 
 ## Nasıl çalışır
@@ -80,7 +80,7 @@ Süreler Intel Core Ultra 7 255H işlemcili, 32 GB bellekli bir dizüstünde, ba
 
 Bir avukat 8 olayda ilk 3 kararı puanladı: 24 kararın 11'i doğrudan emsal, 9'u kısmen ilgili, 4'ü ilgisizdi. Örnek küçüktür; başka olaylarda sonuç farklı olabilir.
 
-Mevzuat alıntı sınaması 98 kanun metninde ölçüldü (`tools/teyit_olc.py`): 3.000 doğru alıntının tamamı bulundu; bozulan 3.000, sayısı değiştirilen 846 ve başka maddeye yazılan 2.922 alıntının tamamı reddedildi.
+Mevzuat alıntı sınaması 212 kanun metninde ölçüldü (`tools/teyit_olc.py`, 24 Aralık 2026): 6.241 doğru alıntının tamamı bulundu; bozulan 6.241, sayısı değiştirilen 1.640 ve başka maddeye yazılan 6.057 alıntının tamamı reddedildi.
 
 Önceden yazılan bazı şartlar geçilemedi. Ayrıntı `docs/olay-olcum-1.json`, `docs/olay-olcum-3.json` ve `docs/bedesten-ilgi-1.json`, hız ve aday seçimi ölçümleri `docs/olay-olcum-4.json` ve `docs/olay-secim-3.json` dosyalarındadır.
 
@@ -88,6 +88,7 @@ Mevzuat alıntı sınaması 98 kanun metninde ölçüldü (`tools/teyit_olc.py`)
 - Arşivde Danıştay kararları Mart 2025'e, Yargıtay kararları Ocak 2026'ya, istinaf ve ilk derece kararları Mayıs 2026'ya kadardır. Sonrası yalnız resmi siteden, sınırlı sayıda gelir.
 - Mevzuatta bugünkü metin vardır. Maddenin olay tarihinden sonra değiştiği söylenir, ama eski metin yalnız resmi belgede yazılıysa gösterilir; yazılı değilse uydurulmaz.
 - Önerilen madde de adaydır: bulunan kararlar olaya uymuyorsa maddeler de uymaz. Yeni çıkan kanunların maddeleri, onlara dayanan karar az olduğu için geride kalabilir.
+- "Ek Geçici Madde" başlıklı maddeler (en çok 5434 ve eski 506 sayılı Kanunda) tek tek getirilemez. Başka maddeye karıştırılmaz; metin uyarı taşır.
 - Yönetmelik ve tebliğ yoktur.
 - "Karar bulunamadı" kararın olmadığını göstermez.
 - Testler yalnız Windows ve Python 3.14 ile çalıştırıldı.

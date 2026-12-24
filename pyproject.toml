@@ -1,6 +1,6 @@
 [project]
 name = "hukuk-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "Yerel calisan, onbellekli ve teyit defterli Turk hukuku MCP sunucusu"
 readme = "README.md"
 authors = [{name = "Bayram Can Çapar"}]

@@ -689,6 +689,93 @@ def test_mulga_belgede_eski_metinler_ayri_bolgedir():
     assert madde_bul(b, etiket_coz("2"), bolge="eski_metin")[0] == "belirsiz"
 
 
+# canli 743 (eski Medeni Kanun, 2026-12-24): on bolumdeki "Islenemeyen hukumlerde yeralan" sozu kanunun 971 maddesini ayirmisti
+MULGA_TAM_METINLI = """TÜRK KANUNU MEDENİSİNİN YÜRÜRLÜKTEN KALDIRILMIŞ HÜKÜMLERİ
+Kanun Numarası : 743
+1 – 15/6/1938 tarih ve 3453 sayılı Kanun ile yürürlükten kaldırılmış veya değiştirilmiş olan hükümlerin metinleri. (Madde numaraları: 88)
+Madde 88– (17/2/1926 tarih ve 743 sayılı Kanunun hükmüdür.)
+Erkek onsekiz yaşını ikmal etmedikçe evlenemez.
+2 – 13/2/1973 tarih ve 1659 sayılı Kanun ile yürürlükten kaldırılmış veya değiştirilmiş olan hükümlerin metinleri. (Madde numaraları: 453)
+Madde 453 fıkra üç – (13/7/1967 tarih ve 903 sayılı Kanunun hükmüdür.)
+Mahfuz hisseli mirasçılar tenkis davası açamazlar.
+Madde 54 bent (I) alt bent (b) – (17/2/1926 tarih ve 743 sayılı Kanunun hükmüdür.)
+Bendin eski metni.
+3 – 16/4/1986 tarih ve 3276 sayılı Kanun ile yürürlükten kaldırılmış veya değiştirilmiş olan hükümlerin metinleri. (Madde numaraları: Geçici Madde)
+(İşlenemeyen hükümlerde yeralan) Geçici Madde – (16/6/1983 tarih ve 2846 sayılı Kanunun hükmüdür.)
+Birlikte evlat edinmiş olanlar bir yıl içinde başvurur.
+4 – 22/11/2001 tarih ve 4721 sayılı Kanun ile yürürlükten kaldırılan 743 sayılı “Türk Kanunu Medenisi”nin tam metni
+TÜRK KANUNU MEDENİSİ (1)
+Kanun Numarası : 743
+Madde 1 – Kanun, temas ettiği bütün meselelerde mer'idir.
+Madde 88 – (Değişik: 15/6/1938 - 3453/1 md.) Erkek onyedi yaşını ikmal etmedikçe evlenemez.
+Madde 453 – Mahfuz hisseler şunlardır.
+743 SAYILI KANUNA İŞLENEMEYEN HÜKÜMLER
+Geçici Madde 1 – Geçiş hükmü."""
+
+
+def test_tam_metni_satirindan_sonrasi_kanunun_kendisidir():
+    b = maddelere_bol(MULGA_TAM_METINLI)
+    assert [(m.bolge, m.etiket.tur, m.etiket.sayi) for m in b.maddeler] == [
+        ("eski_metin", "ana", 88), ("eski_metin", "ana", 453), ("eski_metin", "ana", 54), ("ana", "ana", 1), ("ana", "ana", 88), ("ana", "ana", 453),
+        ("islenemeyen", "gecici", 1)]
+    durum, m, _ = madde_bul(b, etiket_coz("88"))
+    assert durum == "bulundu" and "onyedi" in m.metin
+    eski = madde_bul(b, etiket_coz("453"), bolge="eski_metin")[1]
+    assert eski.metin.startswith("Madde 453 fıkra üç") and "tenkis" in eski.metin and "sayılı Kanun ile" not in eski.metin
+    assert not any("Birlikte evlat" in m.metin for m in b.maddeler) and any("satir" in u for u in b.uyarilar)
+
+
+# canli 506 ve 1475 (2026-12-24): "tam metni" satiri yok; kanunun kendisi son listedir ve maddeleri de "hukmudur" notu tasir
+MULGA_SON_LISTELI = """SOSYAL SİGORTALAR KANUNUNUN YÜRÜRLÜKTEN KALDIRILMIŞ HÜKÜMLERİ
+1 – 23/2/1965 tarihli ve 537 sayılı Kanun ile yürürlükten kaldırılmış veya değiştirilmiş olan hükümlerin metinleri. (Madde numarası: 2, 26)
+Madde 2 – (17/7/1964 tarihli ve 506 sayılı Kanunun hükmüdür.)
+İkinci maddenin ilk metni.
+Madde 26 – (17/7/1964 tarihli ve 506 sayılı Kanunun hükmüdür.)
+Rücu maddesinin ilk metni.
+2- 17/4/2008 tarihli ve 5754 sayılı Kanunla yürürlükten kaldırılmış veya değiştirilmiş olan hükümlerin metinleri.(Madde Numaraları: 1-26)
+BÖLÜM - I
+Genel Hükümler
+Kanunun amacı:
+Madde 1 – (17/7/1964 tarihli ve 506 sayılı Kanunun hükmüdür.)
+Bu kanun sosyal sigorta yardımlarını sağlar.
+Madde 2 – (11/5/1976 tarihli ve 1992 sayılı Kanunun hükmüdür.)
+İkinci maddenin son metni.
+Madde 3 – (17/7/1964 tarihli ve 506 sayılı Kanunun hükmüdür.)
+Üçüncü madde.
+Madde 26 – (24/10/1983 tarihli ve 2934 sayılı Kanunun hükmüdür.)
+Rücu maddesinin son metni."""
+
+
+def test_tam_metin_satiri_yoksa_son_liste_kanunun_kendisidir():
+    b = maddelere_bol(MULGA_SON_LISTELI)
+    assert [(m.bolge, m.etiket.sayi) for m in b.maddeler] == [
+        ("eski_metin", 2), ("eski_metin", 26), ("ana", 1), ("ana", 2), ("ana", 3), ("ana", 26)]
+    durum, m, _ = madde_bul(b, etiket_coz("26"))
+    assert durum == "bulundu" and "son metni" in m.metin and madde_bul(b, etiket_coz("1"))[1].baslik == "Kanunun amacı:"
+
+
+def test_son_liste_bastan_baslamiyorsa_ayrim_yapilmaz():
+    # Son liste kanunun tamami degil, birkac maddenin eski halidir: hangisinin son metin oldugu soylenemez.
+    b = maddelere_bol(MULGA_SON_LISTELI.split("Madde 1 –")[0] + "Madde 26 – (24/10/1983 tarihli ve 2934 sayılı Kanunun hükmüdür.)\nMetin.")
+    assert {m.bolge for m in b.maddeler} == {"ana"} and madde_bul(b, etiket_coz("26"))[0] == "belirsiz"
+
+
+def test_yururlukteki_kanunda_liste_gibi_yazilan_fikra_bolge_degistirmez():
+    b = maddelere_bol("AD\nMadde 1 – Kaldırılanlar:\n1 – 4/1/1961 tarih ve 209 sayılı Kanunun bu Kanuna aykırı hükümleri,\n"
+                      "2 – 5/1/1961 tarih ve 210 sayılı Kanunun tam metni\nyürürlükten kaldırılmıştır.\nMadde 2 – İki.\nMadde 3 – Üç.")
+    assert [(m.bolge, m.etiket.sayi) for m in b.maddeler] == [("ana", 1), ("ana", 2), ("ana", 3)]
+    assert "aykırı hükümleri" in b.maddeler[0].metin and "yürürlükten kaldırılmıştır." in b.maddeler[0].metin
+
+
+def test_muvakkat_madde_gecici_maddedir():
+    # canli 6235, 6245, 6570, 6802: eski kanunlarda gecici maddenin adi "Muvakkat Madde"
+    b = maddelere_bol("AD\nMadde 1 – Bir.\nMuvakkat Madde 1 – Eski usul bir yıl sürer.")
+    assert not b.uyarilar
+    for soru in ("geçici 1", "Muvakkat Madde 1"):
+        durum, m, _ = madde_bul(b, etiket_coz(soru))
+        assert durum == "bulundu" and m.metin.startswith("Muvakkat Madde 1")
+
+
 def test_kanunun_ici_hukmudur_notu_tasisa_da_ana_metin_kalir():
     b = maddelere_bol("AD\nMadde 1 – Bir.\nMadde 2 – (1/3/1926 tarih ve 765 sayılı Kanunun hükmüdür.) İki.\nMadde 3 – Üç.")
     assert {m.bolge for m in b.maddeler} == {"ana"}

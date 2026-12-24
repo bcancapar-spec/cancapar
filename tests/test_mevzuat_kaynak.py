@@ -96,6 +96,9 @@ def test_mevzuat_referansi(girdi, beklenen):
     # 2026-12-23: mulga, tuzuk ve yonetmelik kataloglari kuruldu; tuzuk numaralari 8 hanelidir (20135150)
     ("Mülga 818", "MULGA", "818"), ("mulga_khk 556", "MULGA_KHK", "556"), ("Tüzük 20135150", "TUZUK", "20135150"),
     ("YONETMELIK 5", "YONETMELIK", "5"), ("cb_yonetmelik 2646", "CB_YONETMELIK", "2646"),
+    # 2026-12-24: dilekcede "mulga" sozu turun ya da numaranin yaninda yazilir
+    ("Mülga KHK 556", "MULGA_KHK", "556"), ("556 sayılı mülga KHK", "MULGA_KHK", "556"), ("mülga 556 sayılı KHK", "MULGA_KHK", "556"),
+    ("mülga 556 sayılı Kanun Hükmünde Kararname", "MULGA_KHK", "556"), ("818 sayılı mülga Kanun", "MULGA", "818"), ("Mülga Kanun 818", "MULGA", "818"),
 ])
 def test_mevzuat_referansi_tur_oneki(girdi, tur, no):
     r = parse_mevzuat_ref(girdi)

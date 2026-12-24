@@ -46,7 +46,7 @@ from .normalize import (
     parse_no,
 )
 from .envelope import UYARI_KODLARI, hata
-from .ids import KISALTMALAR, MevzuatRef, kanun_yazimi, parse_karar_id, parse_mevzuat_ref, sade_ad
+from .ids import KISALTMALAR, MULGA_KARSILIGI, MevzuatRef, kanun_yazimi, parse_karar_id, parse_mevzuat_ref, sade_ad
 from . import kanit as kn
 from . import madde_atif
 from . import madde_dizini as md
@@ -1455,9 +1455,14 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
     def _kanun_adindan(ref: MevzuatRef) -> tuple[str | None, dict | None, list[dict]]:
         """Ad katalogdaki resmi adla tam eslesir ve tek yururlukteki kaydi gosterirse o kayit; yoksa adaylar (secim avukatin)."""
         bulunan = [k for k in store.mevzuat_katalog_ara(ref.deger, "", 100) if k["tur"] in (*_ANA_TURLER, "MULGA", "MULGA_KHK")]
+        if ref.mevzuat_turu:  # "mulga Borclar Kanunu"
+            bulunan = [k for k in bulunan if k["tur"].startswith("MULGA")]
         if ref.sayi:
             if not (bulunan := [k for k in bulunan if k["mevzuat_no"] == ref.sayi]):
                 raise GecersizGirdi("Yazilan numara ile ad ayni mevzuati gostermiyor; numarayi ya da adi tek basina verin.", "mevzuat")
+            ana = [k for k in bulunan if k["tur"] in _ANA_TURLER] or bulunan
+            if len(ana) == 1:  # "818 sayili Borclar Kanunu": numara ve ad ayni tek kaydi gosteriyor
+                return ana[0]["mevzuat_id"], ana[0], [k for k in bulunan if k is not ana[0]]
         tam = [k for k in bulunan if sade_ad(k["ad"]) == ref.deger]
         ana = [k for k in tam if k["tur"] in _ANA_TURLER] or tam
         if len(ana) == 1:
@@ -1480,6 +1485,11 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
         if ref.tur == "ad":
             return _kanun_adindan(ref)
         adaylar = store.mevzuat_no_bul(ref.deger, ref.mevzuat_turu)
+        if not adaylar and ref.mevzuat_turu in MULGA_KARSILIGI:  # "556 sayili KHK": yururlukteki KHK listesinde yok, ayni turun mulga listesinde var
+            adaylar = store.mevzuat_no_bul(ref.deger, MULGA_KARSILIGI[ref.mevzuat_turu])
+        if not adaylar and ref.mevzuat_turu == "MULGA":  # "Mulga 556": turu yazilmadi, kanun degil; secim avukatin
+            if baska := [a for t in ("MULGA_KHK", "MULGA_CBK") for a in store.mevzuat_no_bul(ref.deger, t)]:
+                return None, None, baska
         if not ref.mevzuat_turu and (ana_turler := [a for a in adaylar if a["tur"] in _ANA_TURLER]):
             if len(ana_turler) == 1:
                 return ana_turler[0]["mevzuat_id"], ana_turler[0], [a for a in adaylar if a is not ana_turler[0]]

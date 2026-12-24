@@ -8,6 +8,7 @@ Kullanim (CANLI AG: kullanicinin acik onayiyla, CLAUDE.md kural 1). Once katalog
 
 Kaldigi yerden surer. 429, 403 ya da dogrulama sayfasi gelirse hemen durulur ve yeniden denenmez; gecici arizada o mevzuat
 atlanir, ust uste ikinci arizada durulur. Belge hic silinmez; degismisse yeni surum olarak eklenir.
+Calisan sunucuyla ayni hiz kaydini kullanir: avukatin aramasi surerken sirasini bekler, onu yavaslatmaz.
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ from hukuk_mcp.sources.mevzuat import MevzuatClient
 from hukuk_mcp.store import Store
 
 VARSAYILAN_ARALIK_SN = 10.0
+YEREL_DENEME = 40  # ortak hiz sirasi dolu oldugunda en cok bu kadar kez beklenir
 CEKIRDEK_LISTE = pathlib.Path(__file__).resolve().parent.parent / "docs" / "cekirdek-mevzuat.txt"
 _ANA = ("KANUN", "KHK", "CB_KARARNAME")
 
@@ -57,9 +59,22 @@ def sirala(store: Store, referanslar: list[str]) -> tuple[list[dict], list[str]]
     return hedef, yok
 
 
-async def besle(client: MevzuatClient, store: Store, referanslar: list[str], *, yenile_gun: int | None = None, log=print) -> dict:
+async def _belge(client: MevzuatClient, mid: str, bekle):
+    """Kendi hiz siramiz doluysa bekler; kaynagin uyarisi (429, engel) oldugu gibi cikar."""
+    for _ in range(YEREL_DENEME):
+        try:
+            return await client.belge(mid)
+        except RateLimited as e:
+            if e.source != "yerel":
+                raise
+            await bekle(e.retry_after)
+    return await client.belge(mid)
+
+
+async def besle(client: MevzuatClient, store: Store, referanslar: list[str], *, yenile_gun: int | None = None, aralik_sn: float = 0.0,
+                log=print, bekle=asyncio.sleep) -> dict:
     hedef, yok = sirala(store, referanslar)
-    alinan = vardi = ariza = ust_uste = 0
+    alinan = vardi = ariza = ust_uste = istenen = 0
     durdu, sebep = False, ""
     esik = datetime.now(timezone.utc) - timedelta(days=yenile_gun) if yenile_gun is not None else None
     for i, k in enumerate(hedef, 1):
@@ -68,11 +83,15 @@ async def besle(client: MevzuatClient, store: Store, referanslar: list[str], *, 
         if son and (esik is None or datetime.fromisoformat(son["son_gozlem"]) > esik):
             vardi += 1
             continue
+        if istenen:
+            await bekle(aralik_sn)
+        istenen += 1
         try:
-            raw = await client.belge(mid)
+            raw = await _belge(client, mid, bekle)
             _, kodlama = mm.html_metne(raw.content)
         except (RateLimited, HardStop) as e:
-            durdu, sebep = True, ("429 hiz siniri" if isinstance(e, RateLimited) else "sert durus") + ": durduruldu, yeniden denenmedi"
+            neden = "sert durus" if isinstance(e, HardStop) else "yerel hiz sirasi bosalmadi" if e.source == "yerel" else "site 429 verdi"
+            durdu, sebep = True, neden + ": durduruldu, yeniden denenmedi"
             break
         except (UpstreamError, ValueError) as e:
             ariza, ust_uste = ariza + 1, ust_uste + 1
@@ -94,17 +113,17 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mevzuat", nargs="*", help="numaralar; verilmezse cekirdek liste")
     ap.add_argument("--liste", type=pathlib.Path, default=CEKIRDEK_LISTE)
-    ap.add_argument("--aralik", type=float, default=VARSAYILAN_ARALIK_SN)
+    ap.add_argument("--aralik", type=float, default=VARSAYILAN_ARALIK_SN, help="iki istek arasinda beklenen saniye (en az 6)")
     ap.add_argument("--yenile-gun", type=int, default=None)
     a = ap.parse_args(argv)
     ayar = Settings.from_env()
-    ayar = dataclasses.replace(ayar, rate_refill_s=max(a.aralik, 6.0), rate_capacity=1, retries=0)
+    ayar = dataclasses.replace(ayar, rate_refill_s=max(ayar.rate_refill_s, 6.0), rate_capacity=1, retries=0)
     store = Store(ayar.db_path)
 
     async def calis() -> dict:
         client = MevzuatClient(BedestenClient(ayar))
         try:
-            return await besle(client, store, a.mevzuat or liste_oku(a.liste), yenile_gun=a.yenile_gun,
+            return await besle(client, store, a.mevzuat or liste_oku(a.liste), yenile_gun=a.yenile_gun, aralik_sn=max(a.aralik, 6.0),
                                log=lambda s: print(s, flush=True))
         finally:
             await client.aclose()
