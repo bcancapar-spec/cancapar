@@ -439,3 +439,59 @@ def test_komut_ciktisi_programa_aktarilinca_turkce_bozulmaz(tmp_path):
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")} | {"HUKUK_MCP_HOME": str(tmp_path), "USERPROFILE": str(tmp_path)}
     r = subprocess.run([sys.executable, "-m", "hukuk_mcp.arsiv_kur", "--durum"], env=env, capture_output=True, timeout=60)
     assert r.returncode == 0 and r.stdout.decode("utf-8").startswith("Karar arşivi bu bilgisayarda kurulu değil")
+
+
+# ------------------------------------------------------------------ buyuk siralama modeli (BILGE)
+@pytest.fixture
+def modeller(tmp_path, monkeypatch):
+    from hukuk_mcp import gomme
+    monkeypatch.setattr(gomme, "MODELLER", tmp_path / "modeller")
+    monkeypatch.delenv("HUKUK_BILGE_MODEL_DIR", raising=False)
+    monkeypatch.setattr(gomme, "grafik_birimi_var", lambda: True)
+    return tmp_path / "modeller"
+
+
+def _bilge_adimi(ayar):
+    a = ak.adimlari(ayar)[-1]
+    assert a.ad == "bilge"
+    return a
+
+
+def test_buyuk_model_grafik_birimi_yoksa_inmez(ayar, modeller, monkeypatch):
+    from hukuk_mcp import gomme
+    assert not _bilge_adimi(ayar).hazir()
+    monkeypatch.setattr(gomme, "grafik_birimi_var", lambda: False)
+    assert _bilge_adimi(ayar).hazir()  # islemcide arama basina dakikalar surer: indirmenin yarari yok
+
+
+def test_grafik_birimi_sorusu_openvino_yoksa_hayirdir(monkeypatch):
+    from hukuk_mcp import gomme
+
+    def yok():
+        raise ImportError("openvino")
+    monkeypatch.setattr(gomme, "openvino_ac", yok)
+    assert gomme.grafik_birimi_var() is False
+
+
+def test_buyuk_model_lisansiyla_birlikte_yerine_konur(ayar, modeller, monkeypatch):
+    import hashlib
+    from hukuk_mcp import gomme
+    icerik = {ad: ad.encode() for ad in ("int8.xml", "int8.bin", "tokenizer.json", "LICENSE", "NOTICE", "TRADEMARK.md")}
+    icerik["donusum.json"] = json.dumps({"surum": gomme.BILGE_1B.surum, "dosyalar": {
+        ad: hashlib.sha256(icerik[ad]).hexdigest() for ad in ("int8.xml", "int8.bin", "tokenizer.json")}}).encode()
+
+    def indir(manifest, hedef, log, **_):
+        assert {f["path"] for f in manifest["dosyalar"]} == set(icerik)
+        hedef.mkdir(parents=True)
+        for ad, b in icerik.items():
+            (hedef / ad).write_bytes(b)
+    monkeypatch.setattr(ak, "dosyalari_indir", indir)
+    a = _bilge_adimi(ayar)
+    a.yap(lambda m: None)
+    assert a.hazir()
+    dizin = gomme.bilge_dizini_bul()
+    assert {p.name for p in dizin.iterdir()} == set(icerik) and [p.name for p in modeller.iterdir()] == [dizin.name]
+
+
+def test_buyuk_modelin_lisansi_kurmadan_once_soylenir():
+    assert "https://bilge.gov.tr/license" in ak.TANITIM and "Bilge ile geliştirilmiştir" in ak.TANITIM

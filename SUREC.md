@@ -78,6 +78,12 @@ Her adım aynı sırayla yürüdü: önce ihtiyaç ve kural yazıldı, sonra tes
 - **Kesinti denemesi:** kurulum süreci indirmenin ortasında zorla kapatıldı. Program yeniden açılınca biten adımları atladı ve dosyayı kaldığı bayttan sürdürdü. Yayından önce yapılan ayrı bir kod incelemesi sekiz eksik daha buldu (internet kesilince kendiliğinden sürmeme, içeriği bozuk kalan dosyada takılma, yarım dosya yüzünden yanlış "disk dolu" uyarısı gibi); hepsi testiyle birlikte giderildi.
 - **Süre:** geliştirme bilgisayarında (16 çekirdek, 32 GB bellek) indirmeden sonraki hazırlık 25 dakika sürdü. Kanun metinleri resmi siteden 10 saniye arayla alınır; 209 metin yaklaşık 35 dakika eder.
 
+### 25 Aralık: tek bağlantıyla aynı sistem (0.4.0)
+- **İstek:** tek bağlantıdan giren herkes geliştiricinin kullandığı sistemin aynısını kurabilsin.
+- **Eksik olan:** ikinci sıralama modeli (BİLGE) elle ve ayrı bir ortamda çevrilerek kuruluyordu. TÜBİTAK'ın lisansı çevrilmiş halin dağıtımına izin verdiği için dosyalar lisans metniyle birlikte [`Cancapar/cancapar`](https://huggingface.co/Cancapar/cancapar) deposuna kondu ve kurulumun sekizinci adımı oldu.
+- **Donanım farkı:** BİLGE yalnız Intel grafik biriminde çalışır; olmayan bilgisayara inmez. Katkısı 48 olaylık ölçümde 26'dan 29'a çıkmasıdır; onsuz da arama çalışır.
+- **Örnek soru:** doğal dille yazılmış bir olay (üst kattan su sızması) sayfaların başına, uzantı tanıtımına ve sunucunun hazır sorusuna (`ornek_olay`) kondu. Üç deneme anlatımından en isabetli sonucu veren seçildi.
+
 ## 5. Kanıt nasıl çalışır
 
 Sohbetteki model bir kararı ya da maddeyi kullanmadan önce sınar. Kararda `ictihat_dogrula`, maddede `mevzuat_getir` (alıntı ve gerekirse olay tarihiyle) çağrılır. Cevaptaki `kanit` alanı avukata olduğu gibi gösterilebilir. Gerçek bir örnek:

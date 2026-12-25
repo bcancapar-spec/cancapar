@@ -461,6 +461,12 @@ def _ref_norm(ref: str) -> str:
         return r  # kunyeden dogrulama kayitlari 'daire|esas|karar' ref'i tasir
 
 
+# Dogal dille yazilmis ornek; ayni metin belgelerde ve uzanti tanitiminda durur (tests/test_hukukcular_icin.py).
+ORNEK_SORU = (
+    'Müvekkilimin üst katındaki dairenin banyosundan iki yıldır su sızıyor, tavanı ve parkeleri çürüdü. Üst kat maliki "tesisat eski, bina ortak giderinden yapılsın" diyor, tamir ettirmiyor. '
+    "Hem sızıntının giderilmesini hem zararını istiyoruz. Hangi maddelere dayanabiliriz? Benzer Yargıtay kararlarını bul, kullanacaklarımızı teyit et, bağlantılarını da ver.")
+
+
 def create_server(settings: Settings | None = None, *, store: Store | None = None, client: BedestenClient | None = None,
                   kodlayici: Callable[[], Any] | None = None, yeniden: Callable[[], Any] | None = None) -> FastMCP:
     settings = settings or Settings.from_env()
@@ -1843,7 +1849,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
         }
 
     @mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True}, description=(
-        "Sunucu ve arsiv durumu. canli=true resmi siteyi dener. arsiv_kur=true: kullanici isteyince karar arsivini kurar (5,5 GB iner)."))
+        "Sunucu ve arsiv durumu. canli=true resmi siteyi dener. arsiv_kur=true: kullanici isteyince karar arsivini kurar (yaklasik 7 GB iner)."))
     async def kaynak_durumu(canli: bool = False, arsiv_kur: bool = False) -> dict:
         try:
             _arsivi_yokla()
@@ -1865,6 +1871,10 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             return out
         except Exception as e:  # noqa: BLE001
             return _err(e)
+
+    @mcp.prompt(title="Örnek soru: üst kattan su sızıyor", description="Olay nasıl anlatılır: hazır örnek. Kendi olayınıza göre değiştirin.")
+    def ornek_olay() -> str:
+        return ORNEK_SORU
 
     mcp._hukuk = {"store": store, "client": client, "settings": settings}  # test/teshis
     return mcp

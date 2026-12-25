@@ -12,7 +12,7 @@ Python ve program (Git gerekmez):
 $env:UV_PYTHON_INSTALL_DIR="$env:USERPROFILE\.hukuk-mcp\python"; uv venv --managed-python --python 3.13 "$env:USERPROFILE\.venvs\hukuk-mcp"
 ```
 ```powershell
-uv pip install --python "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" "hukuk-mcp[veriseti,gomme,grafik] @ https://github.com/bcancapar-spec/cancapar/archive/refs/tags/v0.3.0.zip"
+uv pip install --python "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" "hukuk-mcp[veriseti,gomme,grafik] @ https://github.com/bcancapar-spec/cancapar/archive/refs/tags/v0.4.0.zip"
 ```
 Claude Code'a tanıtma:
 ```powershell
@@ -63,12 +63,14 @@ Sohbette "karar arşivini kur" demekle aynı işi görür; ilerlemeyi ekrana yaz
 ```powershell
 & "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" -m hukuk_mcp.arsiv_kur
 ```
-Yedi adımı vardır: arşiv indirilir (5,5 GB) ve her dosya özetiyle doğrulanır; künye dizini, kelime dizini, karar metinleri ve hızlı arama listesi kurulur; küçük model iner (0,5 GB); en çok anılan 205 kanunun metni resmi siteden 10 saniye arayla alınır. Biten arşiv yaklaşık 25 GB yer tutar. Olaydan arama altıncı adım bitince açılır.
+Sekiz adımı vardır: arşiv indirilir (5,5 GB) ve her dosya özetiyle doğrulanır; künye dizini, kelime dizini, karar metinleri ve hızlı arama listesi kurulur; küçük model iner (0,5 GB); en çok anılan 205 kanunun metni resmi siteden 10 saniye arayla alınır. Bilgisayarda Intel grafik birimi varsa son adımda BİLGE'nin çevrilmiş hali iner (1,3 GB). Biten arşiv yaklaşık 26 GB yer tutar. Olaydan arama altıncı adım bitince açılır.
 
 Arşivi başka bir klasörde tutmak için `HUKUK_VERISETI_DIR` ortam değişkenini hem bu komuta hem Claude'daki sunucu tanımına verin. Dizinler ve veriler `HUKUK_MCP_HOME` klasöründedir (varsayılan `%USERPROFILE%\.hukuk-mcp`).
 
-## 4. BİLGE (isteğe bağlı; Intel grafik birimi ve 5 GB boş bellek ister)
-Önce [model sayfasında](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) koşulları kendi hesabınızla kabul edin, sonra giriş yapıp indirin (2,5 GB):
+## 4. BİLGE
+İkinci sıralama modelidir; Intel grafik birimi ve arama sırasında 5 GB boş bellek ister. 3. bölümdeki kurulum, 8 bite çevrilmiş halini [`Cancapar/cancapar`](https://huggingface.co/Cancapar/cancapar) deposundan indirir. Kuran, [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
+
+Hazır dosya yerine modeli kendiniz çevirmek isterseniz önce [model sayfasında](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) koşulları kendi hesabınızla kabul edin, sonra giriş yapıp indirin (2,5 GB):
 ```powershell
 uvx --from huggingface_hub hf auth login
 ```
@@ -98,7 +100,7 @@ Claude'u kapatın, depo klasöründe yeni kodu alın ve 1. bölümdeki `uv pip i
 ```powershell
 git pull
 ```
-Kurulu arşiv olduğu gibi kullanılır. Eksik parça varsa 3. bölümdeki komut yalnız onu tamamlar. 0.2 sürümlerinin kurulum belgesi, arşiv kararlarını resmi siteye bağlayan karşılaştırma kaydını anmıyordu; 0.3.0 bu kaydı ilk açılışta kendisi yerleştirir.
+Kurulu arşiv olduğu gibi kullanılır. Eksik parça varsa 3. bölümdeki komut (ya da sohbete yeniden "karar arşivini kur" yazmak) yalnız onu tamamlar; 0.3.0'dan geçenlerde bu, BİLGE'dir. 0.2 sürümlerinin kurulum belgesi, arşiv kararlarını resmi siteye bağlayan karşılaştırma kaydını anmıyordu; 0.3.0 bu kaydı ilk açılışta kendisi yerleştirir.
 
 ## 7. Denetim
 Claude'a "kaynak durumunu göster" deyin. `kaynak_durumu` hangi parçanın açık, hangisinin neden kapalı olduğunu söyler. Sonra olayı anlatın: "Müvekkilim ... Bu olaya yakın Yargıtay kararlarını bul ve kullanacağımız kararları teyit et."

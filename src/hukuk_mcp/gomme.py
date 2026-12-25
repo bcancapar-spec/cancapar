@@ -49,7 +49,8 @@ E5_SMALL = ModelBilgisi(
     sorgu_oneki="query: ", belge_oneki="passage: ")
 
 # Kullanici onayi 2026-12-22: huggingface.co/BILGEM-AI/Bilge-embedding-1B (Tubitak Bilge Community License; kosullari kullanici
-# kendi hesabiyla kabul etti). Bu bilgisayarda tools/bilge_cevir.py ile int8 OpenVINO bicimine cevrildi.
+# kendi hesabiyla kabul etti). tools/bilge_cevir.py ile int8 OpenVINO bicimine cevrildi; cevrilmis hali lisansin izniyle
+# (bolum 1, 2 ve 6) Hugging Face'te Cancapar/cancapar deposundan iner (arsiv_kur).
 BILGE_1B = ModelBilgisi(
     ad="bilge-embedding-1b", surum="fe80faa4a8fbf0844916e9e6933da7984f9ec229", boyut=2048,
     dosyalar={"tokenizer.json": "14c464852f93d493f7a0814a28c62f3fecedfcc987ee2e6a3714266fb72cff88"},
@@ -138,6 +139,14 @@ def openvino_ac() -> Any:
     import openvino
 
     return openvino
+
+
+def grafik_birimi_var() -> bool:
+    """OpenVINO'nun kullanabilecegi (Intel) grafik birimi; paket yoksa False."""
+    try:
+        return any(c.split(".")[0] == "GPU" for c in openvino_ac().Core().available_devices)
+    except (ImportError, OSError, RuntimeError):
+        return False
 
 
 def _jetonlayici(dizin: Path | str, bilgi: ModelBilgisi, kat: Optional[int] = None) -> Any:

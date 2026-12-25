@@ -29,9 +29,10 @@ Sohbete şunu yazın:
 
 > Karar arşivini kur.
 
-Yaklaşık 11 milyon karar bilgisayarınıza iner ve arama için hazırlanır. Bundan sonra anahtar kelime aramadan, olayı anlatarak karar bulursunuz.
+Yaklaşık 11 milyon karar, arama modelleri ve temel kanunlar bilgisayarınıza iner ve hazırlanır (yaklaşık 7 GB indirme). Böylece programı yazanın kullandığı sistemin aynısı kurulur. Bundan sonra anahtar kelime aramadan, olayı anlatarak karar bulursunuz.
 
 - Gereken: en az 16 GB bellek, 30 GB boş disk. Yetmiyorsa program başlamadan söyler.
+- İkinci sıralama modeli (TÜBİTAK BİLGE) yalnız Intel grafik birimi olan bilgisayara iner. Olmayanda arama küçük modelle çalışır. Kuran, modelin [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
 - Süre internetinize ve bilgisayarınıza bağlıdır; birkaç saat sürebilir. Güçlü bir bilgisayarda (16 çekirdek, 32 GB bellek) indirmeden sonraki hazırlık 25 dakika, kanun metinlerinin alınması yaklaşık 35 dakika sürer. Bu sırada çalışmaya devam edebilirsiniz.
 - Bilgisayar kapanır ya da internet kesilirse iş, Claude'u sonraki açışınızda kaldığı yerden sürer.
 - Ne durumda olduğunu görmek için: "Karar arşivi ne durumda?"
@@ -41,6 +42,8 @@ Kelime değil **olay** yazın: kim kime ne yaptı, ne zaman, karşı taraf ne di
 
 Kopyalayıp kendi olayınıza göre değiştirebilirsiniz:
 
+> Müvekkilimin üst katındaki dairenin banyosundan iki yıldır su sızıyor, tavanı ve parkeleri çürüdü. Üst kat maliki "tesisat eski, bina ortak giderinden yapılsın" diyor, tamir ettirmiyor. Hem sızıntının giderilmesini hem zararını istiyoruz. Hangi maddelere dayanabiliriz? Benzer Yargıtay kararlarını bul, kullanacaklarımızı teyit et, bağlantılarını da ver.
+
 > Müvekkilim Mart 2025'te ikinci el araç aldı. Kilometresinin düşürüldüğü sonradan ortaya çıktı, satıcı "bilmiyordum" diyor. Hangi maddelere dayanabiliriz? Benzer Yargıtay kararlarını bul ve kullanacaklarımızı teyit et.
 
 > Müvekkilim sekiz yıl çalıştığı işyerinden performansı düşük denilerek çıkarıldı. Savunması alınmadı, yazılı uyarı yok. İşe iade için dayanak maddeleri ve emsal kararları çıkar.
@@ -49,9 +52,9 @@ Kopyalayıp kendi olayınıza göre değiştirebilirsiniz:
 
 > Karşı tarafın dilekçesinde şu karar var: Yargıtay 3. Hukuk Dairesi, E. ..., K. ..., tarih ... Bu karar gerçekten var mı? Dilekçedeki alıntı kararda geçiyor mu?
 
-> TBK 344. maddenin 1 Haziran 2018'deki halini kontrol et. O tarihte "tüketici fiyat endeksi" yazıyor muydu?
+> TBK 344. maddede 1 Haziran 2018 tarihinde "tüketici fiyat endeksindeki" ibaresi var mıydı? Kanıtını göster.
 
-Dördüncü örnek ayrıca değerlidir: karşı tarafın dilekçesindeki uydurma kararı yakalamanıza yardım eder. Program kararı bulamazsa "yok" demez, BELİRSİZ yazar; kararın aslını karşı taraftan isteyin.
+Karar numarası sorulan örnek ayrıca değerlidir: karşı tarafın dilekçesindeki uydurma kararı yakalamanıza yardım eder. Program kararı bulamazsa "yok" demez, BELİRSİZ yazar; kararın aslını karşı taraftan isteyin.
 
 ## Cevapta neye bakılır
 1. **Bağlantı.** Her kararın ve maddenin yanında `mevzuat.adalet.gov.tr` adresi olmalıdır. Tıklayın, resmi sayfa açılır. Bağlantısı olmayan karara güvenmeyin.

@@ -4,9 +4,24 @@ Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MC
 
 **Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
 
-Sürüm 0.3.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
+Sürüm 0.4.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
 
-**Yapay zeka bilmeyen hukukçular için kurulum ve kullanım: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md).** Claude Desktop'a tek dosyayla kurulur: [hukuk-mcp.mcpb](https://github.com/bcancapar-spec/cancapar/releases/latest/download/hukuk-mcp.mcpb).
+## Aynı sistemi kurun
+Windows 11 ve bir Claude hesabı gerekir.
+
+1. [hukuk-mcp.mcpb](https://github.com/bcancapar-spec/cancapar/releases/latest/download/hukuk-mcp.mcpb) dosyasını indirin (çift tıklamayın). [Claude Desktop](https://claude.com/download)'ta Settings, Extensions sayfasına sürükleyin, Install'a basın.
+2. Birkaç dakika sonra yeni bir sohbette yazın: **Karar arşivini kur.**
+3. Olayınızı isim vermeden, bir meslektaşınıza anlatır gibi yazın. Örnek:
+
+> Müvekkilimin üst katındaki dairenin banyosundan iki yıldır su sızıyor, tavanı ve parkeleri çürüdü. Üst kat maliki "tesisat eski, bina ortak giderinden yapılsın" diyor, tamir ettirmiyor. Hem sızıntının giderilmesini hem zararını istiyoruz. Hangi maddelere dayanabiliriz? Benzer Yargıtay kararlarını bul, kullanacaklarımızı teyit et, bağlantılarını da ver.
+
+Bu örnek karar arşivinde denendi (25 Aralık 2026): gelen ilk 10 kararın en az dokuzu üst kattan su sızmasıyla ilgiliydi, önerilen maddelerin başında Kat Mülkiyeti Kanunu 19 ve 23 vardı.
+
+Claude Code kullanıyorsanız tek cümle yeter: *"https://github.com/bcancapar-spec/cancapar adresindeki sistemi KURULUM.md'ye göre bu bilgisayara kur, karar arşivini de başlat."*
+
+İkinci adım geliştiricinin kullandığı sistemi kurar: 11 milyon kararlık arşiv, arama dizinleri, Türkçe anlam modeli, 205 temel kanun ve Intel grafik birimi olan bilgisayarda BİLGE. Program GitHub'dan, arşiv ve modeller Hugging Face'ten, kanunlar resmi siteden iner. Yaklaşık 7 GB indirme, 30 GB boş disk ve en az 16 GB bellek ister; birkaç saat sürebilir. Bu adımı atlarsanız karar ve kanunlar resmi siteden aranır.
+
+Adım adım anlatım ve örnek sorular: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md).
 
 > Resmi bir kurumla bağlantısı yoktur ve hukuki tavsiye vermez. Bulunan karar **adaydır**; dilekçeye yalnız `ictihat_dogrula` ile teyit edilen ve sizin okuduğunuz karar girmelidir.
 
@@ -22,7 +37,7 @@ Sürüm 0.3.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararlar
 ## Nasıl çalışır
 1. Olaydan çıkan hukuki terimlerle yerel kelime dizininde en çok 180 aday bulunur.
 2. Adaylar küçük bir modelle (E5) anlatıma yakınlığa göre sıralanır.
-3. Öne çıkan 40 karar daha büyük Türkçe modelle (BİLGE) yeniden sıralanır. Bu adım isteğe bağlıdır ve Intel grafik birimi ister.
+3. Öne çıkan 40 karar daha büyük Türkçe modelle (BİLGE) yeniden sıralanır. Bu adım Intel grafik birimi ve 5 GB boş bellek ister; yoksa atlanır.
 4. Bulunan kararların andığı maddeler sayılır, resmi madde metinleriyle birlikte sıralanır ve en çok 8 madde önerilir. Metni yerelde olmayan kanun aynı aramada resmi siteden alınır (en çok iki kanun).
 5. Sohbetteki model kararları okur, ilgisizleri eler; dilekçeye girecek olanlar resmi metinle teyit edilir.
 
@@ -57,7 +72,7 @@ Araçların tam sözleşmesi: [`docs/arac-sozlesmesi.json`](docs/arac-sozlesmesi
 - **Claude Code, tek cümle:** kurulumu Claude'a yaptırın; cümle [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md) dosyasındadır.
 - **Elle:** [`KURULUM.md`](KURULUM.md).
 
-Karar arşivi ve küçük model pakette yoktur. Kurulumdan sonra sohbete "karar arşivini kur" yazınca kaynaklarından iner ve arka planda hazırlanır; 30 GB boş disk ve en az 16 GB bellek ister. Arşivsiz kurulumda karar ve mevzuat resmi siteden aranır. Büyük model (BİLGE) isteğe bağlıdır ve elle kurulur.
+Karar arşivi ve modeller pakette yoktur. Kurulumdan sonra sohbete "karar arşivini kur" yazınca kaynaklarından iner ve arka planda hazırlanır.
 
 ## Gizlilik
 - Olay anlatımı resmi siteye gönderilmez; yalnız hukuki terimler gider. T.C. kimlik numarası, e-posta, telefon veya IBAN içeren sorgu hiç gönderilmez.
@@ -113,6 +128,6 @@ Satır dilekçe metnine yazılmaz. Atıf bilgisi [`CITATION.cff`](CITATION.cff),
 - Kod: MIT ([`LICENSE`](LICENSE)). Üçüncü taraf bildirimi: [`NOTICE`](NOTICE).
 - Karar arşivi: [`mrfg/turkish-court-decisions`](https://huggingface.co/datasets/mrfg/turkish-court-decisions) (CC0). Bu depoda dağıtılmaz.
 - Küçük model: [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small) (MIT).
-- **Built with Bilge** (Bilge ile geliştirilmiştir): [`BILGEM-AI/Bilge-embedding-1B`](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B), lisans https://bilge.gov.tr/license. Model bu depoda dağıtılmaz. TÜBİTAK bu projeyi hazırlamamış, denetlememiş ve onaylamamıştır.
+- **Built with Bilge** (Bilge ile geliştirilmiştir): [`BILGEM-AI/Bilge-embedding-1B`](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B), lisans https://bilge.gov.tr/license. Modelin 8 bite çevrilmiş hali [`Cancapar/cancapar`](https://huggingface.co/Cancapar/cancapar) deposundan, lisans metniyle birlikte iner. TÜBİTAK bu projeyi hazırlamamış, denetlememiş ve onaylamamıştır.
 
 Kod içindeki "TASARIM" atıfları yayımlanmayan iç tasarım belgesinedir.

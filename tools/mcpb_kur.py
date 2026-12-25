@@ -30,11 +30,13 @@ KISA = "Türk hukuku için karar ve mevzuat araştırması: olayı anlatın, kar
 UZUN = """Yargıtay, Danıştay, istinaf ve yerel mahkeme kararlarını ve mevzuatı resmi siteden (mevzuat.adalet.gov.tr) arar, kararın \
 künyesini ve yapılan alıntıyı resmi metinle sınar, bağlantısını verir.
 
-**Kullanım.** Kurduktan sonra yeni bir sohbet açın ve olayı kendi cümlelerinizle, isim vermeden anlatın: "Müvekkilim ikinci el araç aldı, \
-kilometresi düşürülmüş çıktı. Hangi maddelere dayanırız, benzer Yargıtay kararlarını bul ve teyit et."
+**Kullanım.** Kurduktan sonra yeni bir sohbet açın ve olayı isim vermeden, bir meslektaşınıza anlatır gibi yazın. Örnek:
+
+> Müvekkilimin üst katındaki dairenin banyosundan iki yıldır su sızıyor, tavanı ve parkeleri çürüdü. Üst kat maliki "tesisat eski, bina ortak giderinden yapılsın" diyor, tamir ettirmiyor. \
+Hem sızıntının giderilmesini hem zararını istiyoruz. Hangi maddelere dayanabiliriz? Benzer Yargıtay kararlarını bul, kullanacaklarımızı teyit et, bağlantılarını da ver.
 
 **Karar arşivi (isteğe bağlı).** Sohbete "karar arşivini kur" yazın. Yaklaşık 11 milyon karar bilgisayara iner ve olay anlatımıyla aranır \
-(5,5 GB indirme, 30 GB boş disk, en az 16 GB bellek).
+(yaklaşık 7 GB indirme, 30 GB boş disk, en az 16 GB bellek).
 
 **Sınırlar.** Hukuki görüş vermez; bulunan karar ve madde avukatın denetiminden geçmelidir. Sohbete yazılanlar kullandığınız yapay zeka \
 hizmetine gider: müvekkil adı ve kimlik bilgisi yazmayın."""

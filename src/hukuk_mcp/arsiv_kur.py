@@ -1,4 +1,5 @@
-"""Karar arsivini tek islemle kurar: indirme, kunye ve kelime dizinleri, metin deposu, kok listesi, kucuk model, temel kanunlar.
+"""Karar arsivini tek islemle kurar: indirme, kunye ve kelime dizinleri, metin deposu, kok listesi, kucuk model, temel kanunlar,
+buyuk siralama modeli.
 
 Iki yoldan baslar: sohbette kullanici isteyince `kaynak_durumu(arsiv_kur=true)` ya da `python -m hukuk_mcp.arsiv_kur`. Is
 sunucudan ayri bir surecte, dusuk oncelikle yurur; Claude kapatilsa da surer. Durum tek dosyada tutulur (arsiv_kurulum.json),
@@ -38,12 +39,13 @@ TOPLAM_DISK_GB = 30.0
 AZAMI_SURDURME = 5  # ayni adimda ust uste bu kadar kesilen kurulum kendiliginden yeniden baslatilmaz
 TAZE_SN = 45.0  # yeni acilan surec kilidi alana kadar "suruyor" sayilir
 AG_BEKLEME_SN, AZAMI_BOS_DENEME = 30.0, 20  # baglanti kopunca; ilerleme oldukca sayac sifirlanir
-ARAMA_ADIMLARI = 6  # olay aramasi bu adimlar bitince acilir; sonrasi (temel kanunlar) aramayi bekletmez
+ARAMA_ADIMLARI = 6  # olay aramasi bu adimlar bitince acilir; sonrasi (temel kanunlar, BILGE) aramayi bekletmez
 EKSIK_KANUN = 10  # kaynagin o an veremedigi birkac kanun kurulumu durdurmaz; gerekince mevzuat_getir alir
 
 TANITIM = ("Karar arşivi bu bilgisayarda kurulu değil; karar ve mevzuat araması şimdi yalnız resmi siteden yapılır. Arşiv kurulunca olay "
-           "anlatımına yakın kararlar yaklaşık 11 milyon karar içinde aranır. 5,5 GB indirilir, 30 GB boş disk ve en az 16 GB bellek ister, "
-           "arka planda yürür. Kullanıcı isterse: kaynak_durumu(arsiv_kur=true).")
+           "anlatımına yakın kararlar yaklaşık 11 milyon karar içinde aranır. Yaklaşık 7 GB indirilir, 30 GB boş disk ve en az 16 GB bellek "
+           "ister, arka planda yürür. Intel grafik birimi varsa TÜBİTAK BİLGE modelinin çevrilmiş hali de iner (Bilge ile geliştirilmiştir; "
+           "kuran, lisansını kabul eder: https://bilge.gov.tr/license). Kullanıcı isterse: kaynak_durumu(arsiv_kur=true).")
 
 
 class ArsivHatasi(RuntimeError):
@@ -139,7 +141,9 @@ def durum_yaz(ayar: Settings, **alanlar: Any) -> None:
     ayni = onceki.get("adim") == alanlar.get("adim")
     # surdurme_yuzde: bu adimda kesilen kosularin vardigi en ileri yer. Onun otesine gecen kurulum ilerliyordur, sayac sifirlanir.
     n, ileri = (onceki.get("surdurme", 0), onceki.get("surdurme_yuzde", 0)) if ayni else (0, 0)
-    d = {"surdurme": 0 if alanlar.get("yuzde", 0) > ileri else n, "surdurme_yuzde": ileri, **alanlar, **({"bagli": True} if os.environ.get(BAGLI_DEGISKENI) else {}), "epoch": time.time(), "zaman": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")}
+    d = {"surdurme": 0 if alanlar.get("yuzde", 0) > ileri else n, "surdurme_yuzde": ileri, **alanlar,
+         **({"bagli": True} if os.environ.get(BAGLI_DEGISKENI) else {}), "epoch": time.time(),
+         "zaman": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")}
     ayar.home.mkdir(parents=True, exist_ok=True)
     yol = durum_yolu(ayar)
     gecici = yol.with_name(f"{yol.name}.{os.getpid()}.tmp")
@@ -384,7 +388,19 @@ def _model_manifesti() -> dict:
             "dosyalar": [{"path": f"onnx/{ad}", "size": boy[ad], "sha256": h} for ad, h in E5_SMALL.dosyalar.items()]}
 
 
-MODEL_GECICI = "e5-indirme"
+def _bilge_manifesti() -> dict:
+    """Cevrilmis BILGE; lisansi geregi lisans, bildirim ve marka metniyle birlikte iner."""
+    return {"model": "Cancapar/cancapar", "commit": "v1", "dosyalar": [{"path": ad, "size": boy, "sha256": h} for ad, boy, h in (
+        ("int8.bin", 1269688488, "79137c5b7502930bf7c7369c3ba854e7091a1771da8654caceea0cf29e11781d"),
+        ("int8.xml", 1249540, "3526ca328017593b188e8d1d8fad305f3256b3f75d2ab3527b60870e5ef7870c"),
+        ("tokenizer.json", 10857680, "14c464852f93d493f7a0814a28c62f3fecedfcc987ee2e6a3714266fb72cff88"),
+        ("donusum.json", 561, "19ce6f861327c53ac92cc7d79c283407035b8ba1614e7a64382a065ac2c6c9fe"),
+        ("LICENSE", 21631, "0911928bed66a7f6e1961ae61c55db611468006add1e6855fccc7b5677fd2531"),
+        ("NOTICE", 708, "0706bdc938ac952cf80910b6063ef43dfd03fadc5d51629df0dd4385b06452b7"),
+        ("TRADEMARK.md", 5644, "6e37d1786cd14142b469ed01714ca2794d91755752eef0a4e30dbde75f738fba"))]}
+
+
+MODEL_GECICI, BILGE_GECICI = "e5-indirme", "bilge-indirme"
 
 
 def _kanunlari_al(ayar: Settings, log: Callable[[str], None]) -> None:
@@ -439,6 +455,30 @@ def _model_kur(log: Callable[[str], None]) -> None:
     shutil.rmtree(gecici, ignore_errors=True)  # yalniz bu islevin actigi klasor
 
 
+def _bilge_hazir() -> bool:
+    """Model kurulu ya da bu bilgisayarda kullanilamaz (yalniz Intel grafik biriminde calisir)."""
+    from . import gomme
+
+    if (dizin := gomme.bilge_dizini_bul()) is not None:
+        try:
+            gomme.donusum_dogrula(dizin, gomme.BILGE_1B)
+            return True
+        except (gomme.GommeHatasi, OSError, ValueError):
+            pass
+    return not gomme.grafik_birimi_var()
+
+
+def _bilge_kur(log: Callable[[str], None]) -> None:
+    from .gomme import BILGE_1B, MODELLER
+
+    gecici, hedef = MODELLER / BILGE_GECICI, MODELLER / f"{BILGE_1B.ad}-{BILGE_1B.surum[:7]}-int8"
+    dosyalari_indir(_bilge_manifesti(), gecici, log)
+    hedef.mkdir(parents=True, exist_ok=True)
+    for f in _bilge_manifesti()["dosyalar"]:
+        os.replace(gecici / f["path"], hedef / f["path"])
+    shutil.rmtree(gecici, ignore_errors=True)  # yalniz bu islevin actigi klasor
+
+
 def adimlari(ayar: Settings) -> list[Adim]:
     from . import kelime_dizini, kok_listesi, metin_deposu, veriseti
     from .gomme import MODELLER
@@ -479,6 +519,8 @@ def adimlari(ayar: Settings) -> list[Adim]:
         Adim("model", "Türkçe anlam modeli indiriliyor", _model_hazir, _model_kur,
              partial(_indirme_yuzdesi, _model_manifesti(), MODELLER / MODEL_GECICI)),
         Adim("kanun", "Temel kanunlar resmi siteden alınıyor", partial(_kanunlar_hazir, ayar), partial(_kanunlari_al, ayar)),
+        Adim("bilge", "İkinci sıralama modeli (BİLGE) indiriliyor", _bilge_hazir, _bilge_kur,
+             partial(_indirme_yuzdesi, _bilge_manifesti(), MODELLER / BILGE_GECICI)),
     ]
 
 
