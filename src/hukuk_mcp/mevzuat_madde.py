@@ -144,8 +144,9 @@ class _MetinAyiklayici(HTMLParser):
     """Paragraf, blok ve tablo satiri basina bir satir. Tablo satirinda hucreler ' | ' ile, dipnot kutusundaki
     paragraflar boslukla birlesir (her dipnot tek satir). Dipnot capalari '[n]' olur."""
 
-    def __init__(self) -> None:
+    def __init__(self, hucre_satir: bool = False) -> None:
         super().__init__(convert_charrefs=True)
+        self._hucre_satir = hucre_satir  # tablo yalniz sayfa duzenidir: hucredeki her paragraf ayri satir
         self.satirlar: list[str] = []
         self._tampon: list[str] = []
         self._atla = 0
@@ -156,7 +157,7 @@ class _MetinAyiklayici(HTMLParser):
         self._hucre_ayraci = False
 
     def _satirda(self) -> bool:
-        return any(self._tablolar)
+        return any(self._tablolar) and not self._hucre_satir
 
     def _birlesik(self) -> bool:
         return self._satirda() or self._dipnot_div is not None
@@ -253,6 +254,8 @@ class _MetinAyiklayici(HTMLParser):
                 self.satir_bitir()
             return
         if tag in ("td", "th"):
+            if self._hucre_satir:
+                self.satir_bitir()
             self._tampon.append(" ")
             return
         if tag == "div":
@@ -286,11 +289,21 @@ def html_metne(raw: bytes) -> tuple[str, str]:
             raise ValueError("belge utf-8 ya da cp1254 olarak cozulemedi") from None
     if belge.startswith("\ufeff"):
         belge = belge[1:]
-    ayiklayici = _MetinAyiklayici()
+    satirlar = _ayikla(belge)
+    if any(_HUCREDE_MADDE.search(s) for s in satirlar) and not any(_baslik_coz(s, _katla(s)) for s in satirlar):
+        satirlar = _ayikla(belge, hucre_satir=True)  # Resmi Gazete sayfa duzeni: butun metin tek hucrede (teblig 107572)
+    return "\n".join(satirlar), kodlama
+
+
+_HUCREDE_MADDE = re.compile(r"\S\s+MADDE\s+\d{1,4}\s*[\u2013\u2014-]")
+
+
+def _ayikla(belge: str, hucre_satir: bool = False) -> list[str]:
+    ayiklayici = _MetinAyiklayici(hucre_satir)
     ayiklayici.feed(belge)
     ayiklayici.close()
     ayiklayici.satir_bitir()
-    return "\n".join(ayiklayici.satirlar), kodlama
+    return ayiklayici.satirlar
 
 
 # --------------------------------------------------------------------------- degisiklik isaretleri

@@ -220,6 +220,24 @@ class MetinDeposu:
                 c.close()
             self._baglantilar.clear()
 
+    def bloklar(self) -> list[tuple[int, int]]:
+        """[(ilk satir numarasi, karar sayisi)]; butun arsivi sirayla okuyan kurulumlar icin."""
+        with self._kilit:
+            con = self._baglantilar[0] if self._baglantilar else self._baglan()
+            return [(int(i), int(n)) for i, n in con.execute("SELECT ilk, n FROM blok ORDER BY ilk")]
+
+    def blok_oku(self, ilk: int) -> dict[int, str]:
+        """Tek blogun butun metinleri; blok bir kez acilir (`oku` ayni blogu baglantilar arasinda boler)."""
+        with self._kilit:
+            con = self._baglantilar[0] if self._baglantilar else self._baglan()
+            try:
+                b = con.execute("SELECT n, boy, ozet, veri FROM blok WHERE ilk=?", (int(ilk),)).fetchone()
+            except sqlite3.Error as e:
+                raise DepoHatasi(f"depo okunamadi ({type(e).__name__})") from None
+        if b is None:
+            raise DepoHatasi("blok depoda yok")
+        return dict(zip(range(ilk, ilk + b[0]), _ac(*b, range(b[0]))))
+
     def oku(self, satirlar: Sequence[int]) -> dict[int, str]:
         """{kunye satir numarasi: karar metni}. Istenen her satir doner; donemiyorsa DepoHatasi."""
         ids = sorted(set(satirlar))

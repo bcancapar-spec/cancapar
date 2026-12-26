@@ -49,6 +49,7 @@ UYARI_KODLARI: tuple[str, ...] = (
     "mevzuat_dogrulanmadi",       # madde ayristirici gercek belgelerde henuz canli dogrulanmadi
     "mevzuat_uygulama_kaydi",     # maddenin dipnotu uygulanmasini sinirliyor (erteleme, sureyle uygulanmama); dipnotlar alanini okuyun
     "mevzuat_yerel_kopya",        # resmi site o an yanit vermedi; daha once alinmis resmi metin verildi, guncelligi denetlenmedi
+    "mevzuat_goruntuden_okundu",  # belge PDF ve sayfasi goruntu; metin yazi okuyucuyla cikarildi, harf hatasi olabilir
     "mevzuat_metin_kesildi",      # madde metni sayfa sinirinda kesildi; fikra/bent ile daraltin
     "anlamsal_aday",              # olay anlatimina en yakin kararlar; ilgili olmayabilir, teyit degildir
     "anlamsal_kapali",            # yerel gomme modeli yok; olay aramasi kelime sirasiyla yapildi

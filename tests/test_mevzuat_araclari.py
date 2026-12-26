@@ -199,8 +199,9 @@ async def test_katalog_durumu_tum_turleri_gosterir(srv, store):
     store.mevzuat_katalog_yaz("KANUN", [K], toplam=1, tamam=True)
     store.mevzuat_katalog_yaz("CB_KARARNAME", [dataclasses.replace(K, mevzuat_id="999001", no="1", tur="CB_KARARNAME",
                                                                     ad="DENEME CUMHURBASKANLIGI KARARNAMESI")], toplam=1, tamam=True)
-    r = await call(srv, "mevzuat_ara", ifade="deneme")
+    r = await call(srv, "mevzuat_ara", ifade="deneme kanunu")
     assert {k["tur"] for k in r["katalog"]} == {"KANUN", "CB_KARARNAME"} and "mevzuat_katalog_eksik" not in r["uyari_kodlari"]
+    r = await call(srv, "mevzuat_ara", ifade="deneme")  # tur sozu yok: iki liste de aranir
     assert {x["tur"] for x in r["sonuclar"]} == {"KANUN", "CB_KARARNAME"}
     y = (await call(srv, "kaynak_durumu"))["yetenekler"]["mevzuat_katalog"]
     assert y["durum"] == "acik" and {t["tur"]: t["kayit"] for t in y["turler"]} == {"KANUN": 1, "CB_KARARNAME": 1}

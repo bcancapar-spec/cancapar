@@ -26,6 +26,22 @@ BASLIK_AGIRLIGI = 3.0
 METIN_KOK_TAVANI = 4000  # cok uzun maddenin yalniz bas kismi dizine girer
 RRF_K, METIN_AGIRLIGI = 20, 0.5
 TURLER = ("KANUN", "KHK")
+# Yerine gecen kanun kademeli yururluge girdigi icin kalkis tarihi belgeden kendiliginden okunamayan, kararlarda en sik anilan
+# eski kanunlar. Her satir resmi metinden elle okundu (2026-12-26): kaldiran madde ve yururluk maddesi yaninda yazar.
+KALKIS = {
+    "765": {"yeni": "5237", "tarih": "2005-06-01"},   # 5252 m.12, m.13
+    "647": {"yeni": "5275", "tarih": "2005-06-01"},   # 5275 m.122, m.123
+    "1412": {"yeni": "5271", "tarih": "2005-06-01"},  # 5320 m.18
+    "6762": {"yeni": "6102", "tarih": "2012-07-01"},  # 6102 m.1533, m.1534
+    "5521": {"yeni": "7036", "tarih": "2017-10-25"},  # 7036 m.10, m.38
+    **{no: {"yeni": "6769", "tarih": "2017-01-10"} for no in ("551", "554", "555", "556")},  # 6769 m.191, m.192
+}
+# Butunuyle kalkmayan eski kanunlar: bugunku metninde olmayan maddesi bu tarihte kalkmistir.
+KISMEN_KALKAN = {
+    "1475": {"yeni": "4857", "tarih": "2003-06-10"},  # 4857 m.120 (14. madde haric), m.121
+    "506": {"yeni": "5510", "tarih": "2008-10-01"},   # 5510 m.106, m.108
+    "1479": {"yeni": "5510", "tarih": "2008-10-01"},  # 5510 m.106, m.108
+}
 MULGA_TURLER = ("MULGA", "MULGA_KHK")  # metni saklanir ama aramaya girmez: yalniz kararlarin andigi eski madde gosterilir
 
 _SEMA = """
@@ -181,5 +197,5 @@ class MaddeDizini:
                 for r in self._db.execute("SELECT kanun_no, yururluk, kaldirdigi FROM belge ORDER BY mevzuat_id"):
                     for no in json.loads(r["kaldirdigi"]):
                         out.setdefault(no, {"yeni": r["kanun_no"], "tarih": r["yururluk"]})
-                self._kalkan = out
+                self._kalkan = out | {no: k for no, k in KALKIS.items() if not (out.get(no) or {}).get("tarih")}
             return self._kalkan

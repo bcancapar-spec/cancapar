@@ -34,8 +34,8 @@ from .indir import indir
 
 MANIFEST = Path(__file__).with_name("arsiv_dosyalari.json")
 EN_AZ_BELLEK_GB = 12.0  # 16 GB'lik bilgisayar 15,x gorunur
-# Biten arsiv 24,5 GB; en cok yeri kok listesi kurulurken ister (gecici 4 GB). Pay birakildi.
-TOPLAM_DISK_GB = 30.0
+# Arsiv 24,5 GB, anlam dizini 2,7 GB, modeller 1,8 GB; kok listesi kurulurken gecici 4 GB daha ister. Pay birakildi.
+TOPLAM_DISK_GB = 33.0
 AZAMI_SURDURME = 5  # ayni adimda ust uste bu kadar kesilen kurulum kendiliginden yeniden baslatilmaz
 TAZE_SN = 45.0  # yeni acilan surec kilidi alana kadar "suruyor" sayilir
 AG_BEKLEME_SN, AZAMI_BOS_DENEME = 30.0, 20  # baglanti kopunca; ilerleme oldukca sayac sifirlanir
@@ -43,7 +43,7 @@ ARAMA_ADIMLARI = 6  # olay aramasi bu adimlar bitince acilir; sonrasi (temel kan
 EKSIK_KANUN = 10  # kaynagin o an veremedigi birkac kanun kurulumu durdurmaz; gerekince mevzuat_getir alir
 
 TANITIM = ("Karar arşivi bu bilgisayarda kurulu değil; karar ve mevzuat araması şimdi yalnız resmi siteden yapılır. Arşiv kurulunca olay "
-           "anlatımına yakın kararlar yaklaşık 11 milyon karar içinde aranır. Yaklaşık 7 GB indirilir, 30 GB boş disk ve en az 16 GB bellek "
+           "anlatımına yakın kararlar yaklaşık 11 milyon karar içinde aranır. Yaklaşık 10 GB indirilir, 33 GB boş disk ve en az 16 GB bellek "
            "ister, arka planda yürür. Intel grafik birimi varsa TÜBİTAK BİLGE modelinin çevrilmiş hali de iner (Bilge ile geliştirilmiştir; "
            "kuran, lisansını kabul eder: https://bilge.gov.tr/license). Kullanıcı isterse: kaynak_durumu(arsiv_kur=true).")
 
@@ -89,12 +89,14 @@ def isci_sayisi(azami: int, cekirdek: Optional[int] = None, bellek_gb: Optional[
 
 
 def _dizin_dosyalari(ayar: Settings) -> list[Path]:
+    from . import anlam_dizini
     from .kelime_dizini import dizin_yolu
     from .kok_listesi import liste_yolu
     from .metin_deposu import depo_yolu
 
     db = ayar.veriseti_db
-    return [db, dizin_yolu(db), depo_yolu(db), liste_yolu(dizin_yolu(db))]
+    return [db, dizin_yolu(db), depo_yolu(db), liste_yolu(dizin_yolu(db)), anlam_dizini.dizin_yolu(db),
+            anlam_dizini.ince_yolu(db)]
 
 
 def _toplam_gb(dosyalar: Iterable[Path]) -> float:
@@ -381,11 +383,12 @@ def _yerinde(manifest: dict, hedef: Path) -> bool:
 
 
 def _model_manifesti() -> dict:
-    from .gomme import E5_SMALL
+    """Hukuk icin egitilmis E5; anlam dizini bu modelle kurulur, bu yuzden asil E5'i olan bilgisayara da iner."""
+    from .gomme import E5_HUKUK
 
     boy = {"model.onnx": 470268510, "tokenizer.json": 17082730}
-    return {"model": "intfloat/multilingual-e5-small", "commit": E5_SMALL.surum,
-            "dosyalar": [{"path": f"onnx/{ad}", "size": boy[ad], "sha256": h} for ad, h in E5_SMALL.dosyalar.items()]}
+    return {"model": "Cancapar/cancapar", "commit": "v2",
+            "dosyalar": [{"path": f"e5-hukuk/{ad}", "size": boy[ad], "sha256": h} for ad, h in E5_HUKUK.dosyalar.items()]}
 
 
 def _bilge_manifesti() -> dict:
@@ -400,7 +403,16 @@ def _bilge_manifesti() -> dict:
         ("TRADEMARK.md", 5644, "6e37d1786cd14142b469ed01714ca2794d91755752eef0a4e30dbde75f738fba"))]}
 
 
-MODEL_GECICI, BILGE_GECICI = "e5-indirme", "bilge-indirme"
+def _anlam_manifesti() -> dict:
+    """Her kararin anlam vektoru; bu projede uretildi (tools/anlam_dizini_kur.py)."""
+    return {"dataset": "Cancapar/cancapar", "commit": "v2", "dosyalar": [{"path": ad, "size": boy, "sha256": h} for ad, boy, h in ANLAM_DOSYALARI]}
+
+
+ANLAM_DOSYALARI: tuple[tuple[str, int, str], ...] = (  # (ad, boy, ozet); bosken kurulum adimi yoktur
+    ("veriseti_anlam.bin", 530164080, "b864a53202cd2427b4b09844ca68a15136f63bc80da658fb0b7538f9b109cdc0"),
+    ("veriseti_anlam_ince.bin", 2120656320, "1b1d90e22f4e025f426423257cfb29169710c6cb95af880046db0199fbaa60b4"),
+    ("veriseti_anlam.json", 20395, "ab253a75a7736de30bc45ad180a945fa3ece1a5cedc5911728ccb008bdbe5169"))
+MODEL_GECICI, BILGE_GECICI, ANLAM_GECICI = "e5-indirme", "bilge-indirme", "anlam-indirme"
 
 
 def _kanunlari_al(ayar: Settings, log: Callable[[str], None]) -> None:
@@ -432,26 +444,26 @@ def _kanunlar_hazir(ayar: Settings) -> bool:
 
 
 def _model_hazir() -> bool:
-    from .gomme import E5_SMALL, GommeHatasi, model_dizini_bul, model_dogrula
+    from .gomme import E5_HUKUK, GommeHatasi, model_dizini_bul, model_dogrula
 
     if (dizin := model_dizini_bul()) is None:
         return False
     try:
-        model_dogrula(dizin, E5_SMALL)
+        model_dogrula(dizin, E5_HUKUK)
         return True
     except GommeHatasi:
         return False
 
 
 def _model_kur(log: Callable[[str], None]) -> None:
-    from .gomme import E5_SMALL, MODELLER
+    from .gomme import E5_HUKUK, MODELLER
 
     gecici = MODELLER / MODEL_GECICI
     dosyalari_indir(_model_manifesti(), gecici, log)
-    hedef = MODELLER / f"{E5_SMALL.ad}-{E5_SMALL.surum[:7]}"
+    hedef = MODELLER / f"{E5_HUKUK.ad}-{E5_HUKUK.surum[:7]}"
     hedef.mkdir(parents=True, exist_ok=True)
-    for ad in E5_SMALL.dosyalar:
-        os.replace(gecici / "onnx" / ad, hedef / ad)
+    for ad in E5_HUKUK.dosyalar:
+        os.replace(gecici / "e5-hukuk" / ad, hedef / ad)
     shutil.rmtree(gecici, ignore_errors=True)  # yalniz bu islevin actigi klasor
 
 
@@ -476,6 +488,18 @@ def _bilge_kur(log: Callable[[str], None]) -> None:
     hedef.mkdir(parents=True, exist_ok=True)
     for f in _bilge_manifesti()["dosyalar"]:
         os.replace(gecici / f["path"], hedef / f["path"])
+    shutil.rmtree(gecici, ignore_errors=True)  # yalniz bu islevin actigi klasor
+
+
+def _anlam_kur(ayar: Settings, log: Callable[[str], None]) -> None:
+    from . import anlam_dizini
+
+    gecici, db = ayar.veriseti_db.with_name(ANLAM_GECICI), ayar.veriseti_db
+    dosyalari_indir(_anlam_manifesti(), gecici, log)
+    # Eski kunye once silinir, yenisi en son konur: yarida kesilirse iki surumun dosyalari birlikte acilmaz.
+    anlam_dizini.kunye_yolu(db).unlink(missing_ok=True)
+    for hedef in (anlam_dizini.ince_yolu(db), anlam_dizini.dizin_yolu(db), anlam_dizini.kunye_yolu(db)):
+        os.replace(gecici / hedef.name, hedef)
     shutil.rmtree(gecici, ignore_errors=True)  # yalniz bu islevin actigi klasor
 
 
@@ -518,6 +542,9 @@ def adimlari(ayar: Settings) -> list[Adim]:
              partial(acik, lambda v: v.kelime is not None and v.kelime.hizli is not None), partial(kur, kok_listesi.kur, 6)),
         Adim("model", "Türkçe anlam modeli indiriliyor", _model_hazir, _model_kur,
              partial(_indirme_yuzdesi, _model_manifesti(), MODELLER / MODEL_GECICI)),
+        *([Adim("anlam", "Kararların anlam dizini indiriliyor",
+                partial(acik, lambda v: v.anlam is not None), partial(_anlam_kur, ayar),
+                partial(_indirme_yuzdesi, _anlam_manifesti(), ayar.veriseti_db.with_name(ANLAM_GECICI)))] if ANLAM_DOSYALARI else []),
         Adim("kanun", "Temel kanunlar resmi siteden alınıyor", partial(_kanunlar_hazir, ayar), partial(_kanunlari_al, ayar)),
         Adim("bilge", "İkinci sıralama modeli (BİLGE) indiriliyor", _bilge_hazir, _bilge_kur,
              partial(_indirme_yuzdesi, _bilge_manifesti(), MODELLER / BILGE_GECICI)),

@@ -370,20 +370,30 @@ class Store:
         """Katalog satirlarini ekler/gunceller (silmez). `tamam`: bu tur icin tum sayfalar alindi mi."""
         simdi = now_iso()
         with self._lock:
-            for k in kayitlar:
-                rg = parse_date(k.rg_tarihi)
-                self._db.execute(
-                    "INSERT INTO mevzuat_katalog VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(mevzuat_id) DO UPDATE SET "
-                    "mevzuat_no=excluded.mevzuat_no, ad=excluded.ad, ad_katli=excluded.ad_katli, tur=excluded.tur, "
-                    "mukerrer=excluded.mukerrer, rg_tarihi=excluded.rg_tarihi, rg_tarihi_iso=excluded.rg_tarihi_iso, "
-                    "rg_sayisi=excluded.rg_sayisi, tertip=excluded.tertip, guncelleme=excluded.guncelleme, goruldu=excluded.goruldu",
-                    (k.mevzuat_id, k.no, k.ad, ascii_katla(k.ad), k.tur, int(k.mukerrer), k.rg_tarihi,
-                     rg.isoformat() if rg else None, k.rg_sayisi, k.tertip, k.guncelleme, simdi))
+            self._katalog_satirlari_yaz(kayitlar, simdi)
             self._db.execute(
                 "INSERT INTO mevzuat_katalog_durum VALUES(?,?,?,?) ON CONFLICT(tur) DO UPDATE SET toplam=excluded.toplam, "
                 "tamam=excluded.tamam, guncelleme=excluded.guncelleme", (tur, int(toplam), int(bool(tamam)), simdi))
             self._db.commit()
         return len(kayitlar)
+
+    def mevzuat_kayit_ekle(self, kayitlar: list) -> int:
+        """Sitede tek tek bulunan kayitlar: sonraki sorguda yerelden cozulur. Tur durumu yazilmaz; o turun listesi tam degildir."""
+        with self._lock:
+            self._katalog_satirlari_yaz(kayitlar, now_iso())
+            self._db.commit()
+        return len(kayitlar)
+
+    def _katalog_satirlari_yaz(self, kayitlar: list, simdi: str) -> None:
+        for k in kayitlar:
+            rg = parse_date(k.rg_tarihi)
+            self._db.execute(
+                "INSERT INTO mevzuat_katalog VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(mevzuat_id) DO UPDATE SET "
+                "mevzuat_no=excluded.mevzuat_no, ad=excluded.ad, ad_katli=excluded.ad_katli, tur=excluded.tur, "
+                "mukerrer=excluded.mukerrer, rg_tarihi=excluded.rg_tarihi, rg_tarihi_iso=excluded.rg_tarihi_iso, "
+                "rg_sayisi=excluded.rg_sayisi, tertip=excluded.tertip, guncelleme=excluded.guncelleme, goruldu=excluded.goruldu",
+                (k.mevzuat_id, k.no, k.ad, ascii_katla(k.ad), k.tur, int(k.mukerrer), k.rg_tarihi,
+                 rg.isoformat() if rg else None, k.rg_sayisi, k.tertip, k.guncelleme, simdi))
 
     def mevzuat_listesi_yukle(self, durum: list[dict], kayitlar: list[dict]) -> int:
         """Programla gelen resmi liste (yerlesik.py). Var olan kayit ve tur durumu degismez; alinma tarihi listenin kendisinindir."""
@@ -432,6 +442,13 @@ class Store:
         adaylar.sort(key=lambda x: x[0])
         return [self._katalog_satiri(r) for _, r in adaylar[:max(1, min(int(limit), 100))]]
 
+    def mevzuat_adlari(self, turler) -> list[tuple[str, str]]:
+        """(mevzuat_id, katlanmis ad): ek ve sira farkini esneten arama icin (mevzuat_arama.uyanlar)."""
+        turler = list(turler)
+        with self._lock:
+            return [(r[0], r[1] or "") for r in self._db.execute(
+                f"SELECT mevzuat_id, ad_katli FROM mevzuat_katalog WHERE tur IN ({','.join('?' * len(turler))})", turler)]
+
     def mevzuat_no_bul(self, no: str, tur: str = "") -> list[dict]:
         with self._lock:
             if tur:
@@ -447,9 +464,9 @@ class Store:
         return self._katalog_satiri(r) if r else None
 
     def mevzuat_katalog_durumlari(self) -> list[dict]:
-        """Katalogu yazilmis (tam ya da yarim) her tur; KANUN once, sonra ada gore."""
+        """Listesi alinmis (tam ya da yarim) her tur; KANUN once, sonra ada gore. Sitede tek tek bulunan kayitlar liste sayilmaz."""
         with self._lock:
-            turler = {r[0] for r in self._db.execute("SELECT tur FROM mevzuat_katalog_durum UNION SELECT DISTINCT tur FROM mevzuat_katalog")}
+            turler = {r[0] for r in self._db.execute("SELECT tur FROM mevzuat_katalog_durum")}
         return [self.mevzuat_katalog_durum(t) for t in sorted(turler, key=lambda t: (t != "KANUN", t))]
 
     def mevzuat_katalog_durum(self, tur: str) -> dict:

@@ -119,3 +119,20 @@ def test_ayni_numarali_iki_kanundan_karar_metninde_adi_yazan_secilir(metin, bekl
 def test_ayni_numarali_kanun_ve_khk_turunden_ayrilir(metin, beklenen):
     assert ma.adi_yazan([metin], "633", [("KANUN", "DİYANET İŞLERİ BAŞKANLIĞI KURULUŞ VE GÖREVLERİ HAKKINDA KANUN"),
                                          ("KHK", "SOSYAL HİZMETLER ALANINDA BAZI DÜZENLEMELER HAKKINDA KANUN HÜKMÜNDE KARARNAME")]) == beklenen
+
+
+def test_kaldirilmis_hukumler_belgesinin_adi_kanunun_adiyla_eslesir():
+    ad = [("MULGA", "TÜRK TİCARET KANUNUNUN YÜRÜRLÜKTEN KALDIRILAN HÜKÜMLERİ")]
+    for metin in ("6762 sayılı Türk Ticaret Kanunu uyarınca", "6762 sayılı TTK'nın 20. maddesi"):
+        assert ma.adi_yazan([metin], "6762", ad) == 0
+    assert ma.adi_yazan(["6762 sayılı Kanun'un 20. maddesi"], "6762", ad) is None
+    assert ma.adi_yazan(["6570 sayılı Gayrimenkul Kiraları Hakkında Kanun'un 7. maddesi"], "6570",
+                        [("KANUN", "İSTANBUL TAHKİM MERKEZİ KANUNU"), ("MULGA", "GAYRİMENKUL KİRALARI HAKKINDA KANUNUN YÜRÜRLÜKTEN KALDIRILAN HÜKÜMLERİ")]) == 1
+
+
+def test_kanunun_adi_metnin_baska_yerinde_de_aranir():
+    assert ma.adi_geciyor("5846 sayılı Yasa'nın 1/B maddesi... FSEK kapsamında", "FİKİR VE SANAT ESERLERİ KANUNU")
+    assert ma.adi_geciyor("5434 sayılı Kanun ... T.C. Emekli Sandığı Kanunu'nun 105. maddesi", "TÜRKİYE CUMHURİYETİ EMEKLİ SANDIĞI KANUNU")
+    uygulama = "TÜRK TİCARET KANUNUNUN MER'İYET VE TATBİK ŞEKLİ HAKKINDA KANUN"
+    assert not ma.adi_geciyor("6763 sayılı Kanun ile uzlaştırma; Türk Ticaret Kanununun 20. maddesi", uygulama)
+    assert ma.adi_geciyor("6763 sayılı Türk Ticaret Kanununun Mer'iyet ve Tatbik Şekli Hakkında Kanun", uygulama)

@@ -57,6 +57,9 @@ _MEVZUAT_ORNEK = ("Numara (orn. 6098), kisaltma ya da resmi ad (TMK, Turk Medeni
                   "(orn. mevzuat:102921) verin.")
 
 
+# Sitenin kendi mevzuat linki (kullanici istegi 2026-12-26). Baska adres, kullanici adi ya da karar linki kabul edilmez.
+_SITE_LINKI = re.compile(r"(?:https?://)?(?:www\.)?mevzuat\.adalet\.gov\.tr/mevzuat/(\d{1,20})/?(?:[?#].*)?", re.IGNORECASE)
+
 # Avukatlarin kullandigi kisaltma -> katalogdaki resmi ad (sade_ad bicimi). Resmi adla tam eslesmeyen (bk, mk) aday listesi dondurur.
 KISALTMALAR = {
     "tbk": "turk borclar kanunu", "tmk": "turk medeni kanunu", "tck": "turk ceza kanunu", "ttk": "turk ticaret kanunu",
@@ -99,13 +102,15 @@ class MevzuatRef:
 
 def parse_mevzuat_ref(s: str | None) -> MevzuatRef:
     """Mevzuat referansi: yalin sayi = mevzuat numarasi; `mevzuat:<id>` = kaynak kimligi; kisaltma ya da ad = katalogdaki resmi adla
-    karsilastirilir, tahmin yapilmaz (yanlis kanun = yanlis-pozitif). URL, madde eki ve baska ad alani `gecersiz_girdi`.
+    karsilastirilir, tahmin yapilmaz (yanlis kanun = yanlis-pozitif); resmi sitenin mevzuat linki kimliktir. Baska URL, madde eki ve baska ad alani `gecersiz_girdi`.
     Mesaj girdiyi yankilamaz."""
     t = (s or "").strip()
     if not t:
         raise GecersizGirdi("mevzuat bos. " + _MEVZUAT_ORNEK, "mevzuat")
+    if m := _SITE_LINKI.fullmatch(t):
+        return MevzuatRef("id", m[1])
     if "://" in t or t.lower().startswith("www."):
-        raise GecersizGirdi("mevzuat URL olamaz. " + _MEVZUAT_ORNEK, "mevzuat")
+        raise GecersizGirdi("Yalniz mevzuat.adalet.gov.tr/mevzuat/<numara> linki kabul edilir. " + _MEVZUAT_ORNEK, "mevzuat")
     ns, sep, deger = t.partition(":")
     if sep:
         if ns.strip().lower() != MEVZUAT_NS or not KIMLIK_DESENI.match(deger.strip()):

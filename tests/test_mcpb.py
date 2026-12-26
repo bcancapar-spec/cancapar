@@ -50,7 +50,7 @@ def test_paket_yalniz_gerekenleri_tasir(tmp_path):
     assert (tmp_path / "a.mcpb").read_bytes() == (tmp_path / "b.mcpb").read_bytes()
     adlar = set(zipfile.ZipFile(tmp_path / "a.mcpb").namelist())
     assert {"manifest.json", "baslat.py", "pyproject.toml", "uv.lock", ".python-version", "icon.png", "LICENSE", "NOTICE", "src/hukuk_mcp/server.py",
-            "src/hukuk_mcp/mevzuat_listesi.json", "src/hukuk_mcp/kopru_raporu.json", "src/hukuk_mcp/arsiv_dosyalari.json"} <= adlar
+            "src/hukuk_mcp/mevzuat_listesi.json", "src/hukuk_mcp/kopru_raporu.json", "src/hukuk_mcp/arsiv_dosyalari.json", "src/hukuk_mcp/goruntu_oku.ps1"} <= adlar
     assert not [a for a in adlar if "__pycache__" in a or a.startswith(("tests/", "tools/", "docs/"))]
 
 

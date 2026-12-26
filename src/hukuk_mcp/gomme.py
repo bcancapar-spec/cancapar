@@ -47,6 +47,16 @@ E5_SMALL = ModelBilgisi(
     dosyalar={"model.onnx": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
               "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"},
     sorgu_oneki="query: ", belge_oneki="passage: ")
+# E5_SMALL'un yalniz acik karar arsiviyle egitilmis hali: once ayni kararin olay-gerekce ciftleri, sonra emsal ciftleri (bir kararin
+# olayi -> o kararda dayanilan emsal). Egitilmis agirlik 0,7, kaynak model 0,3 payla birlestirildi (tools/e5_hukuk_kur.py --pay 0.7).
+# Kullanicinin kendi dosyalari egitimde yoktur, yalniz olcumde kullanildi: dilekcelerde dayanilan 294 karar, 3386 karar icinde ilk
+# 10'da %42 yerine %51, ilk 60'ta %58 yerine %70 (2026-12-25).
+E5_HUKUK = ModelBilgisi(
+    ad="cancapar-e5-hukuk", surum="v1", boyut=384,
+    dosyalar={"model.onnx": "8330e6572e9803ab27daa3641e4f8b0070d3b92f128f959b7a86462ee40ffcbd",
+              "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"},
+    sorgu_oneki="query: ", belge_oneki="passage: ")
+ILK_MODELLER = (E5_HUKUK, E5_SMALL)  # tercih sirasi
 
 # Kullanici onayi 2026-12-22: huggingface.co/BILGEM-AI/Bilge-embedding-1B (Tubitak Bilge Community License; kosullari kullanici
 # kendi hesabiyla kabul etti). tools/bilge_cevir.py ile int8 OpenVINO bicimine cevrildi; cevrilmis hali lisansin izniyle
@@ -91,6 +101,17 @@ def model_dogrula(dizin: Path | str, bilgi: ModelBilgisi) -> None:
             raise GommeHatasi(f"model dosyasi yok: {ad}. Model sunucu tarafindan indirilmez; kurulum icin README.")
         if _sha256(p) != beklenen:
             raise GommeHatasi(f"model dosyasinin hash'i tutmuyor: {ad}. Dosya kullanilmadi.")
+
+
+def model_tani(dizin: Path | str) -> ModelBilgisi:
+    """Klasordeki modeli dosya ozetlerinden tanir. Taninmayan dosya kullanilmaz."""
+    ozet = {ad: _sha256(p) for ad in ("model.onnx", "tokenizer.json") if (p := Path(dizin) / ad).is_file()}
+    if len(ozet) < 2:
+        raise GommeHatasi("model dosyasi yok. Model sunucu tarafindan indirilmez; kurulum icin README.")
+    for b in ILK_MODELLER:
+        if b.dosyalar == ozet:
+            return b
+    raise GommeHatasi("model dosyalari taninmadi (hash tutmuyor). Dosya kullanilmadi.")
 
 
 def donusum_dogrula(dizin: Path | str, bilgi: ModelBilgisi) -> None:
@@ -306,9 +327,9 @@ class GommeDizini:
 
 
 def model_dizini_bul(yol: Optional[Path | str] = None) -> Optional[Path]:
-    """Verilen yol ya da HUKUK_GOMME_MODEL_DIR; ikisi de yoksa ~/.hukuk-mcp/modeller altindaki E5 dizini (varsa)."""
+    """Verilen yol ya da HUKUK_GOMME_MODEL_DIR; ikisi de yoksa ~/.hukuk-mcp/modeller altinda kurulu ilk model."""
 
-    for aday in (yol, os.environ.get("HUKUK_GOMME_MODEL_DIR"), MODELLER / f"{E5_SMALL.ad}-{E5_SMALL.surum[:7]}"):
+    for aday in (yol, os.environ.get("HUKUK_GOMME_MODEL_DIR"), *(MODELLER / f"{b.ad}-{b.surum[:7]}" for b in ILK_MODELLER)):
         if aday and Path(aday).is_dir():
             return Path(aday)
     return None

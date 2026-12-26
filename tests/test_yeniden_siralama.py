@@ -50,6 +50,7 @@ ADAYLAR = [("a", _metin(4, 1)), ("b", _metin(3, 2)), ("c", _metin(2, 3)), ("d", 
 def _sirala(yeniden, ilk=3, monkeypatch=None):
     monkeypatch.setattr(ol, "YENIDEN", ilk)
     monkeypatch.setattr(ol, "ADAY", 0)  # kelime sirasi karismasin
+    monkeypatch.setattr(ol, "ILK_PAYI", 0.0)  # yalniz buyuk modelin sirasi sinanir
     a = ol.OlayArayici(lambda: Kelimeli("kucuk"), yeniden)
     return a, [x["kimlik"] for x in a.sirala("soru", ADAYLAR)]
 
@@ -60,6 +61,32 @@ def test_buyuk_model_yalniz_ilk_adaylari_yeniden_siralar(monkeypatch):
     a, sira = _sirala(lambda: buyuk, 3, monkeypatch)
     assert sira == ["c", "b", "a", "d"]  # 'd' buyuk modele gore birinci olurdu ama ilk 3'te degildi; 3 karar x 2 parca okunur
     assert buyuk.belge == 6 and a.yeniden_durumu() == {"durum": "acik", "model": "buyuk@1"}
+
+
+def test_yeniden_siralamada_kucuk_modelin_puani_da_sayilir(monkeypatch):
+    """Iki modelin birlikte puani, buyuk modelin tek basina puanindan iyi (olcum 2026-12-26, dilekcelerdeki atiflar)."""
+    monkeypatch.setattr(ol, "ADAY", 0)
+    monkeypatch.setattr(ol, "YENIDEN", 3)
+    for pay, beklenen in ((0.0, ["c", "b", "a"]), (0.5, ["c", "b", "a"]), (2.0, ["a", "b", "c"])):
+        monkeypatch.setattr(ol, "ILK_PAYI", pay)
+        r = ol.OlayArayici(lambda: Kelimeli("kucuk"), lambda: Kelimeli("buyuk")).sirala("soru", ADAYLAR[:3])
+        assert [x["kimlik"] for x in r] == beklenen
+        assert [x["puan"][0] for x in r] == ["yeniden"] * 3
+        assert [x["puan"][1] for x in r] == sorted((x["puan"][1] for x in r), reverse=True)  # canli kolun kararlari bu puana gore yerlesir
+
+
+def test_kucuk_modelin_payi_buyuk_modelin_belirgin_tercihini_bozmaz(monkeypatch):
+    """Pay 3 iken, terimleri de verilen 72 olayda dogru karar ilk sirada 9'dan 7'ye dusuyordu (olcum 2026-12-26)."""
+    monkeypatch.setattr(ol, "ADAY", 0)
+    r = ol.OlayArayici(lambda: Kelimeli("kucuk"), lambda: Kelimeli("buyuk")).sirala("soru", [("a", _metin(2, 3)), ("b", _metin(1, 6))])
+    assert [x["kimlik"] for x in r] == ["b", "a"]
+
+
+def test_son_siralamada_bulunus_sirasinin_sozu_azalir():
+    """Bulunus sirasi ilk asamada bir kez sayildi; iki model okuduktan sonra ayni agirlikla sayilinca dogru karar geri kaliyordu."""
+    anlam, bulunus = ["a", "b", "c", "d"], ["d", "c", "b", "a"]
+    assert ol.birlestir(anlam, bulunus, 1) == ["a", "b", "d", "c"]
+    assert ol.birlestir(anlam, bulunus, 1, agirlik=ol.SON_AGIRLIK) == ["a", "b", "c", "d"]
 
 
 def test_buyuk_model_yoksa_bugunku_sira_doner_ve_sebep_soylenir(monkeypatch):
@@ -175,9 +202,9 @@ def test_grafik_birimi_yoksa_islemci_modeli_acilir(tmp_path, monkeypatch):
         raise gomme.GrafikBirimiYok("grafik birimi yok")
 
     monkeypatch.setattr(gomme, "model_dizini_bul", lambda: tmp_path)
-    monkeypatch.setattr(gomme, "model_dogrula", lambda *a: None)
+    monkeypatch.setattr(gomme, "model_tani", lambda d: gomme.E5_HUKUK)
     monkeypatch.setattr(gomme, "OvKodlayici", yok)
-    monkeypatch.setattr(gomme, "E5Kodlayici", lambda d: islemci)
+    monkeypatch.setattr(gomme, "E5Kodlayici", lambda d, b: islemci if b is gomme.E5_HUKUK else None)
     assert ol.yerel_kodlayici() is islemci
 
 
@@ -188,9 +215,9 @@ def test_grafik_birimi_deneme_metninde_bozulursa_islemci_modeli_acilir(tmp_path,
 
     islemci = Kelimeli("kucuk")
     monkeypatch.setattr(gomme, "model_dizini_bul", lambda: tmp_path)
-    monkeypatch.setattr(gomme, "model_dogrula", lambda *a: None)
+    monkeypatch.setattr(gomme, "model_tani", lambda d: gomme.E5_HUKUK)
     monkeypatch.setattr(gomme, "OvKodlayici", lambda *a, **k: Bozuk("kucuk"))
-    monkeypatch.setattr(gomme, "E5Kodlayici", lambda d: islemci)
+    monkeypatch.setattr(gomme, "E5Kodlayici", lambda d, b: islemci if b is gomme.E5_HUKUK else None)
     assert ol.yerel_kodlayici() is islemci
     grafik = Kelimeli("kucuk")
     monkeypatch.setattr(gomme, "OvKodlayici", lambda *a, **k: grafik)

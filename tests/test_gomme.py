@@ -110,6 +110,26 @@ def test_model_dogrulama_indirmez_ve_reddeder(tmp_path):
     assert gomme.E5_SMALL.dosyalar["model.onnx"].startswith("ca456c06") and gomme.E5_SMALL.boyut == 384
 
 
+def test_klasordeki_model_ozetinden_taninir_ve_hukuk_modeli_once_aranir(tmp_path, monkeypatch):
+    a, b = (gomme.ModelBilgisi(ad=ad, surum="1", boyut=4, dosyalar={x: hashlib.sha256((ad + x).encode()).hexdigest() for x in ("model.onnx", "tokenizer.json")},
+                               sorgu_oneki="", belge_oneki="") for ad in ("yeni", "eski"))
+    monkeypatch.setattr(gomme, "ILK_MODELLER", (a, b))
+    monkeypatch.setattr(gomme, "MODELLER", tmp_path)
+    monkeypatch.delenv("HUKUK_GOMME_MODEL_DIR", raising=False)
+    assert gomme.model_dizini_bul() is None
+    for m in (b, a):  # yalniz eski kuruluyken o, yenisi kurulunca yenisi
+        d = tmp_path / f"{m.ad}-1"
+        d.mkdir()
+        for x in m.dosyalar:
+            (d / x).write_bytes((m.ad + x).encode())
+        assert gomme.model_dizini_bul() == d and gomme.model_tani(d) is m
+    (tmp_path / "yeni-1" / "tokenizer.json").write_bytes(b"baska")
+    with pytest.raises(gomme.GommeHatasi, match="tanin"):
+        gomme.model_tani(tmp_path / "yeni-1")
+    with pytest.raises(gomme.GommeHatasi, match="yok"):
+        gomme.model_tani(tmp_path)
+
+
 def test_modul_agir_bagimliliklari_ust_duzeyde_yuklemez():
     for m in ("onnxruntime", "tokenizers"):
         sys.modules.pop(m, None)

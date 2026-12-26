@@ -180,6 +180,36 @@ def test_siralama_anlam_ve_kelime_sirasini_birlestirir():
     assert ol.birlestir(["a"], []) == ["a"]
 
 
+# ------------------------------------------------------------------ guncel karar tercihi (kullanici 2026-12-26)
+def test_yakinligi_benzer_kararlardan_guncel_olan_one_gecer():
+    assert ol.birlestir(["eski", "yeni"], [], tercih={"yeni": 1.2}) == ["yeni", "eski"]
+    anlam = [f"k{i}" for i in range(60)]
+    assert ol.birlestir(anlam, [], tercih={"k59": 1.2})[0] == "k0"  # cok uzaktaki karar yalniz yeni diye basa gecmez
+
+
+def test_guncellik_carpani_yasla_azalir_ve_yalniz_yargitay_danistayda():
+    from datetime import date
+    b = date(2026, 12, 26)
+    y = [vs.guncellik("yargitay", t, b) for t in ("2026-06-01", "2021-12-26", "2016-12-26", "1999-01-01")]
+    assert y[0] == 1 + vs.GUNCEL_PAY and y == sorted(y, reverse=True) and 1 < y[-1] < 1.01
+    assert vs.guncellik("danistay", "2026-06-01", b) == y[0] and vs.guncellik("emsal", "2026-06-01", b) == 1.0
+    assert vs.guncellik("yargitay", None, b) == 1.0 and vs.guncellik("yargitay", "bozuk", b) == 1.0
+
+
+async def test_aramada_ayni_yakinliktaki_yeni_karar_once_gelir(tmp_path, fake, monkeypatch):
+    metin = "I. DAVA Kiracı taahhüde rağmen tahliye etmemiştir. {} GEREKÇE Tahliye gerekir."
+    monkeypatch.setattr(dl, "SATIRLAR", [("1", "3. Hukuk Dairesi", "2005/1", "2006/1", "2006-03-01", metin.format("Eski dosya bilirkişi raporu keşif.")),
+                                         ("2", "3. Hukuk Dairesi", "2024/2", "2025/2", "2025-04-01", metin.format("Yeni dosya bilirkişi raporu tanık."))])
+    kok, db = dl._kur(tmp_path)
+    v, _ = vs.Veriseti.ac(kok, db, tmp_path / "yok.json")
+    ara = lambda **ek: [x["esas_no"] for x in v.olay_tara(kok, OLAY, "tahliye", ol.OlayArayici(lambda: Anlam()), birim_kodu="H3", **ek)["sonuclar"]]  # noqa: E731
+    from datetime import date
+    assert ara() == ["2024/2"]  # ayni metinli kararlardan guncel olan gosterilir, eskisi benzer listesindedir
+    assert ara(olay_gunu=date(2024, 1, 1)) == ["2024/2"]
+    monkeypatch.setattr(vs, "guncellik", lambda *a: 1 / 0)  # olay eskiyse donemin karari geri itilmez: carpan hic sorulmaz
+    ara(olay_gunu=date(2004, 1, 1))
+
+
 def test_gerekce_parcasi_olaya_en_yakin_gerekcedir():
     m = ("3. Hukuk Dairesi 2022/1 E. , 2023/2 K.\n\nI. DAVA\nDavacı vekili; kiraya verdiği yeri geri istemiştir.\n"
          "V. TEMYİZ\n3. Gerekçe\n" + "Kiracı tahliye taahhüdü ile bağlıdır. " * 40 + "\n" + "Sanık ceza almıştır. " * 70 + "\n")

@@ -61,6 +61,18 @@ def test_depodaki_metin_asil_dosyayla_ayni(kurulu, tmp_path):
     v.close()
 
 
+def test_blok_blok_okuma_ayni_metinleri_verir(kurulu, tmp_path):
+    kok, db, r = kurulu
+    d = md.MetinDeposu(md.depo_yolu(db))
+    b = d.bloklar()
+    assert sum(n for _, n in b) == r["satir"] and all(n <= 2 for _, n in b)
+    hepsi = {k: m for ilk, _ in b for k, m in d.blok_oku(ilk).items()}
+    assert hepsi == d.oku(range(1, r["satir"] + 1))
+    with pytest.raises(md.DepoHatasi):
+        d.blok_oku(10 ** 9)
+    d.close()
+
+
 def test_yarim_kurulum_eski_depoyu_bozmaz(kurulu, monkeypatch):
     kok, db, _ = kurulu
     once = md.depo_yolu(db).read_bytes()

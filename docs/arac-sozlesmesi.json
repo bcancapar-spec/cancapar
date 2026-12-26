@@ -4,7 +4,7 @@
     "yapimci"
   ],
   "arac_tavani": 11,
-  "aciklama_butcesi_karakter": 3700,
+  "aciklama_butcesi_karakter": 3900,
   "araclar": {
     "ictihat_ara": {
       "parametreler": {
@@ -278,7 +278,8 @@
         },
         "madde": {
           "tur": "string",
-          "zorunlu": true
+          "zorunlu": false,
+          "varsayilan": ""
         },
         "fikra": {
           "tur": [
@@ -390,6 +391,7 @@
     "mevzuat_dogrulanmadi",
     "mevzuat_uygulama_kaydi",
     "mevzuat_yerel_kopya",
+    "mevzuat_goruntuden_okundu",
     "mevzuat_metin_kesildi",
     "anlamsal_aday",
     "anlamsal_kapali",

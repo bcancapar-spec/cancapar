@@ -57,3 +57,11 @@ def test_arsiv_klasoru_ayar_verilmeden_bulunur(tmp_path, monkeypatch):
     assert Settings.from_env().veriseti_dir == tmp_path / "veriseti"
     monkeypatch.setenv("HUKUK_VERISETI_DIR", str(tmp_path / "baska"))
     assert Settings.from_env().veriseti_dir == tmp_path / "baska"
+
+
+def test_genelge_ve_kurum_yonetmeligi_adlari_da_gelir_eksik_teblig_listesi_tam_sayilmaz(tmp_path):
+    ayar = Settings(home=tmp_path)
+    store = Store(ayar.db_path)
+    yerlesik.yerlestir(ayar, store)
+    assert store.mevzuat_katalog_durum("CB_GENELGE")["tamam"] and store.mevzuat_katalog_durum("KKY")["kayit"] > 4000
+    assert not (store.mevzuat_katalog_durum("TEBLIGLER") or {}).get("tamam")

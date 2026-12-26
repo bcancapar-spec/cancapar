@@ -1,0 +1,792 @@
+{
+ "tarih": "2026-12-26",
+ "surum": "0.5.0",
+ "aciklama": "Yayimlanan 72 olay, gercek sunucu (hukuk-mcp, stdio) ve butun veri seti ile; terimler verilir, daire ve yil verilmez. Ag yok. Arama: kelime dizini + anlam dizini, 190 aday, iki modelin birlikte puani.",
+ "ozet": {
+  "butun": {
+   "olay": 72,
+   "ilk1": 11,
+   "ilk5": 22,
+   "ilk10": 22,
+   "ilk25": 28,
+   "ortalama_sn": 18.9,
+   "en_uzun_sn": 30.3
+  },
+  "onceki_yontemin_ayarlandigi_ya_da_olculdugu_48": {
+   "olay": 48,
+   "ilk1": 7,
+   "ilk5": 15,
+   "ilk10": 15,
+   "ilk25": 21,
+   "ortalama_sn": 19.0,
+   "en_uzun_sn": 30.3
+  },
+  "kalan_24": {
+   "olay": 24,
+   "ilk1": 4,
+   "ilk5": 7,
+   "ilk10": 7,
+   "ilk25": 7,
+   "ortalama_sn": 18.7,
+   "en_uzun_sn": 28.1
+  }
+ },
+ "onceki_yontem": {
+  "nasil": "Ayni gun, ayni modellerle, sunucu yerine kayitli model puanlariyla benzetim; adaylar yalniz kelime dizininden, son sirada yalniz buyuk modelin puani, guncel karar tercihi yok.",
+  "butun": {
+   "olay": 72,
+   "ilk1": 9,
+   "ilk5": 19,
+   "ilk10": 23,
+   "ilk25": 27
+  },
+  "48": {
+   "olay": 48,
+   "ilk1": 8,
+   "ilk5": 16,
+   "ilk10": 19,
+   "ilk25": 20
+  }
+ },
+ "not": "Ayar (ILK_PAYI) bu 72 olay ile yayimlanmayan 355 dilekce ve dava sorusuna birlikte bakilarak secildi; ayri tutulan sinama kumesi yoktur.",
+ "gruplar": {
+  "olay-seti/gelistirme": {
+   "set_sha256": "49bab72e961996b53017f45b03ebc0a9c2a404bc398088c1c9e2b342de77fda5",
+   "ozet": {
+    "dairesi_bulunan": 11,
+    "soru": 12,
+    "hedef_ilk25": 3,
+    "hedef_ilk10": 3,
+    "hedef_ilk5": 3,
+    "hedef_ilk1": 2,
+    "en_uzun_sn": 28.1,
+    "ortalama_sn": 19.1
+   },
+   "sorular": [
+    {
+     "ad": "site_yonetimi",
+     "daire": "H3",
+     "yil": 2024,
+     "hedef": "1011161700",
+     "hedef_sira": null,
+     "sure_sn": 28.1,
+     "aday": 190
+    },
+    {
+     "ad": "eczane_kesinti",
+     "daire": "H3",
+     "yil": 2024,
+     "hedef": "1017794800",
+     "hedef_sira": null,
+     "sure_sn": 18.5,
+     "aday": 190
+    },
+    {
+     "ad": "kaza_danismanlik",
+     "daire": "H3",
+     "yil": 2024,
+     "hedef": "1101440600",
+     "hedef_sira": null,
+     "sure_sn": 18.0,
+     "aday": 190
+    },
+    {
+     "ad": "egitim_farki",
+     "daire": "H9",
+     "yil": 2023,
+     "hedef": "864941000",
+     "hedef_sira": null,
+     "sure_sn": 18.5,
+     "aday": 190
+    },
+    {
+     "ad": "kadro_ucret",
+     "daire": "H9",
+     "yil": 2023,
+     "hedef": "916974000",
+     "hedef_sira": null,
+     "sure_sn": 18.9,
+     "aday": 190
+    },
+    {
+     "ad": "cocuk_soyadi",
+     "daire": "H2",
+     "yil": 2022,
+     "hedef": "759405100",
+     "hedef_sira": null,
+     "sure_sn": 18.8,
+     "aday": 190
+    },
+    {
+     "ad": "nafaka_arastirma",
+     "daire": "H2",
+     "yil": 2022,
+     "hedef": "738347100",
+     "hedef_sira": null,
+     "sure_sn": 14.3,
+     "aday": 190
+    },
+    {
+     "ad": "tahkim_vekalet",
+     "daire": "H4",
+     "yil": 2022,
+     "hedef": "888235300",
+     "hedef_sira": null,
+     "sure_sn": 17.8,
+     "aday": 190
+    },
+    {
+     "ad": "sakatlik_raporlari",
+     "daire": "H4",
+     "yil": 2022,
+     "hedef": "884773400",
+     "hedef_sira": 5,
+     "sure_sn": 19.3,
+     "aday": 190
+    },
+    {
+     "ad": "istifa_emeklilik",
+     "daire": "D12",
+     "yil": 2021,
+     "hedef": "743985700",
+     "hedef_sira": 1,
+     "sure_sn": 18.9,
+     "aday": 190
+    },
+    {
+     "ad": "yetim_ek_gosterge",
+     "daire": "D12",
+     "yil": 2021,
+     "hedef": "747683200",
+     "hedef_sira": 1,
+     "sure_sn": 18.6,
+     "aday": 190
+    },
+    {
+     "ad": "emniyet_emekli",
+     "daire": "D12",
+     "yil": 2021,
+     "hedef": "699068300",
+     "hedef_sira": null,
+     "sure_sn": 19.3,
+     "aday": 190
+    }
+   ]
+  },
+  "olay-seti/sinama": {
+   "set_sha256": "49bab72e961996b53017f45b03ebc0a9c2a404bc398088c1c9e2b342de77fda5",
+   "ozet": {
+    "dairesi_bulunan": 11,
+    "soru": 12,
+    "hedef_ilk25": 4,
+    "hedef_ilk10": 4,
+    "hedef_ilk5": 4,
+    "hedef_ilk1": 2,
+    "en_uzun_sn": 25.7,
+    "ortalama_sn": 18.3
+   },
+   "sorular": [
+    {
+     "ad": "tevzi_tapu",
+     "daire": "H1",
+     "yil": 2022,
+     "hedef": "761664700",
+     "hedef_sira": null,
+     "sure_sn": 25.7,
+     "aday": 190
+    },
+    {
+     "ad": "eski_calisan",
+     "daire": "H11",
+     "yil": 2023,
+     "hedef": "936502100",
+     "hedef_sira": 1,
+     "sure_sn": 18.9,
+     "aday": 190
+    },
+    {
+     "ad": "celiskili_istinaf",
+     "daire": "H12",
+     "yil": 2022,
+     "hedef": "724186000",
+     "hedef_sira": null,
+     "sure_sn": 21.7,
+     "aday": 190
+    },
+    {
+     "ad": "muteahhit_ipotek",
+     "daire": "H6",
+     "yil": 2023,
+     "hedef": "989772400",
+     "hedef_sira": 2,
+     "sure_sn": 17.7,
+     "aday": 190
+    },
+    {
+     "ad": "is_kazasi_olum",
+     "daire": "H10",
+     "yil": 2021,
+     "hedef": "654178000",
+     "hedef_sira": null,
+     "sure_sn": 20.3,
+     "aday": 190
+    },
+    {
+     "ad": "karsilikli_bosanma",
+     "daire": "H2",
+     "yil": 2023,
+     "hedef": "985359700",
+     "hedef_sira": null,
+     "sure_sn": 15.3,
+     "aday": 190
+    },
+    {
+     "ad": "tahkim_ucret2",
+     "daire": "H4",
+     "yil": 2021,
+     "hedef": "734699800",
+     "hedef_sira": null,
+     "sure_sn": 15.1,
+     "aday": 190
+    },
+    {
+     "ad": "eksik_alan_kira",
+     "daire": "H3",
+     "yil": 2019,
+     "hedef": "524967900",
+     "hedef_sira": 1,
+     "sure_sn": 18.2,
+     "aday": 190
+    },
+    {
+     "ad": "isyeri_hirsizlik",
+     "daire": "C2",
+     "yil": 2022,
+     "hedef": "761439200",
+     "hedef_sira": null,
+     "sure_sn": 15.5,
+     "aday": 190
+    },
+    {
+     "ad": "hagb_teblig",
+     "daire": "C4",
+     "yil": 2021,
+     "hedef": "655031000",
+     "hedef_sira": null,
+     "sure_sn": 13.3,
+     "aday": 190
+    },
+    {
+     "ad": "masaj_kapatma",
+     "daire": "D10",
+     "yil": 2021,
+     "hedef": "675051900",
+     "hedef_sira": 2,
+     "sure_sn": 19.5,
+     "aday": 190
+    },
+    {
+     "ad": "arac_trafikten_men",
+     "daire": "D8",
+     "yil": 2020,
+     "hedef": "628306100",
+     "hedef_sira": null,
+     "sure_sn": 18.6,
+     "aday": 190
+    }
+   ]
+  },
+  "olay-seti/teyit": {
+   "set_sha256": "49bab72e961996b53017f45b03ebc0a9c2a404bc398088c1c9e2b342de77fda5",
+   "ozet": {
+    "dairesi_bulunan": 12,
+    "soru": 12,
+    "hedef_ilk25": 5,
+    "hedef_ilk10": 3,
+    "hedef_ilk5": 3,
+    "hedef_ilk1": 3,
+    "en_uzun_sn": 30.3,
+    "ortalama_sn": 19.4
+   },
+   "sorular": [
+    {
+     "ad": "s01",
+     "daire": "D9",
+     "yil": 2024,
+     "hedef": "1070683800",
+     "hedef_sira": 16,
+     "sure_sn": 30.3,
+     "aday": 190
+    },
+    {
+     "ad": "s02",
+     "daire": "H17",
+     "yil": 2021,
+     "hedef": "660348200",
+     "hedef_sira": null,
+     "sure_sn": 20.7,
+     "aday": 190
+    },
+    {
+     "ad": "s03",
+     "daire": "H5",
+     "yil": 2021,
+     "hedef": "688712000",
+     "hedef_sira": null,
+     "sure_sn": 17.6,
+     "aday": 190
+    },
+    {
+     "ad": "s04",
+     "daire": "H7",
+     "yil": 2022,
+     "hedef": "837977200",
+     "hedef_sira": 1,
+     "sure_sn": 19.6,
+     "aday": 190
+    },
+    {
+     "ad": "s05",
+     "daire": "C16",
+     "yil": 2019,
+     "hedef": "564831400",
+     "hedef_sira": null,
+     "sure_sn": 19.0,
+     "aday": 190
+    },
+    {
+     "ad": "s06",
+     "daire": "C10",
+     "yil": 2021,
+     "hedef": "669383800",
+     "hedef_sira": null,
+     "sure_sn": 14.1,
+     "aday": 190
+    },
+    {
+     "ad": "s07",
+     "daire": "H2",
+     "yil": 2021,
+     "hedef": "694494900",
+     "hedef_sira": 1,
+     "sure_sn": 16.2,
+     "aday": 190
+    },
+    {
+     "ad": "s08",
+     "daire": "H4",
+     "yil": 2024,
+     "hedef": "1061844400",
+     "hedef_sira": null,
+     "sure_sn": 16.7,
+     "aday": 190
+    },
+    {
+     "ad": "s09",
+     "daire": "H16",
+     "yil": 2019,
+     "hedef": "494818800",
+     "hedef_sira": 1,
+     "sure_sn": 20.6,
+     "aday": 190
+    },
+    {
+     "ad": "s10",
+     "daire": "D6",
+     "yil": 2025,
+     "hedef": "1161591800",
+     "hedef_sira": null,
+     "sure_sn": 19.4,
+     "aday": 190
+    },
+    {
+     "ad": "s11",
+     "daire": "C4",
+     "yil": 2025,
+     "hedef": "1163297000",
+     "hedef_sira": 11,
+     "sure_sn": 16.9,
+     "aday": 190
+    },
+    {
+     "ad": "s12",
+     "daire": "D5",
+     "yil": 2024,
+     "hedef": "1127389200",
+     "hedef_sira": null,
+     "sure_sn": 21.5,
+     "aday": 190
+    }
+   ]
+  },
+  "olay-seti-2/dairesiz": {
+   "set_sha256": "a8d4620f9be8e30c991b7bfb602fd591889f2a2c81f5f05fcc06167d063a4445",
+   "ozet": {
+    "dairesi_bulunan": 11,
+    "soru": 12,
+    "hedef_ilk25": 5,
+    "hedef_ilk10": 3,
+    "hedef_ilk5": 3,
+    "hedef_ilk1": 1,
+    "en_uzun_sn": 28.2,
+    "ortalama_sn": 19.1
+   },
+   "sorular": [
+    {
+     "ad": "d01",
+     "daire": "H9",
+     "yil": 2019,
+     "hedef": "552899200",
+     "hedef_sira": null,
+     "sure_sn": 28.2,
+     "aday": 190
+    },
+    {
+     "ad": "d02",
+     "daire": "H13",
+     "yil": 2020,
+     "hedef": "580804600",
+     "hedef_sira": null,
+     "sure_sn": 17.8,
+     "aday": 190
+    },
+    {
+     "ad": "d03",
+     "daire": "C2",
+     "yil": 2018,
+     "hedef": "426361400",
+     "hedef_sira": null,
+     "sure_sn": 21.5,
+     "aday": 190
+    },
+    {
+     "ad": "d04",
+     "daire": "H11",
+     "yil": 2018,
+     "hedef": "404075400",
+     "hedef_sira": null,
+     "sure_sn": 17.8,
+     "aday": 190
+    },
+    {
+     "ad": "d05",
+     "daire": "C11",
+     "yil": 2023,
+     "hedef": "1003583600",
+     "hedef_sira": null,
+     "sure_sn": 13.6,
+     "aday": 190
+    },
+    {
+     "ad": "d06",
+     "daire": "H15",
+     "yil": 2020,
+     "hedef": "647980700",
+     "hedef_sira": 3,
+     "sure_sn": 19.2,
+     "aday": 190
+    },
+    {
+     "ad": "d07",
+     "daire": "C12",
+     "yil": 2021,
+     "hedef": "670425200",
+     "hedef_sira": null,
+     "sure_sn": 17.6,
+     "aday": 190
+    },
+    {
+     "ad": "d08",
+     "daire": "H5",
+     "yil": 2018,
+     "hedef": "425691900",
+     "hedef_sira": 3,
+     "sure_sn": 18.9,
+     "aday": 190
+    },
+    {
+     "ad": "d09",
+     "daire": "D8",
+     "yil": 2021,
+     "hedef": "681966300",
+     "hedef_sira": 13,
+     "sure_sn": 19.5,
+     "aday": 190
+    },
+    {
+     "ad": "d10",
+     "daire": "H2",
+     "yil": 2025,
+     "hedef": "1204648100",
+     "hedef_sira": 1,
+     "sure_sn": 17.5,
+     "aday": 190
+    },
+    {
+     "ad": "d11",
+     "daire": "D5",
+     "yil": 2025,
+     "hedef": "1200089700",
+     "hedef_sira": 16,
+     "sure_sn": 19.9,
+     "aday": 190
+    },
+    {
+     "ad": "d12",
+     "daire": "C9",
+     "yil": 2021,
+     "hedef": "651463400",
+     "hedef_sira": null,
+     "sure_sn": 17.5,
+     "aday": 190
+    }
+   ]
+  },
+  "olay-seti-3/ayar": {
+   "set_sha256": "61633fe14c328dde72c534530a755421f81cd81fe20332d506a69958a8a2c0b4",
+   "ozet": {
+    "dairesi_bulunan": 11,
+    "soru": 12,
+    "hedef_ilk25": 5,
+    "hedef_ilk10": 4,
+    "hedef_ilk5": 4,
+    "hedef_ilk1": 1,
+    "en_uzun_sn": 29.9,
+    "ortalama_sn": 18.9
+   },
+   "sorular": [
+    {
+     "ad": "n01",
+     "daire": "D13",
+     "yil": 2022,
+     "hedef": "786642200",
+     "hedef_sira": 3,
+     "sure_sn": 29.9,
+     "aday": 190
+    },
+    {
+     "ad": "n02",
+     "daire": "C2",
+     "yil": 2025,
+     "hedef": "1152844700",
+     "hedef_sira": null,
+     "sure_sn": 16.7,
+     "aday": 190
+    },
+    {
+     "ad": "n03",
+     "daire": "D7",
+     "yil": 2024,
+     "hedef": "1123962000",
+     "hedef_sira": 1,
+     "sure_sn": 21.0,
+     "aday": 190
+    },
+    {
+     "ad": "n04",
+     "daire": "C1",
+     "yil": 2024,
+     "hedef": "1096489800",
+     "hedef_sira": null,
+     "sure_sn": 19.1,
+     "aday": 190
+    },
+    {
+     "ad": "n05",
+     "daire": "D7",
+     "yil": 2020,
+     "hedef": "637472100",
+     "hedef_sira": 19,
+     "sure_sn": 20.2,
+     "aday": 190
+    },
+    {
+     "ad": "n06",
+     "daire": "C11",
+     "yil": 2016,
+     "hedef": "223927600",
+     "hedef_sira": 2,
+     "sure_sn": 15.2,
+     "aday": 190
+    },
+    {
+     "ad": "n07",
+     "daire": "C12",
+     "yil": 2015,
+     "hedef": "141957500",
+     "hedef_sira": null,
+     "sure_sn": 14.9,
+     "aday": 190
+    },
+    {
+     "ad": "n08",
+     "daire": "H7",
+     "yil": 2025,
+     "hedef": "1145067400",
+     "hedef_sira": null,
+     "sure_sn": 19.2,
+     "aday": 190
+    },
+    {
+     "ad": "n09",
+     "daire": "C19",
+     "yil": 2015,
+     "hedef": "152990100",
+     "hedef_sira": null,
+     "sure_sn": 19.5,
+     "aday": 190
+    },
+    {
+     "ad": "n10",
+     "daire": "C2",
+     "yil": 2023,
+     "hedef": "1025992900",
+     "hedef_sira": 4,
+     "sure_sn": 15.8,
+     "aday": 190
+    },
+    {
+     "ad": "n11",
+     "daire": "H8",
+     "yil": 2026,
+     "hedef": "1209353900",
+     "hedef_sira": null,
+     "sure_sn": 19.9,
+     "aday": 190
+    },
+    {
+     "ad": "n12",
+     "daire": "C12",
+     "yil": 2022,
+     "hedef": "790205500",
+     "hedef_sira": null,
+     "sure_sn": 15.5,
+     "aday": 190
+    }
+   ]
+  },
+  "olay-seti-3/teyit": {
+   "set_sha256": "61633fe14c328dde72c534530a755421f81cd81fe20332d506a69958a8a2c0b4",
+   "ozet": {
+    "dairesi_bulunan": 12,
+    "soru": 12,
+    "hedef_ilk25": 6,
+    "hedef_ilk10": 5,
+    "hedef_ilk5": 5,
+    "hedef_ilk1": 2,
+    "en_uzun_sn": 24.9,
+    "ortalama_sn": 18.8
+   },
+   "sorular": [
+    {
+     "ad": "n13",
+     "daire": "H19",
+     "yil": 2020,
+     "hedef": "583085000",
+     "hedef_sira": null,
+     "sure_sn": 24.9,
+     "aday": 190
+    },
+    {
+     "ad": "n14",
+     "daire": "H9",
+     "yil": 2021,
+     "hedef": "634573500",
+     "hedef_sira": 1,
+     "sure_sn": 20.0,
+     "aday": 190
+    },
+    {
+     "ad": "n15",
+     "daire": "C8",
+     "yil": 2017,
+     "hedef": "390129000",
+     "hedef_sira": null,
+     "sure_sn": 14.3,
+     "aday": 190
+    },
+    {
+     "ad": "n16",
+     "daire": "C19",
+     "yil": 2020,
+     "hedef": "625101400",
+     "hedef_sira": 1,
+     "sure_sn": 13.3,
+     "aday": 190
+    },
+    {
+     "ad": "n17",
+     "daire": "H1",
+     "yil": 2024,
+     "hedef": "1042892200",
+     "hedef_sira": null,
+     "sure_sn": 20.5,
+     "aday": 190
+    },
+    {
+     "ad": "n18",
+     "daire": "IDDK",
+     "yil": 2023,
+     "hedef": "1096716500",
+     "hedef_sira": 2,
+     "sure_sn": 22.6,
+     "aday": 190
+    },
+    {
+     "ad": "n19",
+     "daire": "H22",
+     "yil": 2018,
+     "hedef": "476961100",
+     "hedef_sira": null,
+     "sure_sn": 18.5,
+     "aday": 190
+    },
+    {
+     "ad": "n20",
+     "daire": "C3",
+     "yil": 2026,
+     "hedef": "1194335200",
+     "hedef_sira": 12,
+     "sure_sn": 20.7,
+     "aday": 190
+    },
+    {
+     "ad": "n21",
+     "daire": "C10",
+     "yil": 2023,
+     "hedef": "959997100",
+     "hedef_sira": null,
+     "sure_sn": 17.0,
+     "aday": 190
+    },
+    {
+     "ad": "n22",
+     "daire": "C10",
+     "yil": 2025,
+     "hedef": "1117188800",
+     "hedef_sira": null,
+     "sure_sn": 16.7,
+     "aday": 190
+    },
+    {
+     "ad": "n23",
+     "daire": "H10",
+     "yil": 2024,
+     "hedef": "1058706200",
+     "hedef_sira": 3,
+     "sure_sn": 18.9,
+     "aday": 190
+    },
+    {
+     "ad": "n24",
+     "daire": "D3",
+     "yil": 2021,
+     "hedef": "674376100",
+     "hedef_sira": 2,
+     "sure_sn": 17.7,
+     "aday": 190
+    }
+   ]
+  }
+ }
+}

@@ -96,6 +96,13 @@ COURT_LABEL = {
 }
 
 
+def mahkeme_adi(item_type: str, birim_adi: str) -> str:
+    """'Yargıtay' + '3. Hukuk Dairesi'. Birim adi mahkemeyi zaten tasiyorsa ('Danıştay 8. Daire Başkanlığı') yinelenmez."""
+    tur, birim = COURT_LABEL.get(item_type, item_type) or "", birim_adi or ""
+    return birim if birim == tur or birim.startswith(tur + " ") else " ".join(p for p in (tur, birim) if p)
+
+
+
 _DOC_ID_OK = KIMLIK_DESENI  # parse_karar_id ile ayni gramer: aramanin verdigi kimlik getir tarafinda reddedilmez
 MAX_PAGE_ROWS = 100  # upstream tavani; bunun ustu bozuk yanit sayilir
 MAX_BODY_BYTES = 25 * 1024 * 1024
@@ -129,8 +136,7 @@ class Decision:
     kesinlesme: Optional[str]
 
     def kunye(self) -> str:
-        parts = [COURT_LABEL.get(self.item_type, self.item_type), self.birim_adi]
-        s = " ".join(p for p in parts if p)
+        s = mahkeme_adi(self.item_type, self.birim_adi)
         if self.esas_no:
             s += f", E. {self.esas_no}"
         if self.karar_no:

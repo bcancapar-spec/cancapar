@@ -36,7 +36,7 @@ künyesini ve yapılan alıntıyı resmi metinle sınar, bağlantısını verir.
 Hem sızıntının giderilmesini hem zararını istiyoruz. Hangi maddelere dayanabiliriz? Benzer Yargıtay kararlarını bul, kullanacaklarımızı teyit et, bağlantılarını da ver.
 
 **Karar arşivi (isteğe bağlı).** Sohbete "karar arşivini kur" yazın. Yaklaşık 11 milyon karar bilgisayara iner ve olay anlatımıyla aranır \
-(yaklaşık 7 GB indirme, 30 GB boş disk, en az 16 GB bellek).
+(yaklaşık 10 GB indirme, 33 GB boş disk, en az 16 GB bellek).
 
 **Sınırlar.** Hukuki görüş vermez; bulunan karar ve madde avukatın denetiminden geçmelidir. Sohbete yazılanlar kullandığınız yapay zeka \
 hizmetine gider: müvekkil adı ve kimlik bilgisi yazmayın."""
@@ -97,7 +97,7 @@ def _kaynaklar() -> list[str]:
         izlenen = [ad for ad in r.stdout.decode("utf-8").split("\0") if ad]
     except OSError:
         izlenen = []
-    return izlenen or [p.relative_to(KOK).as_posix() for p in (KOK / "src" / "hukuk_mcp").rglob("*") if p.suffix in (".py", ".json", ".txt")]
+    return izlenen or [p.relative_to(KOK).as_posix() for p in (KOK / "src" / "hukuk_mcp").rglob("*") if p.suffix in (".py", ".json", ".txt", ".ps1")]
 
 
 def klasor_kur(hedef: Path) -> None:

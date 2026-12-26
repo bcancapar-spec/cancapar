@@ -32,6 +32,8 @@ from typing import Any, Iterator, Optional, Sequence
 from . import madde_atif
 from .normalize import canonical_birim, fmt_tr, parse_date, parse_no, tr_lower
 from .kelime_dizini import KelimeDizini, daire_oyu, dizin_yolu, liste_birlestir
+from .anlam_dizini import SON_ELEME, AnlamDizini
+from .anlam_dizini import dizin_yolu as anlam_yolu
 from .metin_deposu import DepoHatasi, MetinDeposu, depo_yolu
 from .olay import ADAY, RRF_K, ModelYok, OlayArayici, ayir, gosterim, kok_listeleri, tekil
 
@@ -53,6 +55,10 @@ OY_ADAYI, OY_DAIRESI, GENEL_ADAY, DAIRE_ADAYI = 300, 4, 20, 15
 # Kok listesi varken dairesiz olay aramasi: bulunan her dairede uc listenin (ilk 400) birlesiminden 30, genelden 20 aday; kok
 # agirligi dairenin kendi kararlarindan. Olcum 2026-12-23 (docs/olay-secim-3.json): ayar 36 olayda ilk 10 9 -> 14; ayri 12 olayda 6 -> 6.
 YEREL_DERINLIK, YEREL_RRF, DAIRE_YEREL_ADAY, GENEL_YEREL_ADAY, YEREL_SIRA_RRF = 400, 10, 30, 20, 20
+# Anlam dizini aciksa: adaylar dairelerin kendi listeleri, genel liste ve anlam yakinliginin birlesik sirasindan secilir; daireleri
+# kelimeler ile anlamca yakin kararlar birlikte belirler. Olcum 2026-12-26 (427 soru): aranan karar kelimelerle 86, anlamdan 60 karar
+# eklenince 99, birlesik sirayla 134 kez aday; 260 adayla 146, ama ilk 10 artmiyor. Daire verilmisse 127, 152 ve 205.
+HAVUZ_DAIRESI, HAVUZ_DERINLIGI, HAVUZ_RRF, HAVUZ_ADAYI = 5, 1000, 120, 190
 _MAHKEME_ONEKI = {"yargitay": "Yargıtay", "danistay": "Danıştay"}
 
 
@@ -81,6 +87,15 @@ _AYM_ADLARI = {"aym": AYM_ALT_KUMELERI, "anayasa mahkemesi": AYM_ALT_KUMELERI,
                "aym norm": ("aym_norm",), "aym norm denetimi": ("aym_norm",), "norm denetimi": ("aym_norm",)}
 
 
+def daire_sec(kelimeden: Sequence[str], anlamdan: Sequence[str], n: int) -> list[str]:
+    """Iki oylamanin daire siralarindan en cok n daire; ikisinde de ustte olan once."""
+    oy: Counter = Counter()
+    for sira_listesi in (kelimeden, anlamdan):
+        for sira, b in enumerate(sira_listesi):
+            oy[b] += 1.0 / (3 + sira)
+    return [b for b, _ in oy.most_common(n)]
+
+
 def aym_alt_kumeleri(daire: str) -> Optional[tuple[str, ...]]:
     """'AYM', 'Anayasa Mahkemesi', 'AYM bireysel', 'AYM norm' -> veri setindeki AYM alt kumeleri; degilse None."""
     return _AYM_ADLARI.get(" ".join(tr_lower(daire or "").split()))
@@ -93,6 +108,24 @@ def _yil_ifadesi(alt_kumeler: Optional[tuple[str, ...]]) -> str:
 
 def _terim_deseni(t: str) -> re.Pattern:
     return re.compile(r"\s+".join(re.escape(p) for p in t.split(" ")))
+
+
+# Guncel karar tercihi (kullanici, 2026-12-26: "guncel kararlar pratikte daha cok isimize yariyor, tercih sebebi"). Yakinligi benzer
+# Yargitay ve Danistay kararlarindan yenisi one alinir. Olcum (18 ayar denendi, secim ayni sorularla yapildi): dilekcelerdeki 51 atifta
+# dogru karar ilk sirada 3'ten 5'e, ilk 10'da 25'ten 29'a; 133 olayin kurgu bolumunde ilk 10 53'ten 58'e, gercek dava bolumunde ilk 10
+# 38'den 42'ye cikti ama ilk 5 34'ten 32'ye, ilk 25 57'den 52'ye indi. Ilk 10'da son alti yilin karari %19'dan %29'a cikti. 0,5'te
+# gercek davalarda ilk sira 14'ten 10'a dusuyor. Anlam diziniyle yeniden olculdu (2026-12-26, 150 soru): ilk 1/5/10 8/42/62'den 11/45/66'ya.
+GUNCEL_PAY, GUNCEL_YARI_YIL = 0.2, 5.0
+ESKI_OLAY_YIL = 10  # bundan eski olayda donemin karari geri itilmez
+
+
+def guncellik(alt_kume: str, karar_tarihi: Optional[str], bugun: date) -> float:
+    """Siralama puaninin carpani: bir yasina kadar 1 + GUNCEL_PAY, her GUNCEL_YARI_YIL yilda payin yarisi."""
+    try:
+        yas = (bugun - date.fromisoformat((karar_tarihi or "")[:10])).days / 365.25
+    except ValueError:
+        return 1.0
+    return 1.0 + GUNCEL_PAY * 2 ** (-max(0.0, yas - 1) / GUNCEL_YARI_YIL) if alt_kume in ("yargitay", "danistay") else 1.0
 
 
 class VerisetiHatasi(RuntimeError):
@@ -254,6 +287,8 @@ class Veriseti:
         self.kelime_sebep = ""
         self.depo: Optional[MetinDeposu] = None
         self.depo_sebep = ""
+        self.anlam: Optional[AnlamDizini] = None
+        self.anlam_sebep = ""
         self._eksik: Optional[dict[str, str]] = None
 
     def _oku(self, sql: str, deger: Sequence[Any] = ()) -> list[sqlite3.Row]:
@@ -333,6 +368,10 @@ class Veriseti:
         v = cls(con, meta, kopru_yolu)
         v.kelime, v.kelime_sebep = KelimeDizini.ac(dizin_yolu(Path(db)), str(meta.get("commit")), v.kunye_sayisi)
         v.depo, v.depo_sebep = MetinDeposu.ac(depo_yolu(Path(db)), str(meta.get("commit")), v.kunye_sayisi)
+        v.anlam, v.anlam_sebep = AnlamDizini.ac(anlam_yolu(Path(db)), str(meta.get("commit")), v.kunye_sayisi)
+        if v.anlam is not None and not v.anlam.satirlar_tutuyor(v._oku):
+            v.anlam.close()
+            v.anlam, v.anlam_sebep = None, "Anlam dizininin satir numaralari bu arsivi tutmuyor; kullanilmadi."
         return v, ""
 
     def close(self) -> None:
@@ -342,6 +381,8 @@ class Veriseti:
             self.kelime.close()
         if self.depo is not None:
             self.depo.close()
+        if self.anlam is not None:
+            self.anlam.close()
 
     @property
     def kunye_sayisi(self) -> int:
@@ -491,13 +532,13 @@ class Veriseti:
 
     def olay_tara(self, kok: Path, olay: str, terimler: str, arayici: OlayArayici, *, birim_kodu: Optional[str] = None,
                   yil: Optional[int] = None, limit: int = 10, alt_kumeler: Optional[tuple[str, ...]] = None,
-                  en_eski_yil: Optional[int] = None) -> dict:
+                  en_eski_yil: Optional[int] = None, olay_gunu: Optional[date] = None) -> dict:
         """Anlatima en yakin kararlar (olay.py). Kelime dizini varsa adaylar butun veri setinden (daire ve yil istege bagli
         suzgec); yoksa daire diliminin metni taranarak bulunur. Model yoksa kelime sirasi doner."""
         t0 = time.perf_counter()
         arayici.isit()
         if self.kelime is not None:
-            aday, kapsam = self._dizinden_aday(kok, olay, terimler, birim_kodu, yil, alt_kumeler, en_eski_yil)
+            aday, kapsam = self._dizinden_aday(kok, olay, terimler, birim_kodu, yil, alt_kumeler, en_eski_yil, arayici)
         elif birim_kodu or alt_kumeler:
             aday, kapsam = self._dilimden_aday(kok, olay, terimler, arayici, birim_kodu, yil, alt_kumeler, en_eski_yil)
         else:
@@ -508,9 +549,13 @@ class Veriseti:
         havuz = ThreadPoolExecutor(1)  # madde atiflari, model ayri surecte calisirken okunur
         oylar = havuz.submit(madde_atif.sirala, [(str(s["rowid"]), m) for s, m in aday], madde_atif.paketli_siklik(), 200)
         havuz.shutdown(wait=False)
+        bugun = date.today()
+        eski_olay = olay_gunu is not None and (bugun - olay_gunu).days > ESKI_OLAY_YIL * 365
+        tercih = {} if eski_olay else {
+            str(s["rowid"]): guncellik(s["alt_kume"], s["karar_tarihi"], bugun) for s, _ in aday}
         try:
             sirali = arayici.sirala(olay, [(str(s["rowid"]), m) for s, m in aday],
-                                    YEREL_SIRA_RRF if kapsam.get("kelime_agirligi") == "daire_ici" else RRF_K)
+                                    YEREL_SIRA_RRF if kapsam.get("kelime_agirligi") in ("daire_ici", "birlesik") else RRF_K, tercih=tercih)
         except ModelYok as e:
             siralama, sebep = "kelime", str(e)
             sirali = [ayir(m) | {"kimlik": str(s["rowid"]), "benzer": []}
@@ -525,7 +570,9 @@ class Veriseti:
             sonuclar.append(s)
         out = {"birim_kodu": birim_kodu, "alt_kume": list(alt_kumeler) if alt_kumeler else None, "yil": yil,
                "en_eski_yil": en_eski_yil} | kapsam | {
-            "aday": len(aday), "siralama": siralama, "sonuclar": sonuclar, "madde_oylari": oylar.result(),
+            "aday": len(aday), "siralama": siralama, "guncel_tercihi": "" if siralama != "anlam" else
+            "eski_olay" if eski_olay else "uygulandi" if any(c > 1 for c in tercih.values()) else "",
+            "sonuclar": sonuclar, "madde_oylari": oylar.result(),
             "gosterilen": [x["kimlik"] for x in sirali[:max(0, int(limit))]],
             "madde_kararlari": lambda kimlik: (self._sonuc(kunye[kimlik]), metinler[kimlik])}
         out["sure_sn"] = round(time.perf_counter() - t0, 3)
@@ -536,15 +583,72 @@ class Veriseti:
             out["yeniden_siralama"] = arayici.yeniden_durumu()
         return out
 
+    def _anlam_sorgusu(self, arayici: Optional[OlayArayici], olay: str) -> tuple[Any, dict]:
+        """(anlatimin vektoru, dizinin durumu). Dizin ya da model yoksa vektor None: arama kelime adaylariyla surer."""
+        if arayici is None:
+            return None, {}
+        if self.anlam is None:
+            return None, {"durum": "kapali", "sebep": self.anlam_sebep}
+        try:
+            model, q = arayici.sorgu_vektoru(olay)
+        except ModelYok as e:
+            return None, {"durum": "kapali", "sebep": str(e)}
+        if model != self.anlam.model:
+            return None, {"durum": "kapali", "sebep": "Anlam dizini baska bir modelle kurulmus; yeniden kurun."}
+        return q, {"durum": "acik", "kapsam": self.anlam.kapsam}
+
+    def _anlamdan(self, q: Any, birim_kodu: Optional[str], alt_kumeler: Optional[tuple[str, ...]], kosul: list, deger: list,
+                  yil_suzgeci: bool) -> list[int]:
+        """Suzgece uyan kararlardan anlatima en yakinlari, yakindan uzaga."""
+        if birim_kodu:
+            satir = [r[0] for r in self._oku(f"SELECT rowid FROM kunye WHERE {' AND '.join(kosul)}", deger)]
+            return self.anlam.ara(q, HAVUZ_DERINLIGI, satirlar=satir)
+        aralik = None if not alt_kumeler else [(r[0], r[1]) for r in self._oku(
+            f"SELECT ilk_rowid, son_rowid FROM dosya WHERE son_rowid >= ilk_rowid AND alt_kume IN ({','.join('?' * len(alt_kumeler))})",
+            alt_kumeler)]
+        ids = [] if aralik == [] else self.anlam.ara(q, SON_ELEME if yil_suzgeci else HAVUZ_DERINLIGI, aralik)
+        if yil_suzgeci and ids:
+            uyan = {r[0] for r in self._oku(f"SELECT rowid FROM kunye WHERE rowid IN ({','.join('?' * len(ids))}) AND "
+                                            f"{' AND '.join(kosul)}", [*ids, *deger])}
+            ids = [i for i in ids if i in uyan][:HAVUZ_DERINLIGI]
+        return ids
+
+    def _birlesik_aday(self, q: Any, kokler: list, birim_kodu: Optional[str], alt_kumeler: Optional[tuple[str, ...]], donem: dict,
+                       kosul: list, deger: list) -> tuple[list[int], list[str], int]:
+        """(adaylar en iyiden baslayarak, aranan daireler, yalniz anlamdan gelen aday sayisi)."""
+        genel = self.kelime.ara(kokler, HAVUZ_DERINLIGI, birim_kodu=birim_kodu, alt_kumeler=alt_kumeler, **donem)
+        anlamdan = self._anlamdan(q, birim_kodu, alt_kumeler, kosul, deger, any(donem.values()))
+        daireler: list[str] = []
+        if not birim_kodu and not alt_kumeler:
+            oylar = [*(l[:OY_ADAYI] for l in genel), anlamdan[:OY_ADAYI]]
+            hepsi = tekil(oylar)
+            birim = dict(self._oku(f"SELECT rowid, birim_kodu FROM kunye WHERE rowid IN ({','.join('?' * len(hepsi))})", hepsi))
+            daireler = daire_sec(daire_oyu(oylar[:-1], birim, 10), daire_oyu(oylar[-1:], birim, 10), HAVUZ_DAIRESI)
+        aranan = [birim_kodu] if birim_kodu else daireler
+        yerel = self.kelime.dairelerde_ara_yerel(kokler, YEREL_DERINLIK, aranan, **donem) if aranan else []
+        if yerel is None:
+            yerel = self.kelime.dairelerde_ara(kokler, YEREL_DERINLIK, aranan, **donem)
+        listeler = [liste_birlestir(l, YEREL_RRF) for l in yerel] + [liste_birlestir(genel, RRF_K)]
+        ids = self.anlam.birlesik_sira(q, listeler, anlamdan, HAVUZ_RRF, HAVUZ_ADAYI)
+        return ids, daireler, len(set(ids) - set(tekil(listeler)))
+
     def _dizinden_aday(self, kok: Path, olay: str, terimler: str, birim_kodu: Optional[str], yil: Optional[int],
-                       alt_kumeler: Optional[tuple[str, ...]], en_eski_yil: Optional[int]) -> tuple[list, dict]:
+                       alt_kumeler: Optional[tuple[str, ...]], en_eski_yil: Optional[int],
+                       arayici: Optional[OlayArayici] = None) -> tuple[list, dict]:
         """Adaylar kelime dizininden; yalniz adaylarin metni okunur. Daire verilmezse once butun veri setinde aranir, olayin
         yogunlastigi daireler bulunur ve o dairelerde ayrica aranir (olcum: dogru daire ilk 3'te 33/36)."""
         kokler = kok_listeleri(olay, terimler)
         donem = {"yil": yil, "en_eski_yil": en_eski_yil}
+        kosul, deger = self._dilim_kosulu(birim_kodu, alt_kumeler)
+        if yil or en_eski_yil:
+            kosul.append(f"{_yil_ifadesi(alt_kumeler)}{'=' if yil else '>='}?")
+            deger.append(int(yil or en_eski_yil))
         daireler: list[str] = []
         yerel = None
-        if birim_kodu or alt_kumeler:
+        q, anlam_durumu = self._anlam_sorgusu(arayici, olay)
+        if q is not None:
+            ids, daireler, anlam_durumu["aday"] = self._birlesik_aday(q, kokler, birim_kodu, alt_kumeler, donem, kosul, deger)
+        elif birim_kodu or alt_kumeler:
             ids = tekil(self.kelime.ara(kokler, ADAY // 2, birim_kodu=birim_kodu, alt_kumeler=alt_kumeler, **donem))
         else:
             genel = self.kelime.ara(kokler, OY_ADAYI, **donem)
@@ -562,16 +666,13 @@ class Veriseti:
             ids = list(dict.fromkeys(ids))
         satirlar = self._oku(f"SELECT rowid, * FROM kunye WHERE rowid IN ({','.join('?' * len(ids))})", ids)
         metin = self._aday_metinleri(kok, satirlar)
-        kosul, deger = self._dilim_kosulu(birim_kodu, alt_kumeler)
-        if yil or en_eski_yil:
-            kosul.append(f"{_yil_ifadesi(alt_kumeler)}{'=' if yil else '>='}?")
-            deger.append(int(yil or en_eski_yil))
         kapsam = (self._oku(f"SELECT COUNT(*) FROM kunye WHERE {' AND '.join(kosul)}", deger)[0][0]
                   if kosul else self.kunye_sayisi)
         dagilim = Counter(s["mahkeme"] or s["alt_kume"] for s in satirlar)
         return [metin[i] for i in ids if i in metin], {
             "kaynak": "kelime_dizini", "satir": kapsam, "kapsam_disi_yil": 0, "aranan_daireler": daireler,
-            "kelime_agirligi": "genel" if yerel is None else "daire_ici",
+            "kelime_agirligi": "birlesik" if q is not None else "genel" if yerel is None else "daire_ici",
+            "anlam_dizini": anlam_durumu,
             "daireler": [{"daire": d, "karar": n} for d, n in dagilim.most_common(6)]}
 
     def _dilimden_aday(self, kok: Path, olay: str, terimler: str, arayici: OlayArayici, birim_kodu: Optional[str],
@@ -643,6 +744,8 @@ class Veriseti:
                 out["kok_listesi_sebep"] = self.kelime.hizli_sebep
         if self.depo is None:
             out["metin_deposu_sebep"] = self.depo_sebep
+        out["anlam_dizini"] = {"durum": "kapali", "sebep": self.anlam_sebep} if self.anlam is None else {
+            "durum": "acik", "kapsam": self.anlam.kapsam, "vektor": self.anlam.bilgi.get("vektor")}
         if not k["acik"]:
             out["kopru_sebep"] = k["sebep"]
         return out

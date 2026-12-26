@@ -495,3 +495,78 @@ def test_buyuk_model_lisansiyla_birlikte_yerine_konur(ayar, modeller, monkeypatc
 
 def test_buyuk_modelin_lisansi_kurmadan_once_soylenir():
     assert "https://bilge.gov.tr/license" in ak.TANITIM and "Bilge ile geliştirilmiştir" in ak.TANITIM
+
+
+# ------------------------------------------------------------------ anlam dizini
+def test_anlam_dizini_kunyenin_yanina_iner(ayar, modeller, monkeypatch):
+    from hukuk_mcp import anlam_dizini as ad
+
+    monkeypatch.setattr(ak, "ANLAM_DOSYALARI", tuple((x, len(x), "0" * 64) for x in ("veriseti_anlam.bin", "veriseti_anlam_ince.bin", "veriseti_anlam.json")))
+    adlar = [a.ad for a in ak.adimlari(ayar)]
+    assert adlar.index("anlam") == ak.ARAMA_ADIMLARI  # olay aramasi bu indirmeyi beklemez
+    a = ak.adimlari(ayar)[ak.ARAMA_ADIMLARI]
+    assert not a.hazir()
+
+    def indir(manifest, hedef, log, **_):
+        assert manifest["dataset"] == "Cancapar/cancapar" and len(manifest["dosyalar"]) == 3
+        hedef.mkdir(parents=True)
+        for f in manifest["dosyalar"]:
+            (hedef / f["path"]).write_bytes(f["path"].encode())
+    monkeypatch.setattr(ak, "dosyalari_indir", indir)
+    ayar.veriseti_db.parent.mkdir(parents=True, exist_ok=True)
+    a.yap(lambda m: None)
+    assert ad.dizin_yolu(ayar.veriseti_db).read_bytes() == b"veriseti_anlam.bin" and ad.kunye_yolu(ayar.veriseti_db).is_file()
+    assert ad.ince_yolu(ayar.veriseti_db).read_bytes() == b"veriseti_anlam_ince.bin"
+    assert not (ayar.veriseti_db.parent / ak.ANLAM_GECICI).exists()
+    assert not a.hazir()  # dosya yerinde ama dizin acilmiyor: hazir denmez
+
+
+# ------------------------------------------------------------------ hukuk icin egitilmis kucuk model
+def test_egitilmis_model_iner_ve_eskisinin_onune_gecer(ayar, modeller, monkeypatch):
+    """Eski surumden gelen kullanicida asil E5 kuruludur; anlam dizini egitilmis modelle kuruldugu icin o model de iner."""
+    import dataclasses
+    import hashlib
+
+    from hukuk_mcp import gomme
+
+    icerik = {"model.onnx": b"egitilmis", "tokenizer.json": b"sozluk"}
+    yeni = dataclasses.replace(gomme.E5_HUKUK, dosyalar={ad: hashlib.sha256(b).hexdigest() for ad, b in icerik.items()})
+    eski = dataclasses.replace(gomme.E5_SMALL, dosyalar={ad: hashlib.sha256(b"eski" + b).hexdigest() for ad, b in icerik.items()})
+    monkeypatch.setattr(gomme, "E5_HUKUK", yeni)
+    monkeypatch.setattr(gomme, "ILK_MODELLER", (yeni, eski))
+    d = modeller / f"{eski.ad}-{eski.surum[:7]}"
+    d.mkdir(parents=True)
+    for ad, b in icerik.items():
+        (d / ad).write_bytes(b"eski" + b)
+    a = next(x for x in ak.adimlari(ayar) if x.ad == "model")
+    assert gomme.model_dizini_bul() == d and not a.hazir()
+
+    def indir(manifest, hedef, log, **_):
+        assert manifest["model"] == "Cancapar/cancapar" and {f["path"] for f in manifest["dosyalar"]} == {f"e5-hukuk/{ad}" for ad in icerik}
+        (hedef / "e5-hukuk").mkdir(parents=True)
+        for ad, b in icerik.items():
+            (hedef / "e5-hukuk" / ad).write_bytes(b)
+    monkeypatch.setattr(ak, "dosyalari_indir", indir)
+    a.yap(lambda m: None)
+    assert a.hazir() and gomme.model_tani(gomme.model_dizini_bul()) == yeni
+    assert {p.name for p in modeller.iterdir()} == {d.name, f"{yeni.ad}-{yeni.surum[:7]}"}  # gecici klasor kalmaz, eski model silinmez
+
+
+def test_yayimlanan_anlam_dizini_arsivin_butun_satirlarini_ve_kurulan_modeli_karsilar(ayar, modeller):
+    from hukuk_mcp import gomme
+
+    boy = {ad: b for ad, b, _ in ak.ANLAM_DOSYALARI}
+    satir, boyut = 11_045_085, gomme.E5_HUKUK.boyut
+    assert boy["veriseti_anlam.bin"] == satir * boyut // 8 and boy["veriseti_anlam_ince.bin"] == satir * boyut // 2
+    assert "veriseti_anlam.json" in boy and all(len(h) == 64 for _, _, h in ak.ANLAM_DOSYALARI)
+    assert [a.ad for a in ak.adimlari(ayar)] == ["indirme", "kunye", "kelime", "metin", "kok", "model", "anlam", "kanun", "bilge"]
+
+
+def test_kurmadan_once_soylenen_indirme_ve_disk_gercek_boylari_karsilar():
+    import json
+
+    inen = json.loads(ak.MANIFEST.read_text(encoding="utf-8"))["toplam_bayt"] + sum(
+        f["size"] for m in (ak._model_manifesti(), ak._anlam_manifesti(), ak._bilge_manifesti()) for f in m["dosyalar"])
+    assert f"Yaklaşık {round(inen / 1e9)} GB indirilir, {ak.TOPLAM_DISK_GB:.0f} GB boş disk" in ak.TANITIM
+    assert ak.TOPLAM_DISK_GB >= 24.5 + 4  # arsiv + kok listesinin gecici dosyasi
+    assert ak.TOPLAM_DISK_GB >= 24.5 + sum(f["size"] for m in (ak._anlam_manifesti(), ak._bilge_manifesti()) for f in m["dosyalar"]) / 1e9 + 2

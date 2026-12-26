@@ -105,6 +105,17 @@ def test_bozuk_dizin_dosyasi_yeniden_kurulur(depo, tmp_path):
     d.kapat()
 
 
+def test_sik_anilan_eski_kanunlarin_kalkis_tarihi_bilinir(depo, tmp_path):
+    # Yerine gecen kanun kademeli yururluge girdigi icin tarih belgeden kendiliginden okunamiyordu; maddeler elle okundu (2026-12-26)
+    d = md.MaddeDizini(tmp_path / "m.sqlite3")
+    d.esitle(depo)
+    assert d.kalkan(depo, "765") == {"yeni": "5237", "tarih": "2005-06-01"}
+    assert d.kalkan(depo, "6762") == {"yeni": "6102", "tarih": "2012-07-01"}
+    assert d.kalkan(depo, "556")["yeni"] == "6769" and d.kalkan(depo, "1475") is None and d.kalkan(depo, "506") is None
+    assert md.KISMEN_KALKAN["1475"]["tarih"] == "2003-06-10" and md.KISMEN_KALKAN["506"]["yeni"] == "5510"
+    d.kapat()
+
+
 # ------------------------------------------------------------------ birlestirme
 def test_birlestir_avukatin_yazdigi_maddeyi_one_alir():
     r = md.birlestir(oylar=["a:1", "a:2", "a:3"], metinden=["a:3", "a:9"], yazilan=["b:5"])
@@ -242,6 +253,13 @@ async def test_kanun_metni_alinamazsa_arama_surer_ve_ikinci_istek_gitmez(msrv, m
     assert r["sonuc_sayisi"] > 0 and m["metin"] is None and "yerelde yok" in m["not"] and set(istenen) == {"777009"}
 
 
+async def test_guncellik_notu_yalniz_tercih_uygulaninca_yazilir(msrv):
+    srv = msrv[0] if isinstance(msrv, tuple) else msrv
+    guncel, eski = await _ara(srv), await _ara(srv, olay_tarihi="01.03.2010")
+    assert any("one alinmistir" in n for n in guncel["notlar"]) and not any("one alinmistir" in n for n in eski["notlar"])
+    assert any("donemin karari" in n for n in eski["notlar"]) and "guncel_tercihi" not in guncel["dilim"]
+
+
 async def test_kalkan_kanun_ayri_listede_ve_olay_tarihine_gore_yer_degistirir(msrv):
     srv, _, _ = msrv
     r = (await _ara(srv))["maddeler"]
@@ -300,6 +318,50 @@ async def test_dipnot_isareti_oneride_gosterilmez(msrv):
     st.mevzuat_doc_kaydet("777001", YENI.replace("tahliye taahhüdü</p>".encode(), "tahliye taahhüdü[2][3]</p>".encode()), "utf-8")
     m = (await _ara(srv))["maddeler"]["oneriler"][0]
     assert m["baslik"] == "Yazılı tahliye taahhüdü"
+
+
+# ------------------------------------------------------------------ her kararin yanindaki mevzuat uyarisi (2026-12-26)
+def _uyarilar(r):
+    return {x["esas_no"]: x["mevzuat_uyarisi"] for x in r["sonuclar"]}
+
+
+async def test_her_kararin_yaninda_mevzuat_uyarisi_durur(msrv):
+    srv, fake, _ = msrv
+    r = await _ara(srv)
+    assert r["sonuclar"] and all(x["mevzuat_uyarisi"]["durum"] == "BELIRLENEMEDI" for x in r["sonuclar"])  # tablo yok: "degismedi" denmez
+    e = _uyarilar(await _ara(srv, yil=2011))["2010/3"]  # ayni metinli kararlar tek satirda gosterilir; eskisi yil suzgeciyle gorunur
+    assert e["durum"] == "ESKI_KANUN" and "01.07.2012" in e["aciklama"] and "9901" in e["aciklama"]
+    assert any("mevzuat_uyarisi" in n and "elemez" in n for n in r["notlar"])
+    assert fake.search_calls == 0 and fake.doc_calls == 0  # uyari aga cikmaz
+
+
+async def test_mevzuat_uyarisi_olay_tarihine_gore_konusur(msrv):
+    srv, _, _ = msrv
+    e = _uyarilar(await _ara(srv, yil=2011, olay_tarihi="01.03.2010"))["2010/3"]
+    assert e["durum"] == "DEGISIKLIK_BULUNMADI" and "olay tarihinde yürürlükteydi" in e["aciklama"]
+    yeni = (await _ara(srv, yil=2021, daire="H3", olay_tarihi="01.03.2010"))["sonuclar"]
+    assert yeni and all(x["mevzuat_uyarisi"]["durum"] == "OLAYDA_YOKTU" for x in yeni)
+
+
+async def test_uyari_siralamayi_ve_listeyi_degistirmez_bozulursa_arama_surer(msrv, monkeypatch):
+    srv, _, _ = msrv
+    once = [x["esas_no"] for x in (await _ara(srv))["sonuclar"]]
+
+    def boz(*a, **k):
+        raise RuntimeError("x")
+    monkeypatch.setattr("hukuk_mcp.mevzuat_uyari.uyar", boz)
+    r = await _ara(srv)
+    assert [x["esas_no"] for x in r["sonuclar"]] == once and {x["durum"] for x in _uyarilar(r).values()} == {"BELIRLENEMEDI"}
+
+
+async def test_ayni_numarali_eski_ve_yeni_kanun_karardaki_ada_gore_ayrilir(msrv, monkeypatch):
+    # Gercek ornek: 6570 hem kalkmis kira kanunu hem yururlukteki Istanbul Tahkim Merkezi Kanunudur
+    srv, _, st = msrv
+    st.mevzuat_katalog_yaz("KANUN", [*KATALOG, MevzuatKaydi("777020", "9818", "DENEME TAHKİM MERKEZİ KANUNU", "KANUN", False, None, None, "5", None)],
+                           toplam=4, tamam=True)
+    assert _uyarilar(await _ara(srv, yil=2011))["2010/3"]["durum"] == "BELIRLENEMEDI"
+    monkeypatch.setattr(ma, "adi_yazan", lambda metinler, no, adaylar: next(i for i, (t, _) in enumerate(adaylar) if t == "MULGA"))
+    assert _uyarilar(await _ara(srv, yil=2011))["2010/3"]["durum"] == "ESKI_KANUN"
 
 
 def test_cevap_anahtari_olay_setleriyle_eslesir():

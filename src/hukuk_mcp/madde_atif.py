@@ -146,10 +146,15 @@ def alinti(metin: str, madde: str, harfli: frozenset[str] = frozenset(), pay: in
     return ""
 
 
+# Katalogda eski kanun 'TÜRK TİCARET KANUNUNUN YÜRÜRLÜKTEN KALDIRILAN HÜKÜMLERİ' adiyla durur; karar 'Turk Ticaret Kanunu' der.
+_KALINTI = re.compile(r"\s*kanun(?:unun|un|u)\s+yururlukten\s+kaldiril.*$")
+
+
 def adi_yazan(metinler: Iterable[str], no: str, adaylar: Sequence[tuple[str, str]]) -> Optional[int]:
     """Ayni numarayi tasiyan mevzuattan (tur, ad) hangisini kararlar adiyla ya da turuyle aniyor; tek degilse None."""
-    basi = [re.sub(r"\s*kanunu?$", "", sade_ad(ad)).replace(" ", "")[:20] for _, ad in adaylar]
-    kisa = [tuple(k for k, v in KISALTMALAR.items() if v == sade_ad(ad)) for _, ad in adaylar]
+    adlar = [_KALINTI.sub(" kanunu", sade_ad(ad)) for _, ad in adaylar]
+    basi = [re.sub(r"\s*kanunu?$", "", ad).replace(" ", "")[:20] for ad in adlar]
+    kisa = [tuple(k for k, v in KISALTMALAR.items() if v == ad) for ad in adlar]
     turu = {t: [i for i, (x, _) in enumerate(adaylar) if x == t] for t in ("KANUN", "KHK", "CB_KARARNAME")}
     sayili = re.compile(rf"(?<![\d/.]){re.escape(no)}\s*(?:sayili|s\.)\s*")
     anilan: set[int] = set()
@@ -162,6 +167,15 @@ def adi_yazan(metinler: Iterable[str], no: str, adaylar: Sequence[tuple[str, str
                    else "KANUN" if dvm.startswith(("kanun", "yasa")) else "")
             anilan |= adli or (set(turu[tur]) if tur and len(turu[tur]) == 1 else set())
     return anilan.pop() if len(anilan) == 1 else None
+
+
+def adi_geciyor(metin: str, ad: str) -> bool:
+    """Kanunun tam adi ya da kisaltmasi kararin herhangi bir yerinde yaziyor mu ("5846 sayili Yasa ... FSEK")."""
+    tam = _KALINTI.sub(" kanunu", sade_ad(ad))
+    t = (metin or "").translate(_ESLE)
+    taban = re.sub(r"[^a-z0-9]", "", re.sub(r"^turkiye cumhuriyeti ", "", re.sub(r"\s*kanunu?$", "", tam)))
+    return bool(taban) and taban in re.sub(r"[^a-z0-9]", "", t) or any(
+        re.search(rf"(?<![a-z]){re.escape(k)}(?![a-z])", t) for k, v in KISALTMALAR.items() if v == tam)
 
 
 def sade(madde: str, harfli: frozenset[str]) -> str:

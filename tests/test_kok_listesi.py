@@ -151,7 +151,7 @@ def test_birlesim_sabiti_yalniz_olculen_kipte_degisir(kurulu, tmp_path):
         isit = staticmethod(lambda: None)
         yeniden_durumu = staticmethod(lambda: {})
 
-        def sirala(self, olay, adaylar, rrf_k):
+        def sirala(self, olay, adaylar, rrf_k, tercih):
             gelen.append(rrf_k)
             return []
 

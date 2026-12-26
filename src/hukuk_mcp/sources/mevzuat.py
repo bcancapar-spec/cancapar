@@ -6,7 +6,10 @@
   (Word ciktisi, charset Windows-1254), tek istekte tam belge.
 - Madde agaci / getMadde / getFihrist uclari 401 (oturum ister): KULLANILMAZ. 15.1 "iki yollu getirme" bu yuzden yalniz
   (b) yoludur: tam belge indirilip bolunur, belirsizse reddedilir.
-- Ad/ifade ile sunucu tarafi arama OLCULMEDI: katalog yerelde tutulur ve yerelde aranir.
+- `data.mevzuatAdi` ile ad aramasi (canli olcum 2026-12-26, 20 istek): birden cok turde calisir. Sozcukler adda yan yana ve yazildigi
+  sirada gecmelidir; ekler kismen esnetilir, yarim sozcuk ve Turkce harfsiz yazim bulmaz, sapka sonucu degistirir. `mevzuatNo` da
+  suzer. Sayfa 20 satirdir: 100 istenince FMTY=ERROR doner. `phrase` (tam metin) sonuc vermedi; kullanilmaz.
+- Kanun, yonetmelik ve tebligler HTML, Cumhurbaskani karari ve genelgeleri PDF gelir; bir kisim PDF'in sayfalari goruntudur.
 
 Istekler Bedesten istemcisinin `_post`'undan gecer: ayni paylasilan hiz sinirlayici (ayni kurum), ayni sert durus,
 ayni FMTY=ERROR davranisi, ayni yanit boyutu tavani.
@@ -24,7 +27,7 @@ from .bedesten import UYGULAMA_ADI, BedestenClient, RawDocument, _tur_adi
 
 KATALOG_PATH = "/mevzuat/searchDocuments"
 BELGE_PATH = "/mevzuat/getDocumentContent"
-KATALOG_SAYFA = 20  # probe'da olculen boyut; daha buyugu olculmedi
+KATALOG_SAYFA = 20  # sitenin kabul ettigi boyut (100 istenince hata doner, 2026-12-26)
 MAX_KATALOG_SATIR = 100
 # Madde ayristirici 2026-12-19 canli dogrulandi (kullanici onayi; docs/s12-ayristirici-dogrulama.json): 5 kanun
 # (6098, 4721, 6100, 5237, 6698), 15 madde bagimsiz bir kaynakla metin uyumlu (13 birebir, 2 yalniz dipnot isareti farki), 3 mulga/iptal
@@ -36,6 +39,15 @@ AYRISTIRICI_DOGRULANDI = True
 def katalog_govdesi(tur: str, sayfa: int) -> dict[str, Any]:
     return {"data": {"pageSize": KATALOG_SAYFA, "pageNumber": int(sayfa), "mevzuatTurList": [tur]},
             "applicationName": UYGULAMA_ADI, "paging": True}
+
+
+def arama_govdesi(turler: list[str], ad: str = "", no: str = "") -> dict[str, Any]:
+    veri: dict[str, Any] = {"pageSize": KATALOG_SAYFA, "pageNumber": 1, "mevzuatTurList": list(turler)}
+    if no:
+        veri["mevzuatNo"] = no
+    if ad:
+        veri["mevzuatAdi"] = ad
+    return {"data": veri, "applicationName": UYGULAMA_ADI, "paging": True}
 
 
 def mevzuat_belge_govdesi(mevzuat_id: str) -> dict[str, Any]:
@@ -66,7 +78,7 @@ def kayit_ayristir(x: dict[str, Any]) -> MevzuatKaydi:
     mid = _metin(x.get("mevzuatId"))
     if not mid or not KIMLIK_DESENI.match(mid):
         raise SourceChanged("mevzuat satirinda mevzuatId yok/gecersiz")
-    ad = _metin(x.get("mevzuatAdi"))
+    ad = _metin(" ".join(str(x.get("mevzuatAdi") or "").split()))  # uzun adlar kaynakta satir sonu tasir
     if not ad:
         raise SourceChanged("mevzuat satirinda mevzuatAdi yok")
     rg = parse_date(_metin(x.get("resmiGazeteTarihi")))
@@ -94,7 +106,14 @@ class MevzuatClient:
         await self.b.aclose()
 
     async def katalog_sayfasi(self, tur: str, sayfa: int) -> tuple[list[MevzuatKaydi], int]:
-        j = await self.b._post(KATALOG_PATH, katalog_govdesi(tur, sayfa), validate=_katalog_cevabi_mi, op="mevzuat-katalog")
+        return await self._liste(katalog_govdesi(tur, sayfa))
+
+    async def ara(self, turler: list[str], ad: str = "", no: str = "") -> tuple[list[MevzuatKaydi], int]:
+        """Sitede ada ya da numaraya gore ilk sayfa ve toplam kayit sayisi."""
+        return await self._liste(arama_govdesi(turler, ad, no))
+
+    async def _liste(self, govde: dict[str, Any]) -> tuple[list[MevzuatKaydi], int]:
+        j = await self.b._post(KATALOG_PATH, govde, validate=_katalog_cevabi_mi, op="mevzuat-katalog")
         dd = j["data"]
         satirlar = [x for x in dd["mevzuatList"] if isinstance(x, dict)]
         if len(satirlar) != len(dd["mevzuatList"]):

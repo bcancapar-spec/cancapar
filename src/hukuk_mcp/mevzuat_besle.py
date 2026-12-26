@@ -14,7 +14,7 @@ import dataclasses
 import pathlib
 from datetime import datetime, timedelta, timezone
 
-from . import mevzuat_madde as mm
+from . import goruntu_oku
 from .config import Settings
 from .errors import HardStop, UpstreamError
 from .ids import parse_mevzuat_ref
@@ -83,7 +83,7 @@ async def besle(client: MevzuatClient, store: Store, referanslar: list[str], *, 
         istenen += 1
         try:
             raw = await _belge(client, mid, bekle)
-            _, kodlama = mm.html_metne(raw.content)
+            kodlama = goruntu_oku.kodlama(raw.content)
         except (RateLimited, HardStop) as e:
             neden = "sert durus" if isinstance(e, HardStop) else "yerel hiz sirasi bosalmadi" if e.source == "yerel" else "site 429 verdi"
             durdu, gecici, sebep = True, isinstance(e, RateLimited) and e.source == "yerel", neden + ": durduruldu, yeniden denenmedi"

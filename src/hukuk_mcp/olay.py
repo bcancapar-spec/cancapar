@@ -21,7 +21,8 @@ import threading
 import time
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Callable, Optional, Sequence
+from types import MappingProxyType
+from typing import Any, Callable, Mapping, Optional, Sequence
 
 from .parca import parcala
 
@@ -33,6 +34,10 @@ SERI_ESIGI = 0.99  # olcum: bu esigin ustundeki ciftlerde metin en az %80 ayni (
 RRF_K, ANLAM_AGIRLIGI = 60, 2.0
 VEKTOR_TAVANI = 8_000_000  # model basina bellekte tutulan vektor sayisi x boyut (~32 MB)
 YENIDEN = 40  # buyuk modelin yeniden siraladigi karar; olcum: butun adaylari siralamakla ayni isabet (29/48), daha kisa sure
+# Son siralama: iki modelin puani birlikte (buyuk + ILK_PAYI x kucuk) ve bulunus sirasinin sozu ilk asamadakinin yarisi. Olcum
+# (2026-12-26; dogru karar ilk 1/5/10/25): terimleri verilen 72 olayda 9/21/24/27 -> 12/21/23/27, terimsiz 355 dilekce ve dava
+# sorusunda 3/15/28/42 -> 3/26/41/59. Pay 3 ikincide 48'e cikiyor ama birincide ilk sirayi 7'ye dusuruyordu; 1-2 arasi yakin.
+ILK_PAYI, SON_AGIRLIK = 1.5, 4.0
 YENIDEN_BELLEK_GB = 5.0  # BILGE acikken olculen ek kullanim ~3,4 GB; ustu bilgisayarin geri kalanina
 BOSTA_SN = 600.0
 
@@ -125,14 +130,17 @@ def yerel_kodlayici() -> Any:
     if dizin is None:
         raise ModelYok("gomme modeli bu bilgisayarda yok")
     try:
-        gomme.model_dogrula(dizin, gomme.E5_SMALL)
-        k = gomme.OvKodlayici(dizin, gomme.E5_SMALL, "model.onnx", gomme.GRAFIK_ONBELLEGI)
+        bilgi = gomme.model_tani(dizin)
+    except (gomme.GommeHatasi, OSError):
+        raise ModelYok("model dosyalari dogrulanamadi") from None
+    try:
+        k = gomme.OvKodlayici(dizin, bilgi, "model.onnx", gomme.GRAFIK_ONBELLEGI)
         k.kodla(["deneme"], "sorgu")
         return k
     except Exception:  # noqa: BLE001  # paket, cihaz ya da surucu: islemci yolu ayni sonucu yavas verir
         pass
     try:
-        return gomme.E5Kodlayici(dizin)
+        return gomme.E5Kodlayici(dizin, bilgi)
     except ImportError as e:
         raise ModelYok(f"eksik paket: {e.name}") from None
     except (gomme.GommeHatasi, OSError):
@@ -190,11 +198,21 @@ def yeniden_on_durumu() -> dict:
     return {"durum": "acik", "sebep": "grafik birimi ve bos bellek ilk aramada denetlenir"}
 
 
-def birlestir(anlam: Sequence[str], kelime: Sequence[str], rrf_k: int = RRF_K) -> list[str]:
-    """Agirlikli RRF; esitlikte anlam sirasi korunur. Yalniz anlam sirasindaki kimlikler doner."""
+def birlestir(anlam: Sequence[str], kelime: Sequence[str], rrf_k: int = RRF_K,
+              tercih: Mapping[str, float] = MappingProxyType({}), agirlik: float = ANLAM_AGIRLIGI) -> list[str]:
+    """Agirlikli RRF; esitlikte anlam sirasi korunur. Yalniz anlam sirasindaki kimlikler doner. tercih: {karar: carpan}; yakinligi
+    benzer kararlardan hangisinin one alinacagi."""
     k = {x: i for i, x in enumerate(kelime)}
-    puan = {x: ANLAM_AGIRLIGI / (rrf_k + i + 1) + (1.0 / (rrf_k + k[x] + 1) if x in k else 0.0) for i, x in enumerate(anlam)}
-    return sorted(anlam, key=lambda x: -puan[x])
+    puan = {x: agirlik / (rrf_k + i + 1) + (1.0 / (rrf_k + k[x] + 1) if x in k else 0.0) for i, x in enumerate(anlam)}
+    return sorted(anlam, key=lambda x: -puan[x] * tercih.get(x, 1.0))
+
+
+def _karar_puani(ps: Sequence[tuple], puan: Any) -> dict[str, float]:
+    """{karar: en yakin parcasinin puani}"""
+    out: dict[str, float] = {}
+    for p, x in zip(ps, puan):
+        out[p[0]] = max(out.get(p[0], -2.0), float(x))
+    return out
 
 
 def _en_iyi(ps: Sequence[tuple], puan: Any) -> list[str]:
@@ -303,35 +321,62 @@ class OlayArayici:
             bellek.popitem(last=False)
         return V @ self._kodla(ad, [olay], "sorgu")[0], V
 
+    def sorgu_vektoru(self, olay: str) -> tuple[str, Any]:
+        """(ilk modelin kimligi, anlatimin vektoru); anlam dizininde arama icin. Model yoksa ModelYok."""
+        with self._kilit:
+            v = self._kodla("ilk", [olay], "sorgu")[0]
+            self._son = time.monotonic()
+            return str(getattr(self._model["ilk"], "kimlik", "")), v
+
+    def yakin(self, kimlik: str, metinler: Sequence[str], ifade: str, bekle_sn: float = 5.0) -> list[float]:
+        """Metinlerin ifadeye anlam yakinligi (kucuk model); kimlik ayni kaldikca metinler yeniden okutulmaz. Model yoksa ya da
+        o sirada bir olay aramasinda calisiyorsa ModelYok."""
+        if not self._kilit.acquire(timeout=bekle_sn):
+            raise ModelYok("model baska bir aramada calisiyor")
+        try:
+            puan, _ = self._puanla("ilk", [(kimlik, i, "", t) for i, t in enumerate(metinler)], ifade)
+            self._son = time.monotonic()
+        finally:
+            self._kilit.release()
+        self._zamanla(BOSTA_SN)
+        return [float(p) for p in puan]
+
     # ------------------------------------------------------------ siralama
-    def sirala(self, olay: str, adaylar: Sequence[tuple[str, str]], rrf_k: int = RRF_K) -> list[dict]:
-        """adaylar: kelime sirasiyla [(kimlik, metin)]. Donus: {'kimlik', 'olay', 'ek', 'ek_rol', 'puan', 'benzer': [kimlik...]};
-        ek = anlatima en yakin gerekce (basliksiz kararda govde) parcasi; puan = (asama, en yakin parcanin puani), yalniz ayni
-        asamadakiler karsilastirilir."""
+    def sirala(self, olay: str, adaylar: Sequence[tuple[str, str]], rrf_k: int = RRF_K,
+               tercih: Mapping[str, float] = MappingProxyType({})) -> list[dict]:
+        """adaylar: bulunus sirasiyla (kelime ya da birlesik sira) [(kimlik, metin)]; ilk ADAY/2'sinin sirasi puana katilir.
+        Donus: {'kimlik', 'olay', 'ek', 'ek_rol', 'puan', 'benzer': [kimlik...]}; ek = anlatima en yakin gerekce (basliksiz
+        kararda govde) parcasi; puan = (asama, kararin puani), yalniz ayni asamadakiler karsilastirilir. tercih yalniz son
+        siralamada uygulanir; hangi kararin buyuk modele gidecegini degistirmez."""
         kelime = [kim for kim, _ in adaylar[:ADAY // 2]]
         ps = [(kim, i, rol, t) for kim, m in adaylar for i, (rol, t) in enumerate(parcalar(m))]
         if not ps:
             return []
         with self._kilit:
             puan, V = self._puanla("ilk", ps, olay)
-            sira = birlestir(_en_iyi(ps, puan), kelime, rrf_k)
+            ilk_sira = _en_iyi(ps, puan)
+            sira = birlestir(ilk_sira, kelime, rrf_k)
             asama = dict.fromkeys(sira, "ilk")
+            en: dict[str, float] = {}
             if "yeniden" in self._ac:
                 on = set(sira[:YENIDEN])
                 ix = [j for j, p in enumerate(ps) if p[0] in on]
                 on_ps = [ps[j] for j in ix]
                 try:
                     p2, _ = self._puanla("yeniden", on_ps, olay)
-                    sira = birlestir(_en_iyi(on_ps, p2), [k for k in kelime if k in on], rrf_k) + sira[YENIDEN:]
+                    buyuk, kucuk = _karar_puani(on_ps, p2), _karar_puani(on_ps, puan[ix])
+                    en = {x: buyuk[x] + ILK_PAYI * kucuk[x] for x in buyuk}
+                    sira = birlestir(sorted(en, key=lambda x: -en[x]), [k for k in kelime if k in on], rrf_k, tercih, SON_AGIRLIK) + sira[YENIDEN:]
                     puan[ix] = p2  # yalniz ayni kararin parcalari birbiriyle karsilastirilir
                     asama |= dict.fromkeys(on, "yeniden")
                     self._durum = {"durum": "acik", "model": self._model["yeniden"].kimlik}
                 except ModelYok as e:
                     self._durum = {"durum": "kapali", "sebep": str(e)}
+            if "yeniden" not in asama.values():
+                sira = birlestir(ilk_sira, kelime, rrf_k, tercih)
             self._son = time.monotonic()
         self._zamanla(BOSTA_SN)
         ek: dict[str, tuple[str, str]] = {}
-        en: dict[str, float] = {}
         for j in (-puan).argsort(kind="stable"):
             en.setdefault(ps[j][0], float(puan[j]))
             if ps[j][1]:

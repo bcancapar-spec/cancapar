@@ -84,6 +84,16 @@ Her adım aynı sırayla yürüdü: önce ihtiyaç ve kural yazıldı, sonra tes
 - **Donanım farkı:** BİLGE yalnız Intel grafik biriminde çalışır; olmayan bilgisayara inmez. Katkısı 48 olaylık ölçümde 26'dan 29'a çıkmasıdır; onsuz da arama çalışır.
 - **Örnek soru:** doğal dille yazılmış bir olay (üst kattan su sızması) sayfaların başına, uzantı tanıtımına ve sunucunun hazır sorusuna (`ornek_olay`) kondu. Üç deneme anlatımından en isabetli sonucu veren seçildi.
 
+### 26 Aralık: anlam dizini, eğitilmiş küçük model, yönetmelikler (0.5.0)
+- **İstek:** kararlar yalnız kelimeyle değil anlamla da bulunsun; yeni tarihli Yargıtay ve Danıştay kararları öne alınsın; yönetmelik ve genelgelere de erişilsin; bulunan kararın dayandığı mevzuat bugün hala geçerli mi, sistem söylesin.
+- **Eğitilmiş küçük model:** çok dilli küçük model, yalnız herkese açık karar arşiviyle Türk hukukuna uyarlandı. Avukatın kendi dosyaları eğitimde kullanılmadı. Ayrıntı [model sayfasındadır](https://huggingface.co/Cancapar/cancapar/blob/main/e5-hukuk/README.md).
+- **Anlam dizini:** gerekçesi olan 5.798.422 kararın vektörü çıkarıldı; bu iş geliştirme bilgisayarında yaklaşık 19 saat sürdü. Kuran kişi beklemez, hazır dizin iner (2,7 GB). Dizinde karar metni yoktur.
+- **Aday seçimi ve sıralama:** kelimeyle ve anlamla bulunanlar tek sırada birleşiyor; son sırada iki modelin puanı birlikte sayılıyor.
+- **Mevzuat uyarısı:** kararın dayandığı esasa ilişkin madde sonradan değişmiş ya da kanun kalkmışsa sonuçta yazılıyor. Uyarı kararı elemez ve geriye atmaz; emin olunamayan yerde "belirlenemedi" denir.
+- **Güncel karar tercihi:** yakınlığı benzer kararlardan yeni olan öne alınıyor. Olay on yıldan eskiyse uygulanmıyor.
+- **Yönetmelik, tebliğ, genelge:** adıyla ya da resmi site bağlantısıyla isteniyor, metin resmi siteden alınıyor. Kurum yönetmelikleri (4.048) ve genelgelerin (29) ad listesi pakettedir. Tebliğ adları alınırken site 429 verdi; iş o anda durduruldu ve yeniden denenmedi. 5.011 tebliğin 1.660'ının adı alınabilmişti; eksik liste pakete konmadı, sorulan tebliğ sitede aranıyor.
+- **Ofis modeli denendi, alınmadı:** avukatın kendi dilekçelerinden öğrenen ayrı bir düzen yalnız onun bilgisayarında denendi. Kazanç, aynı kararın birden çok dosyada geçmesinden kaynaklanıyordu; bu sorular ayrılınca kazanç kalmadı.
+
 ## 5. Kanıt nasıl çalışır
 
 Sohbetteki model bir kararı ya da maddeyi kullanmadan önce sınar. Kararda `ictihat_dogrula`, maddede `mevzuat_getir` (alıntı ve gerekirse olay tarihiyle) çağrılır. Cevaptaki `kanit` alanı avukata olduğu gibi gösterilebilir. Gerçek bir örnek:
@@ -120,12 +130,18 @@ Kanıtın sınırı da kanıtta yazılıdır: metnin varlığı gösterilir, kar
 | Yeni aday seçimi, ayrı tutulan 12 olay | İlk 10'da 6 iken yine 6; düşmedi, artmadı | geçti |
 | Hız, 24 olay, uygulamanın başlattığı komutla | Ortalama 37,8 saniyeden 24,9'a; en uzun 56,0'dan 52,5'e | geçti |
 | Resmi site de aranırken ilk cevap (5 olay) | 30-43 saniye, önce 50-60; arka plandaki okuma bittikten sonra tekrarı 2-4 saniye | |
+| 0.5.0, daire verilmeden, yayımlanan 72 olay, programın kendi komutuyla | Kaynak karar ilk sırada 11, ilk 10'da 22, ilk 25'te 28 olayda; 0.4.0'ın yöntemiyle 9, 23 ve 27 | |
+| 0.5.0, gerçek dilekçelerde dayanılan 294 karar, yalnız metin verilerek | İlk 5'te 13 iken 24, ilk 10'da 22 iken 37, ilk 25'te 37 iken 51; ilk sırada 3 iken 2 | |
+| 0.5.0, gerçek dosyalardan 61 soru | İlk 10'da 3 iken 4, ilk 25'te 5 iken 8 | |
+| 0.5.0, arama süresi (72 olay) | Ortalama 18,9 saniye, en uzun 30,3 | |
 | Uygulanacak madde ilk 5'te, yöntemin seçildiği 48 olay | 38 | |
 | Uygulanacak madde ilk 5'te, ayrı tutulan 24 olay | 21 | |
 | Resmi siteden yeni karar kolu (24 olay) | En yakın üç yeni karardan biri 6 olayda geldi (şart 18) | **geçmedi** |
 | Avukat puanı, 8 olayın ilk 3 kararı (24 karar) | 11 doğrudan emsal, 9 kısmen ilgili, 4 ilgisiz | |
 
-Yeni aday seçiminin kazancı her yerde aynı değildir: 24 olayın ilk yarısında kaynak kararı ilk 10'a giren olay 2'den 6'ya çıktı, ikinci yarısında 3'ten 2'ye indi. Uygulanacak madde anahtarını yapay zeka hazırladı; avukat denetiminden geçmedi.
+0.5.0'ın kazancı dilekçe metniyle aramadadır. Yayımlanan 72 olayda ilk 10 değişmedi: eski yöntemin ayarlandığı 48 olayda 19'dan 15'e indi, kalan 24 olayda 4'ten 7'ye çıktı. Ayar bu sorulara bakılarak seçildi, ayrı tutulan bir sınama kümesi yoktur. Eski yöntemin sayıları aynı modellerle yapılan benzetimdir. Madde önerisi 0.5.0 ile yeniden ölçülmedi.
+
+23 Aralık'taki aday seçiminin kazancı da her yerde aynı değildi: 24 olayın ilk yarısında kaynak kararı ilk 10'a giren olay 2'den 6'ya çıktı, ikinci yarısında 3'ten 2'ye indi. Uygulanacak madde anahtarını yapay zeka hazırladı; avukat denetiminden geçmedi.
 
 Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. Yapay zekaya yaptırılan puanlama avukatınkiyle ancak yarı yarıya örtüştü; bu yüzden kalite kararı yalnız yapay zeka puanına dayandırılmadı.
 
@@ -148,16 +164,20 @@ Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. 
 
 - **Aynı anda iki arama birbirinin satırını alabiliyordu.** 0.2.1 ve öncesinde karar arşivinin künye dizini kilitsiz okunuyordu. Aynı anda iki istek gelirse arama hata verebiliyor, seyrek olarak bir isteğe ötekinin karar satırı dönebiliyordu. Yük altında düşen bir test araştırılınca bulundu; 0.3.0'da okuma tek sıraya alındı ve bunu sınayan test eklendi. Teyit aracı bu dizinden yalnız adayı alır ve sonucu resmi metinle ayrıca karşılaştırır; bozuk bir aday teyidin çıkmamasına yol açabilirdi.
 
+- **Tahmin ölçümün yerini tutmadı.** Anlam dizini kurulmadan önce, 294 dilekçe sorusunda aranan kararın 95 kez aday olacağı hesaplanmıştı. Dizin bitince aynı yöntemle 59 çıktı. Tahmin rastgele seçilmiş 16.000 karardan bütün arşive genişletilmişti ve iyimserdi. Aday seçimi bunun üzerine yeniden kuruldu.
+
+- **Ölçü kullanım biçimine uymalıdır.** Yeni sıralama önce yalnız olay metniyle ölçüldü ve iyi göründü. Gerçek kullanımda sohbetteki model hukuki terimleri de verir; aynı olaylar terimleriyle ölçülünce doğru kararın ilk sırada çıkması 9'dan 7'ye düşüyordu. Ayar yayından önce iki kullanımda birden ölçülerek değiştirildi.
+
 ## 8. Bilinen eksikler
 
 - Arşiv 2026'nın bir bölümünü içermiyor; yeni kararlar yalnız resmi siteden, sınırlı sayıda gelir.
 - 205 temel kanunun metni pakette yoktur; arşiv kurulumunun son adımı bunları resmi siteden 10 saniye arayla alır. Arşivsiz kurulumda her kanun ilk gerektiğinde kendiliğinden gelir.
 - Madde önerisi bulunan kararlara dayanır. Yeni çıkan kanunun maddesi, ona dayanan karar az olduğu için geride kalabilir.
-- Aranan karar bazı olaylarda aday listesine hiç girmiyor (daire verilmeyen 48 olayın 22'si). Sıralama ne kadar iyi olursa olsun bu kararlar bulunamaz.
+- Aranan karar bazı olaylarda aday listesine hiç girmiyor (0.5.0'da, daire verilmeyen 72 olayın 32'si). Sıralama ne kadar iyi olursa olsun bu kararlar bulunamaz.
 - Maddelerin eski metni çoğu değişiklikte resmi belgede yer almıyor. Bu durumda sistem eski metni uydurmaz, bulunamadığını yazar.
 - "Ek Geçici Madde" başlıklı maddeler tek tek getirilemiyor (en çok 5434 ve eski 506 sayılı Kanunda). Başka maddeye karıştırılmıyor, metin uyarı taşıyor.
 - Eski kanunla aynı numarayı bugün başka bir metin taşıyorsa önce o gelir; eski kanunun kaydı notta yazar. Örnek: 6570 bugün İstanbul Tahkim Merkezi Kanunu'dur, eski kira kanunu "Mülga 6570" yazılarak istenir.
-- Yönetmelik ve tebliğler kapsamda değildir.
+- Yönetmelik, tebliğ ve genelge istenince resmi siteden alınır; tebliğ adlarının yerel listesi eksiktir (5.011 tebliğin 1.660'ı).
 - Sistem yalnız Windows 11'de ve tek bilgisayarda denendi. Yeni kurulum aynı bilgisayarda, boş bir kullanıcı klasöründe ve Claude Desktop'ın kullandığı komutla denendi; uzantı Claude Desktop penceresinden başka bir bilgisayara henüz kurulmadı.
 
 ## 9. Sırada ne var

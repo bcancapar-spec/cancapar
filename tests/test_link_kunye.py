@@ -109,3 +109,16 @@ async def test_link_yalniz_bedesten_kimligi_verilince(vs_server):
     assert r["sonuclar"][0]["kaynak_url"] == LINK + "300001"
     r = await call(srv, "ictihat_onbellekte_ara", sorgu="1962/18", kaynak="veriseti")
     assert "kaynak_url" not in r["sonuclar"][0]  # AYM kimligi bu sitede yok
+
+
+def test_mahkeme_adi_kunyede_iki_kez_yazilmaz():
+    """2026-12-25, Ortak Avukat baglantisi denenirken: basligi 'Danıştay 8. Daire Başkanlığı' olan kararin kunyesi
+    'Danıştay Danıştay 8. Daire Başkanlığı' cikiyordu. Kunye dilekceye boyle gecerdi."""
+    from hukuk_mcp.server import _kunye
+    from hukuk_mcp.verify import baslik_kunyesi
+
+    assert _kunye(baslik_kunyesi("**Danıştay 8. Daire Başkanlığı         2024/6323 E.  ,  2026/722 K.**\n")) == (
+        "Danıştay 8. Daire Başkanlığı, E. 2024/6323, K. 2026/722")
+    assert _kunye({"item_type": "YARGITAYKARARI", "birim_adi": "3. Hukuk Dairesi"}) == "Yargıtay 3. Hukuk Dairesi"
+    assert _kunye({"item_type": "YARGITAYKARARI", "birim_adi": "Yargıtay"}) == "Yargıtay"
+    assert _kunye({"item_type": "KYB", "birim_adi": ""}) == "Yargıtay KYB"

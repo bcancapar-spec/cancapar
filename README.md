@@ -4,7 +4,7 @@ Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MC
 
 **Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
 
-Sürüm 0.4.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
+Sürüm 0.5.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
 
 ## Aynı sistemi kurun
 Windows 11 ve bir Claude hesabı gerekir.
@@ -19,7 +19,7 @@ Bu örnek karar arşivinde denendi (25 Aralık 2026): gelen ilk 10 kararın en a
 
 Claude Code kullanıyorsanız tek cümle yeter: *"https://github.com/bcancapar-spec/cancapar adresindeki sistemi KURULUM.md'ye göre bu bilgisayara kur, karar arşivini de başlat."*
 
-İkinci adım geliştiricinin kullandığı sistemi kurar: 11 milyon kararlık arşiv, arama dizinleri, Türkçe anlam modeli, 205 temel kanun ve Intel grafik birimi olan bilgisayarda BİLGE. Program GitHub'dan, arşiv ve modeller Hugging Face'ten, kanunlar resmi siteden iner. Yaklaşık 7 GB indirme, 30 GB boş disk ve en az 16 GB bellek ister; birkaç saat sürebilir. Bu adımı atlarsanız karar ve kanunlar resmi siteden aranır.
+İkinci adım geliştiricinin kullandığı sistemi kurar: 11 milyon kararlık arşiv, arama dizinleri, Türk hukuku için eğitilmiş anlam modeli, 205 temel kanun ve Intel grafik birimi olan bilgisayarda BİLGE. Program GitHub'dan, arşiv ve modeller Hugging Face'ten, kanunlar resmi siteden iner. Yaklaşık 10 GB indirme, 33 GB boş disk ve en az 16 GB bellek ister; birkaç saat sürebilir. Bu adımı atlarsanız karar ve kanunlar resmi siteden aranır.
 
 Adım adım anlatım ve örnek sorular: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md).
 
@@ -31,13 +31,15 @@ Adım adım anlatım ve örnek sorular: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.m
 - **Teyit.** Künye (daire, esas, karar, tarih) ve alıntı resmi metinle karşılaştırılır. Belirsiz durumda "doğru" demez; `BELIRSIZ` ya da `KISMI` döner.
 - **Kanıt.** Sohbetteki model bir kararı ya da kanun maddesini kullanmadan önce resmi metne karşı sınar ve sonucu avukata kanıtıyla sunar: resmi sayfa, metnin alındığı zaman, resmi metinden ilgili bölüm, belgenin parmak izi (SHA-256).
 - **Yeni kararlar.** Arşivde olmayan yeni kararlar aynı aramada resmi siteden de aranır. Arşivin sonucu hazırsa cevap beklemez; yeni kararların kalanı arka planda okunur ve arama tekrarlanınca gelir.
-- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir. Kanun numarasıyla, adıyla ya da kısaltmasıyla istenir ("6098", "Türk Medeni Kanunu", "TMK"). Yürürlükten kalkmış kanunlar da atıftaki yazımıyla bulunur ("818 sayılı Borçlar Kanunu", "765 sayılı TCK", "556 sayılı KHK") ve yürürlükte olmadıkları cevapta yazılır. Maddeden yapılan alıntı sınanır; olay tarihi verilirse maddenin o gün aynı olup olmadığı söylenir.
+- **Güncel karar tercihi.** Yakınlığı benzer kararlardan yeni tarihli Yargıtay ve Danıştay kararı öne alınır. Eski karar elenmez.
+- **Mevzuat uyarısı.** Kararın dayandığı madde karardan sonra değişmiş ya da kanun kalkmışsa sonuçta yazılır. Emin olunamayan yerde "belirlenemedi" denir; karar elenmez.
+- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir. Yönetmelik, tebliğ, Cumhurbaşkanı kararı ve genelge adıyla ya da resmi site bağlantısıyla istenir ve metni resmi siteden alınır. Madde numarası bilinmiyorsa belge içinde konuyla aranır ("maaş haczi oranı"). Kanun numarasıyla, adıyla ya da kısaltmasıyla istenir ("6098", "Türk Medeni Kanunu", "TMK"). Yürürlükten kalkmış kanunlar da atıftaki yazımıyla bulunur ("818 sayılı Borçlar Kanunu", "765 sayılı TCK", "556 sayılı KHK") ve yürürlükte olmadıkları cevapta yazılır. Maddeden yapılan alıntı sınanır; olay tarihi verilirse maddenin o gün aynı olup olmadığı söylenir.
 - **Resmi bağlantı.** Bedesten kimliği taşıyan her kararın yanında `mevzuat.adalet.gov.tr` adresi bulunur.
 
 ## Nasıl çalışır
-1. Olaydan çıkan hukuki terimlerle yerel kelime dizininde en çok 180 aday bulunur.
-2. Adaylar küçük bir modelle (E5) anlatıma yakınlığa göre sıralanır.
-3. Öne çıkan 40 karar daha büyük Türkçe modelle (BİLGE) yeniden sıralanır. Bu adım Intel grafik birimi ve 5 GB boş bellek ister; yoksa atlanır.
+1. Aday kararlar iki yoldan aranır: hukuki terimlerle kelime dizininde, olay anlatımıyla 5,8 milyon gerekçeli kararın anlam dizininde. İki liste tek sırada birleşir, ilk 190 karar aday olur.
+2. Adaylar, Türk hukuku için eğitilmiş küçük bir modelle anlatıma yakınlığa göre sıralanır.
+3. Öne çıkan 40 kararı daha büyük Türkçe model (BİLGE) de okur; iki modelin puanı birlikte sayılır. Bu adım Intel grafik birimi ve 5 GB boş bellek ister; yoksa atlanır.
 4. Bulunan kararların andığı maddeler sayılır, resmi madde metinleriyle birlikte sıralanır ve en çok 8 madde önerilir. Metni yerelde olmayan kanun aynı aramada resmi siteden alınır (en çok iki kanun).
 5. Sohbetteki model kararları okur, ilgisizleri eler; dilekçeye girecek olanlar resmi metinle teyit edilir.
 
@@ -88,13 +90,15 @@ Karar arşivi ve modeller pakette yoktur. Kurulumdan sonra sohbete "karar arşiv
 | Ölçüm | Sonuç |
 |---|---|
 | Aranan karar ilk 10'da, daire ve yıl verilince | 48 olayın 29'u (yalnız küçük modelle 26'sı) |
-| Aranan karar ilk 10'da, daire verilmeden, yöntemin seçildiği olaylar | 36 olayın 14'ü (önceki yöntemle 9'u) |
-| Aranan karar ilk 10'da, daire verilmeden, ayrı tutulan olaylar | 12 olayın 6'sı (önceki yöntemle de 6'sı) |
+| 0.5.0, aranan karar ilk sırada / ilk 10'da, daire verilmeden, bütün set | 72 olayın 11'i / 22'si (0.4.0'ın yöntemiyle 9'u / 23'ü) |
+| 0.5.0, gerçek dilekçelerde dayanılan karar ilk 10'da, yalnız metin verilerek | 294 sorunun 37'si (0.4.0'ın yöntemiyle 22'si) |
 | Uygulanacak madde ilk 5'te, yöntemin seçildiği olaylar | 48 olayın 38'i |
 | Uygulanacak madde ilk 5'te, ayrı tutulan olaylar | 24 olayın 21'i |
-| Ortalama arama süresi, yalnız yerel arşiv (24 olay, daire verilmeden) | 24,9 saniye (0.1 sürümü aynı gün 37,8) |
+| 0.5.0, ortalama arama süresi, yalnız yerel arşiv (72 olay, daire verilmeden) | 18,9 saniye, en uzun 30,3 |
 | Resmi site de aranırken ilk cevap (5 olay) | 30-43 saniye (önce 50-60) |
 | Aynı aramanın tekrarı, arka plandaki okuma bittikten sonra (5 olay) | 2-4 saniye |
+
+0.5.0'ın kazancı her yerde aynı değildir. Dilekçe metniyle aramada belirgindir. Yayımlanan 72 olayda ilk 10 değişmedi: eski yöntemin ayarlandığı 48 olayda 19'dan 15'e indi, kalan 24 olayda 4'ten 7'ye çıktı. Dilekçe soruları avukatın dosyalarından alındığı için yayımlanmadı. 294 sorunun çoğunda aranan karar hiç aday olmuyor; en büyük eksik budur. Eski yöntemin sayıları aynı modellerle yapılan benzetimdir ([`docs/olay-olcum-5.json`](docs/olay-olcum-5.json)).
 
 Süreler Intel Core Ultra 7 255H işlemcili, 32 GB bellekli bir dizüstünde, başka işler de çalışırken ölçüldü. Resmi siteye 6 saniyede bir istek yapılır; bu yüzden cevap bütün yeni kararları beklemez, kalanlar arka planda okunur.
 
@@ -111,7 +115,7 @@ Mevzuat alıntı sınaması 212 kanun metninde ölçüldü (`tools/teyit_olc.py`
 - Mevzuatta bugünkü metin vardır. Maddenin olay tarihinden sonra değiştiği söylenir, ama eski metin yalnız resmi belgede yazılıysa gösterilir; yazılı değilse uydurulmaz.
 - Önerilen madde de adaydır: bulunan kararlar olaya uymuyorsa maddeler de uymaz. Yeni çıkan kanunların maddeleri, onlara dayanan karar az olduğu için geride kalabilir.
 - "Ek Geçici Madde" başlıklı maddeler (en çok 5434 ve eski 506 sayılı Kanunda) tek tek getirilemez. Başka maddeye karıştırılmaz; metin uyarı taşır.
-- Yönetmelik ve tebliğ yoktur.
+- Yönetmelik, tebliğ ve genelgenin metni pakette yoktur; istenince resmi siteden alınır. Tebliğ adlarının yerel listesi eksiktir, listede olmayan ad sitede aranır. Yalnız sayfa görüntüsü olan belgeler yazı tanımayla okunur ve uyarı taşır.
 - "Karar bulunamadı" kararın olmadığını göstermez.
 - Testler yalnız Windows'ta, Python 3.13 ve 3.14 ile çalıştırıldı.
 
@@ -127,7 +131,8 @@ Satır dilekçe metnine yazılmaz. Atıf bilgisi [`CITATION.cff`](CITATION.cff),
 ## Lisans ve kaynaklar
 - Kod: MIT ([`LICENSE`](LICENSE)). Üçüncü taraf bildirimi: [`NOTICE`](NOTICE).
 - Karar arşivi: [`mrfg/turkish-court-decisions`](https://huggingface.co/datasets/mrfg/turkish-court-decisions) (CC0). Bu depoda dağıtılmaz.
-- Küçük model: [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small) (MIT).
+- Küçük model: [`Cancapar/cancapar`, `e5-hukuk`](https://huggingface.co/Cancapar/cancapar/tree/main/e5-hukuk) (MIT). [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small) modeli yalnız açık karar arşiviyle eğitilerek hazırlandı.
+- Anlam dizini: [`Cancapar/cancapar`](https://huggingface.co/datasets/Cancapar/cancapar) veri setinden iner. Yalnız vektör taşır, karar metni taşımaz.
 - **Built with Bilge** (Bilge ile geliştirilmiştir): [`BILGEM-AI/Bilge-embedding-1B`](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B), lisans https://bilge.gov.tr/license. Modelin 8 bite çevrilmiş hali [`Cancapar/cancapar`](https://huggingface.co/Cancapar/cancapar) deposundan, lisans metniyle birlikte iner. TÜBİTAK bu projeyi hazırlamamış, denetlememiş ve onaylamamıştır.
 
 Kod içindeki "TASARIM" atıfları yayımlanmayan iç tasarım belgesinedir.

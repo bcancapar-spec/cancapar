@@ -159,11 +159,14 @@ async def test_metni_bulunamayan_karar_atlanir_sira_sonrakine_gecer(canli, monke
     srv, _, fake, _ = canli
     monkeypatch.setattr(conftest, "DECISIONS", [_yeni("800009", "3. Hukuk Dairesi", 13, 23, "2026-06-10"), YENI[0]])
     r = await ara(srv, daire="H3")
+    assert all(set(s["mevzuat_uyarisi"]) == {"durum", "aciklama"} for s in r["sonuclar"] + r["resmi"]["sonuclar"])  # canli kolda da var
     assert [s["id"] for s in r["resmi"]["sonuclar"]] == ["800001"] and r["resmi"]["durum"] == "tamam"
 
 
 async def test_cekilen_metin_sayisi_sinirli(canli, monkeypatch):
     srv, _, fake, _ = canli
+    monkeypatch.setattr(oc, "BEKLE_SN", 600.0)  # sayi olculuyor, sure degil: yuklu bilgisayarda 0,5 sn ilerleme olmayinca cevap
+    monkeypatch.setattr(oc, "YOKLAMA_SN", 60.0)  # eldekiyle donuyor ve test makine hizina gore dusuyordu; sureyi asagidaki testler olcer
     cok = [_yeni(f"81{i:04}", "3. Hukuk Dairesi", 100 + i, 200 + i, f"2026-05-{i + 1:02}") for i in range(20)]
     monkeypatch.setattr(conftest, "DECISIONS", cok)
     fake.belgeler = {d["documentId"]: _html("3. Hukuk Dairesi", 1, 1, f"Kira tahliye {d['documentId']}") for d in cok}

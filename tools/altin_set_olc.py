@@ -41,12 +41,12 @@ def _oran(x) -> str:
 
 
 def _gomme_getirici(store, yol: Path, model: Path | None, gomme_yolu: Path | None):
-    from hukuk_mcp.gomme import E5Kodlayici, GommeDizini, model_dizini_bul
+    from hukuk_mcp.gomme import E5Kodlayici, GommeDizini, model_dizini_bul, model_tani
 
     dizin = model_dizini_bul(model)
     if dizin is None:
         raise RuntimeError("model dosyasi yok: model dizini bulunamadi (HUKUK_GOMME_MODEL_DIR ya da --model).")
-    kod = E5Kodlayici(dizin)
+    kod = E5Kodlayici(dizin, model_tani(dizin))
     return GommeGetirici(store, GommeDizini(gomme_yolu or yol.with_name(yol.stem + "-gomme.sqlite3")), kod)
 
 

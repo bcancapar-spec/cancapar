@@ -29,9 +29,9 @@ Sohbete şunu yazın:
 
 > Karar arşivini kur.
 
-Yaklaşık 11 milyon karar, arama modelleri ve temel kanunlar bilgisayarınıza iner ve hazırlanır (yaklaşık 7 GB indirme). Böylece programı yazanın kullandığı sistemin aynısı kurulur. Bundan sonra anahtar kelime aramadan, olayı anlatarak karar bulursunuz.
+Yaklaşık 11 milyon karar, arama modelleri ve temel kanunlar bilgisayarınıza iner ve hazırlanır (yaklaşık 10 GB indirme). Böylece programı yazanın kullandığı sistemin aynısı kurulur. Bundan sonra anahtar kelime aramadan, olayı anlatarak karar bulursunuz.
 
-- Gereken: en az 16 GB bellek, 30 GB boş disk. Yetmiyorsa program başlamadan söyler.
+- Gereken: en az 16 GB bellek, 33 GB boş disk. Yetmiyorsa program başlamadan söyler.
 - İkinci sıralama modeli (TÜBİTAK BİLGE) yalnız Intel grafik birimi olan bilgisayara iner. Olmayanda arama küçük modelle çalışır. Kuran, modelin [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
 - Süre internetinize ve bilgisayarınıza bağlıdır; birkaç saat sürebilir. Güçlü bir bilgisayarda (16 çekirdek, 32 GB bellek) indirmeden sonraki hazırlık 25 dakika, kanun metinlerinin alınması yaklaşık 35 dakika sürer. Bu sırada çalışmaya devam edebilirsiniz.
 - Bilgisayar kapanır ya da internet kesilirse iş, Claude'u sonraki açışınızda kaldığı yerden sürer.
@@ -54,6 +54,8 @@ Kopyalayıp kendi olayınıza göre değiştirebilirsiniz:
 
 > TBK 344. maddede 1 Haziran 2018 tarihinde "tüketici fiyat endeksindeki" ibaresi var mıydı? Kanıtını göster.
 
+> Planlı Alanlar İmar Yönetmeliği'nde bahçe mesafesini hangi madde düzenliyor? Metnini ve bağlantısını ver.
+
 Karar numarası sorulan örnek ayrıca değerlidir: karşı tarafın dilekçesindeki uydurma kararı yakalamanıza yardım eder. Program kararı bulamazsa "yok" demez, BELİRSİZ yazar; kararın aslını karşı taraftan isteyin.
 
 ## Cevapta neye bakılır
@@ -67,14 +69,15 @@ Karar numarası sorulan örnek ayrıca değerlidir: karşı tarafın dilekçesin
 | HATALI | Resmi metinde yok ya da o tarihte öyle değildi |
 | BELİRSİZ | Program karar veremedi; kendiniz bakın |
 
-3. **Kararın kendisi.** DOĞRULANDI, kararın gerçek olduğunu gösterir; sizi haklı çıkardığını göstermez. Dilekçeye koymadan önce kararı okuyun.
+3. **Mevzuat uyarısı.** Olay aramasında kararın yanında, dayandığı kanunun yürürlükten kalkıp kalkmadığı ve maddesinin karardan sonra değişip değişmediği yazar. Bu yalnız uyarıdır; değişikliğin sonucu etkileyip etkilemediğine siz bakarsınız.
+4. **Kararın kendisi.** DOĞRULANDI, kararın gerçek olduğunu gösterir; sizi haklı çıkardığını göstermez. Dilekçeye koymadan önce kararı okuyun.
 
 Cevapta KANIT yoksa yazın: "Kullandığın kararları ve maddeleri tek tek teyit et, kanıtını göster."
 
 ## Ne yapmaz
 - Hukuki görüşün yerine geçmez ve dosyayı sizin yerinize değerlendirmez.
 - Her kararı bulamaz. "Bulunamadı" demesi, kararın olmadığı anlamına gelmez.
-- Yönetmelik ve tebliğ metinleri yoktur.
+- Yönetmelik, tebliğ ve genelge metinleri bilgisayara topluca inmez; adını söyleyince resmi siteden tek tek alınır. Taranmış genelge görüntüden okunur, sayıları resmi belgeden denetleyin.
 - Doğru maddeyi her zaman ilk sıralarda getirmez: 72 deneme olayının 59'unda uygulanacak madde ilk beş önerideydi. Karşılaştırma listesini yapay zeka hazırladı, avukat denetiminden geçmedi.
 - Henüz gerçek dosyalarda uzun süreli denenmedi.
 

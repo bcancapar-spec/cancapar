@@ -125,3 +125,10 @@ def test_cekirdek_liste_okunur():
     refs = liste_oku(CEKIRDEK_LISTE)
     assert 120 <= len(refs) <= 260 and len(set(refs)) == len(refs)
     assert {"6098", "6100", "5237", "2004", "Mulga 818", "Mulga 765", "KHK 375"} <= set(refs)
+
+
+async def test_pdf_genelge_de_alinir(settings, kat, monkeypatch):
+    monkeypatch.setattr("tests.test_mevzuat_besle.BELGE", b"%PDF-1.7 deneme")
+    kat.mevzuat_kayit_ekle([dataclasses.replace(K, mevzuat_id="60", no="9", ad="DENEME GENELGESI", tur="CB_GENELGE")])
+    r = await besle(istemci(settings, Up()), kat, ["mevzuat:60"], log=lambda *_: None)
+    assert r["alinan"] == 1 and kat.mevzuat_doc_son("60")["kodlama"] == "pdf"

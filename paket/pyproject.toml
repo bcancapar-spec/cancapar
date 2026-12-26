@@ -1,7 +1,7 @@
 # Claude Desktop uzantisinin ortami. Bagimliliklar kok pyproject.toml ile ayni olmali (tests/test_mcpb.py denetler).
 [project]
 name = "hukuk-mcp"
-version = "0.4.0"
+version = "0.5.0"
 description = "Turk hukuku arastirma sunucusu (Claude Desktop uzantisi)"
 authors = [{name = "Bayram Can Çapar"}]
 license = "MIT"
