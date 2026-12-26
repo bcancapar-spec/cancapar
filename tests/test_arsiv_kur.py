@@ -200,10 +200,10 @@ def test_alt_surec_gercekten_baslar_ve_durum_yazar(ayar, monkeypatch):
     assert "bellek" in ak.durum(ayar)["aciklama"].lower()
 
 
-def test_claude_kapaninca_surmeyecekse_oyle_yazar(ayar, genis):
-    assert "Claude kapatılabilir" in ak.baslat(ayar, ac=lambda a: True)["aciklama"]
+def test_uygulama_kapaninca_surmeyecekse_oyle_yazar(ayar, genis):
+    assert "Uygulama kapatılabilir" in ak.baslat(ayar, ac=lambda a: True)["aciklama"]
     ak.durum_yolu(ayar).unlink()
-    assert "Claude açık kaldıkça" in ak.baslat(ayar, ac=lambda a: False)["aciklama"]
+    assert "Uygulama açık kaldıkça" in ak.baslat(ayar, ac=lambda a: False)["aciklama"]
 
 
 def test_surec_acilamazsa_hata_degil_aciklama_doner(ayar, genis):
@@ -234,8 +234,8 @@ def test_surec_sahibiyle_kapanacagini_kendisi_olcer(bayrak, beklenen):
     assert r.stdout.strip() == beklenen, r.stderr
 
 
-@pytest.mark.parametrize("biter, soz", [(True, "Claude açık kaldıkça"), (False, "Claude kapatılabilir")])
-def test_kurulum_claude_ile_kapanacaksa_oyle_yazar(ayar, genis, monkeypatch, biter, soz):
+@pytest.mark.parametrize("biter, soz", [(True, "Uygulama açık kaldıkça"), (False, "Uygulama kapatılabilir")])
+def test_kurulum_uygulamayla_kapanacaksa_oyle_yazar(ayar, genis, monkeypatch, biter, soz):
     monkeypatch.setenv("HUKUK_ARSIV_BAGLI", "")  # testten sonra eski haline doner
     monkeypatch.setattr(ak, "_kapaninca_biter", lambda: biter)
     gorulen = []

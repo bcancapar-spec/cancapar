@@ -94,6 +94,14 @@ Her adım aynı sırayla yürüdü: önce ihtiyaç ve kural yazıldı, sonra tes
 - **Yönetmelik, tebliğ, genelge:** adıyla ya da resmi site bağlantısıyla isteniyor, metin resmi siteden alınıyor. Kurum yönetmelikleri (4.048) ve genelgelerin (29) ad listesi pakettedir. Tebliğ adları alınırken site 429 verdi; iş o anda durduruldu ve yeniden denenmedi. 5.011 tebliğin 1.660'ının adı alınabilmişti; eksik liste pakete konmadı, sorulan tebliğ sitede aranıyor.
 - **Ofis modeli denendi, alınmadı:** avukatın kendi dilekçelerinden öğrenen ayrı bir düzen yalnız onun bilgisayarında denendi. Kazanç, aynı kararın birden çok dosyada geçmesinden kaynaklanıyordu; bu sorular ayrılınca kazanç kalmadı.
 
+### 26 Aralık, öğleden sonra: ChatGPT, Antigravity ve Gemini CLI (0.6.0)
+- **İstek:** kurulum yalnız Claude'da değil, ChatGPT'de ve Google Antigravity'de de tek cümleyle yapılabilsin.
+- **Çözüm:** her uygulama için aynı cümle. Kurulumu yapan yapay zeka programı kurar, sonra tek komutla içinde çalıştığı uygulamaya tanıtır. Komut ayar dosyasında yazılı olanı değiştirmez, önce yedek alır, sunucuyu açıp dener.
+- **Denemede çıkan iki sorun:** Codex, uygulama açıldıktan sonraki ilk mesajda sunucuyu yalnız 1 saniye bekliyordu; bu sunucu 2,3 saniyede açıldığı için ilk mesajda araç görünmüyordu. Uzun arama sonucunu da ortasından kesiyordu; aradaki kararlar kayboluyordu. İkisi de tanıtma kaydındaki ayarla giderildi ve aynı deneme yinelenerek görüldü.
+- **Elenen yol:** sunucuyu "zorunlu" yapmak ilk sorunu çözüyor, ama sunucu bozulursa uygulamada hiçbir sohbet açılmıyor.
+- **Ne denendi:** Codex 0.180.0 ile arama ve madde getirme; Gemini CLI 0.74.1 ile bağlantı; Antigravity'nin 1.6.4 sürümlü kendi programıyla kaydın okunması. ChatGPT ve Antigravity pencerelerinde, bir kullanıcının hesabıyla baştan sona deneme yapılmadı.
+- **Genelge sayısıyla arama:** "2026/9 sayılı genelge" boş dönüyordu, çünkü sitenin listesinde yalnız sıra sayısı var, yıl yok. Artık kayıt sayıyla bulunur, yıl metnin başındaki sayıdan sınanır. Başka yılın genelgesi sonuç diye verilmez.
+
 ## 5. Kanıt nasıl çalışır
 
 Sohbetteki model bir kararı ya da maddeyi kullanmadan önce sınar. Kararda `ictihat_dogrula`, maddede `mevzuat_getir` (alıntı ve gerekirse olay tarihiyle) çağrılır. Cevaptaki `kanit` alanı avukata olduğu gibi gösterilebilir. Gerçek bir örnek:
@@ -178,7 +186,7 @@ Avukat puanlaması küçük bir örnektir ve tek avukatın değerlendirmesidir. 
 - "Ek Geçici Madde" başlıklı maddeler tek tek getirilemiyor (en çok 5434 ve eski 506 sayılı Kanunda). Başka maddeye karıştırılmıyor, metin uyarı taşıyor.
 - Eski kanunla aynı numarayı bugün başka bir metin taşıyorsa önce o gelir; eski kanunun kaydı notta yazar. Örnek: 6570 bugün İstanbul Tahkim Merkezi Kanunu'dur, eski kira kanunu "Mülga 6570" yazılarak istenir.
 - Yönetmelik, tebliğ ve genelge istenince resmi siteden alınır; tebliğ adlarının yerel listesi eksiktir (5.011 tebliğin 1.660'ı).
-- Sistem yalnız Windows 11'de ve tek bilgisayarda denendi. Yeni kurulum aynı bilgisayarda, boş bir kullanıcı klasöründe ve Claude Desktop'ın kullandığı komutla denendi; uzantı Claude Desktop penceresinden başka bir bilgisayara henüz kurulmadı.
+- Sistem yalnız Windows 11'de ve tek bilgisayarda denendi. Yeni kurulum aynı bilgisayarda, boş bir kullanıcı klasöründe ve Claude Desktop'ın kullandığı komutla denendi; uzantı Claude Desktop penceresinden başka bir bilgisayara henüz kurulmadı. ChatGPT ve Antigravity pencerelerinden de henüz kurulmadı.
 
 ## 9. Sırada ne var
 

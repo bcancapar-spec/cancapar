@@ -55,6 +55,31 @@ def site_ture_ait(ifade: str) -> bool:
     return any(desen.search(k) for desen, _ in _TUR_SOZLERI)
 
 
+_GENELGE_SAYISI = re.compile(r"(20\d\d) ?/ ?(\d{1,3})(?!\d)")
+_GENELGE_BASLIGI = re.compile(r"(?im)^[ \t]*(?:genelge[ \t:]*)?(?:no|sayi|say\u0131)?[ \t:]*(20\d\d)[ \t]*/[ \t]*(\d{1,3})[ \t]*$")
+_BASLIK_BOYU = 1200
+
+
+def genelge_sayisi(ifade: str) -> Optional[tuple[str, str]]:
+    """'2026/9 sayili Cumhurbaskanligi Genelgesi' -> ('2026', '9'). Baska sozcuk (SGK, tarih, ikinci sayi) varsa None: baska kurumun
+    ayni sayili genelgesi olabilir."""
+    k = " ".join(ascii_katla(ifade).split())
+    m = _GENELGE_SAYISI.search(k)
+    if not m or not re.search(r"\bgenelge", k):
+        return None
+    kalan = _SOZCUK.findall(k[:m.start()] + " " + k[m.end():])
+    izinli = ("genelge", "sayili", "no", "nolu", "numarali", "cumhurbaskanligi", "cumhurbaskani", "cb")
+    if any(not (w.startswith("genelge") or w in izinli) for w in kalan):
+        return None
+    return m[1], str(int(m[2]))
+
+
+def genelge_basligi(metin: str) -> str:
+    """Genelge metninin kendi sayisi ('2026/9'): basta, satirda tek basina yazar. Metindeki baska genelge atiflari sayilmaz."""
+    m = _GENELGE_BASLIGI.search(metin[:_BASLIK_BOYU])
+    return f"{m[1]}/{int(m[2])}" if m else ""
+
+
 def _tur_sozu(kelime: str) -> bool:
     return any(desen.match(kelime) for desen, _ in _TUR_SOZLERI + _LISTELI_SOZLER)
 

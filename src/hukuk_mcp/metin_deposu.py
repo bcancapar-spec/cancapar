@@ -101,7 +101,7 @@ def _gruplar(kok: Path, gruplar: list, isci: int) -> Iterator[list]:
             yield bekleyen.popleft().result()
 
 
-KULLANIMDA = "dosya kullanimda; Claude'u kapatip yeniden deneyin"
+KULLANIMDA = "dosya kullanimda; sohbet uygulamasini kapatip yeniden deneyin"
 
 
 def degistirilebilir_olmali(hedef: Path) -> None:

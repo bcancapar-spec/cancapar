@@ -394,7 +394,7 @@ class Veriseti:
         try:
             r = json.loads(self.kopru_yolu.read_text(encoding="utf-8"))
         except FileNotFoundError:
-            return {"acik": False, "sebep": "Resmi siteyle karsilastirma kaydi yok; Claude yeniden acilinca programla gelen kayit yerine konur."}
+            return {"acik": False, "sebep": "Resmi siteyle karsilastirma kaydi yok; uygulama yeniden acilinca programla gelen kayit yerine konur."}
         except (OSError, ValueError):
             return {"acik": False, "sebep": "Karsilastirma raporu okunamadi."}
         n = r.get("n") if isinstance(r, dict) else None

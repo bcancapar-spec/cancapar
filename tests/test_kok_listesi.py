@@ -296,7 +296,7 @@ def test_kurma_araci(tmp_path, monkeypatch, capsys):
     assert "OZET" in capsys.readouterr().out and kl.liste_yolu(db).is_file()
 
 
-KULLANIMDA = "KURULMADI: dosya kullanimda; Claude'u kapatip yeniden deneyin"
+KULLANIMDA = "KURULMADI: dosya kullanimda; sohbet uygulamasini kapatip yeniden deneyin"
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="acik dosyanin degistirilememesi Windows'a ozgu")

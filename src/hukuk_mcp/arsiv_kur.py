@@ -201,13 +201,13 @@ def durum(ayar: Settings, bagli: bool = False) -> Optional[dict]:
     ad, yuzde = d["durum"], d.get("yuzde", 0)
     if ad == "suruyor" and time.time() - d.get("epoch", 0) > TAZE_SN and not _calisiyor(ayar):
         ad = "yarim"
-    acik_kalsin = ("Claude açık kaldıkça sürer; kapanırsa" if bagli or d.get("bagli") else
-                   "Claude kapatılabilir; bilgisayar açık kaldıkça sürer, kapanırsa")
+    acik_kalsin = ("Uygulama açık kaldıkça sürer; kapanırsa" if bagli or d.get("bagli") else
+                   "Uygulama kapatılabilir; bilgisayar açık kaldıkça sürer, kapanırsa")
     aciklama = {
         "suruyor": f"Karar arşivi kuruluyor, adım {d.get('adim', '')}: {d.get('yapilan', '')} (yüzde {yuzde}). {acik_kalsin} "
                    "sonraki açılışta kaldığı yerden devam eder. Bu sırada resmi siteden arama çalışır.",
         "yarim": f"Karar arşivi kurulumu yarıda kaldı, adım {d.get('adim', '')}: {d.get('yapilan', '')}. "
-                 f"{'Sebep: ' + d['sebep'] + ' ' if d.get('sebep') else ''}Claude'un sonraki açılışında kendiliğinden sürer; hemen sürdürmek için: "
+                 f"{'Sebep: ' + d['sebep'] + ' ' if d.get('sebep') else ''}Uygulamanın sonraki açılışında kendiliğinden sürer; hemen sürdürmek için: "
                  "kaynak_durumu(arsiv_kur=true).",
         "durdu": f"Karar arşivi kurulumu durdu, adım {d.get('adim', '')}: {d.get('yapilan', '')}. Sebep: {d.get('sebep', '')} "
                  "Kullanıcı isterse kaldığı yerden sürer: kaynak_durumu(arsiv_kur=true).",
@@ -246,7 +246,7 @@ def surec_ac(ayar: Settings) -> bool:
         return True
     ara = subprocess.run(_komut("--ayril"), creationflags=subprocess.CREATE_NO_WINDOW, timeout=60, **ortak)
     if ara.returncode not in (0, BAGLI_KODU):
-        raise ArsivHatasi("Kurulum süreci açılamadı; Claude yeniden açılınca sürer.")
+        raise ArsivHatasi("Kurulum süreci açılamadı; uygulama yeniden açılınca sürer.")
     return ara.returncode == 0
 
 

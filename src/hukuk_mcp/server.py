@@ -1726,6 +1726,15 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
 
     async def _mevzuat_coz_site(mevzuat: str) -> tuple[str | None, dict | None, list[dict]]:
         """Yerelde adi bulunmayan yonetmelik, teblig, genelge ya da karar bir kez sitede aranir."""
+        if g := mevzuat_arama.genelge_sayisi(mevzuat):
+            tam, acik, baska, site = await _genelge_bul(*g, getir=True)
+            if len(tam) == 1:
+                return tam[0]["mevzuat_id"], tam[0], []
+            if tam or acik:
+                return None, None, tam or acik
+            if site and site["durum"] == "alinamadi":
+                raise KaynakKapali("mevzuat", "Genelge yerel listede yok; resmi site su an yanit vermedi. Bu 'genelge yok' anlamina gelmez.")
+            raise Bulunamadi("mevzuat", _genelge_yok("/".join(g), baska))
         try:
             return _mevzuat_coz(mevzuat)
         except (Bulunamadi, KaynakKapali):
@@ -1742,6 +1751,50 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             hedef = sade_ad(mevzuat)
             tam = [k for k in bulunan if sade_ad(k["ad"]) == hedef]
             return (tam[0]["mevzuat_id"], tam[0], []) if len(tam) == 1 else (None, None, (tam or bulunan)[:6])
+
+    async def _genelge_bul(yil: str, no: str, getir: bool) -> tuple[list[dict], list[dict], list[str], dict | None]:
+        """(sayisi metninden dogrulanan, sayisi bilinmeyen, ayni sirada baska yilin sayilari, site durumu).
+
+        Sitenin listesinde genelgenin yalniz sira sayisi durur (9), yili yazmaz; Resmi Gazete sayisi da eski yila ait kalabiliyor (canli
+        2026-12-26: 2026/9'un kaydinda 2022 tarihli gazete sayisi). Yil yalniz metnin basindaki sayidan sinanir. getir=False: agdan metin alinmaz."""
+        kayitlar, site = store.mevzuat_no_bul(no, "CB_GENELGE"), None
+        if not kayitlar:
+            kayitlar, site = await _sitede_ara("", ["CB_GENELGE"], no=no)
+        tam, acik, baska = [], [], []
+        for k in kayitlar[:5]:
+            belge = (await _mevzuat_belge(k["mevzuat_id"]))[0] if getir else store.mevzuat_doc_son(k["mevzuat_id"])
+            sayi = mevzuat_arama.genelge_basligi((await asyncio.to_thread(_govde, belge))[1].metin) if belge else ""
+            if sayi == f"{yil}/{no}":
+                tam.append({**k, "genelge_sayisi": sayi})
+            elif sayi:
+                baska.append(sayi)
+            else:
+                acik.append(k)
+        return tam, acik, baska, site
+
+    def _genelge_yok(sayi: str, baska: list[str]) -> str:
+        return (f"{sayi} sayili Cumhurbaskanligi genelgesi bulunamadi." + (f" Listede bu sirada {', '.join(baska)} sayili genelge var." if baska else "")
+                + " Bakanlik ve kurum genelgeleri (SGK, GIB gibi) bu kaynakta yayimlanmaz.")
+
+    async def _genelge_ara(yil: str, no: str, limit: int) -> dict:
+        sayi = f"{yil}/{no}"
+        tam, acik, baska, site = await _genelge_bul(yil, no, getir=False)
+        adinda = [k for m, ad in store.mevzuat_adlari(("CB_GENELGE",)) if re.search(rf"\b{yil} ?/ ?{no}\b", ad)
+                  and (k := store.mevzuat_katalog_kaydi(m)) and m not in {x["mevzuat_id"] for x in tam + acik}]
+        satirlar, notlar, kodlar = (tam + acik + adinda)[:limit], [], []
+        if acik:
+            notlar.append(f"Listede genelgenin yalniz sira sayisi durur, yili yazmaz: {sayi} oldugunu metinden sinamak icin mevzuat_getir(mevzuat=\"genelge {sayi}\").")
+        elif not tam:
+            notlar.append(_genelge_yok(sayi, baska))
+        if site and site["durum"] != "arandi":
+            _kod(kodlar, "mevzuat_katalog_eksik")
+            notlar.append(SITE_NOTLARI[site["durum"]])
+        return {"sonuc_sayisi": len(satirlar), "sonuclar": [_ara_satiri(r) for r in satirlar], "katalog": [store.mevzuat_katalog_durum("CB_GENELGE")],
+                **({"site": site} if site else {}), "notlar": notlar, "uyari_kodlari": kodlar}
+
+    def _ara_satiri(r: dict) -> dict:
+        return {"id": f"mevzuat:{r['mevzuat_id']}", **{k: r[k] for k in ("mevzuat_no", "ad", "tur", "mukerrer", "rg_tarihi", "rg_sayisi")},
+                **({"genelge_sayisi": r["genelge_sayisi"]} if r.get("genelge_sayisi") else {}), "kaynak_url": _mevzuat_link(r["mevzuat_id"])}
 
     def _site_turleri(turler, hepsi: bool = False) -> list[str]:
         """Siteye sorulacak turler: yerel listesi tam olmayanlar; `hepsi` ise liste alindiktan sonra cikan mevzuat icin tumu."""
@@ -1882,6 +1935,8 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
             q = (ifade or "").strip()
             if not q:
                 raise GecersizGirdi("ifade bos.", "ifade")
+            if tur in ("", "CB_GENELGE") and (g := mevzuat_arama.genelge_sayisi(q)):
+                return await _genelge_ara(*g, limit)
             ad, sayi = kanun_yazimi(q)
             q = sayi or (ad if ad in KISALTMALAR.values() else q)
             satirlar = store.mevzuat_no_bul(q, tur) if q.isdigit() else (
@@ -1907,10 +1962,7 @@ def create_server(settings: Settings | None = None, *, store: Store | None = Non
                       for n in ayni.values() if len(set(n)) > 1]
             if site and (not_ := SITE_NOTLARI.get(site["durum"] if site["durum"] != "arandi" or satirlar else "bos")):
                 notlar.append(not_)
-            return {"sonuc_sayisi": len(satirlar), "sonuclar": [
-                {"id": f"mevzuat:{r['mevzuat_id']}", **{k: r[k] for k in ("mevzuat_no", "ad", "tur", "mukerrer", "rg_tarihi", "rg_sayisi")},
-                 "kaynak_url": _mevzuat_link(r["mevzuat_id"])}
-                for r in satirlar], "katalog": list(durumlar.values()), **({"site": site} if site else {}), "notlar": notlar, "uyari_kodlari": kodlar}
+            return {"sonuc_sayisi": len(satirlar), "sonuclar": [_ara_satiri(r) for r in satirlar], "katalog": list(durumlar.values()), **({"site": site} if site else {}), "notlar": notlar, "uyari_kodlari": kodlar}
         except Exception as e:  # noqa: BLE001
             return _err(e)
 

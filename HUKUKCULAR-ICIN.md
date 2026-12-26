@@ -5,12 +5,31 @@ Yapay zeka bilmeniz gerekmez. Bir meslektaşınıza dosya anlatır gibi yazarsı
 **Hazırlayan: Av. Bayram Can Çapar.** Ücretsizdir, kaynak kodu açıktır.
 
 ## Bu nedir
-Claude, bilgisayarınızda sohbet ettiğiniz bir yapay zeka programıdır. Tek başına bırakıldığında karar numarası uydurabilir. Bu eklenti ona resmi mevzuat ve karar sitesinde arama yaptırır, bulduğu künyeyi ve alıntıyı resmi metinle sınatır.
+Claude, ChatGPT ve Gemini, sohbet ettiğiniz yapay zeka programlarıdır. Tek başına bırakıldıklarında karar numarası uydurabilirler. Bu eklenti onlara resmi mevzuat ve karar sitesinde arama yaptırır, buldukları künyeyi ve alıntıyı resmi metinle sınatır.
 
 Sekreterinize kütüphane anahtarı vermek gibi düşünün: önce ezberden konuşuyordu, şimdi rafa gidip bakıyor ve size sayfayı gösteriyor. Son okuma yine sizindir.
 
-## Kurulum: üç adım
-Gerekenler: Windows 11 (Windows 10'da denenmedi), internet, bir Claude hesabı.
+## Kurulum: hangi uygulamayı kullanıyorsunuz?
+Gerekenler: Windows 11 (Windows 10'da denenmedi), internet ve şu uygulamalardan birinde hesap.
+
+| Uygulama | Kurulum |
+|---|---|
+| Claude Desktop | Aşağıdaki üç adım ya da tek cümle (Code sekmesi) |
+| ChatGPT masaüstü uygulaması | Tek cümle (Codex) |
+| Google Antigravity | Tek cümle |
+| Gemini CLI | Tek cümle |
+| ChatGPT ya da Gemini, tarayıcı ve telefon | Kullanılamaz; bilgisayardaki programı başlatamazlar |
+
+### Tek cümleyle
+Bilgisayarınızdaki uygulamayı açın. Claude Desktop'ta **Code** sekmesine, ChatGPT masaüstünde **Codex** bölümüne, Antigravity'de ya da Gemini CLI'de yeni bir sohbete şunu yapıştırın:
+
+> https://github.com/bcancapar-spec/cancapar/blob/main/KURULUM.md sayfasındaki "Yapay zekaya kurdurma" bölümünü izleyerek programı bu bilgisayara kur. Bitince çalıştığını göster, sonra karar arşivinin kurulumunu başlat.
+
+Uygulama komutlardan önce izninizi sorar; onaylayarak ilerleyin. Bitince uygulamayı tamamen kapatıp açın, yeni bir sohbette "Hukuk eklentisinin durumunu göster" yazın.
+
+Codex ile arama yaptık, Gemini CLI ile bağlantıyı gördük, Antigravity'nin kaydı okuduğunu gördük. ChatGPT ve Antigravity pencerelerinde baştan sona denemedik. Takılırsa çıkan iletiyi aynı sohbete yapıştırın.
+
+### Claude Desktop'ta üç adım
 
 1. **Claude Desktop'ı kurun.** https://claude.com/download adresinden indirin, açın, hesabınızla girin.
 2. **Eklentiyi indirin:** [hukuk-mcp.mcpb](https://github.com/bcancapar-spec/cancapar/releases/latest/download/hukuk-mcp.mcpb). Dosyaya çift tıklamayın; Windows bu dosya türünü tanımaz.
@@ -34,7 +53,7 @@ Yaklaşık 11 milyon karar, arama modelleri ve temel kanunlar bilgisayarınıza 
 - Gereken: en az 16 GB bellek, 33 GB boş disk. Yetmiyorsa program başlamadan söyler.
 - İkinci sıralama modeli (TÜBİTAK BİLGE) yalnız Intel grafik birimi olan bilgisayara iner. Olmayanda arama küçük modelle çalışır. Kuran, modelin [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
 - Süre internetinize ve bilgisayarınıza bağlıdır; birkaç saat sürebilir. Güçlü bir bilgisayarda (16 çekirdek, 32 GB bellek) indirmeden sonraki hazırlık 25 dakika, kanun metinlerinin alınması yaklaşık 35 dakika sürer. Bu sırada çalışmaya devam edebilirsiniz.
-- Bilgisayar kapanır ya da internet kesilirse iş, Claude'u sonraki açışınızda kaldığı yerden sürer.
+- Bilgisayar kapanır ya da internet kesilirse iş, uygulamayı sonraki açışınızda kaldığı yerden sürer.
 - Ne durumda olduğunu görmek için: "Karar arşivi ne durumda?"
 
 ## Nasıl sorulur
@@ -82,26 +101,19 @@ Cevapta KANIT yoksa yazın: "Kullandığın kararları ve maddeleri tek tek teyi
 - Henüz gerçek dosyalarda uzun süreli denenmedi.
 
 ## Gizlilik
-- **Sohbete yazdığınız her şey Claude'u işleten şirkete (Anthropic) gider.** Müvekkil adı, T.C. kimlik numarası, dosya numarası, adres yazmayın. "Müvekkilim", "satıcı", "işveren" yeterlidir.
+- **Sohbete yazdığınız her şey, kullandığınız uygulamayı işleten şirkete gider** (Claude için Anthropic, ChatGPT için OpenAI, Antigravity ve Gemini için Google). Müvekkil adı, T.C. kimlik numarası, dosya numarası, adres yazmayın. "Müvekkilim", "satıcı", "işveren" yeterlidir.
 - Eklenti olay anlatımını resmi siteye göndermez; yalnız hukuki terimleri gönderir.
 - Eklentinin yapımcısına hiçbir bilgi gitmez. Karar arşivi kendi bilgisayarınızda durur.
 
 ## Sorun çıkarsa
 | Belirti | Yapılacak |
 |---|---|
-| Claude eklentiyi kullanmadan cevap veriyor | "Hukuk eklentisini kullanarak ara" yazın |
+| Uygulama eklentiyi kullanmadan cevap veriyor | "Hukuk eklentisini kullanarak ara" yazın |
 | "Durduruldu, bekleyin" diyor | Resmi site sık isteği sınırlıyor; birkaç dakika sonra yineleyin |
-| Uzantı açılmıyor | Claude'u tamamen kapatıp açın; ilk indirme yarıda kalmış olabilir |
+| Araçlar görünmüyor ya da uzantı açılmıyor | Uygulamayı tamamen kapatıp açın; ilk indirme yarıda kalmış olabilir |
 | Arşiv kurulumu durdu | Sebebi cevapta yazar; "Karar arşivini kur" yazınca kaldığı yerden sürer |
 
-Eklenti kendiliğinden güncellenmez. Yeni sürümde dosyayı yeniden indirip aynı yere sürükleyin; arşiv yeniden inmez.
-
-## Tek cümleyle kurulum (Claude Code kullananlar)
-Claude Code, bilgisayarda komut çalıştırabilen sürümdür (Claude Desktop'taki Code sekmesi de budur). Şunu yapıştırın:
-
-> https://github.com/bcancapar-spec/cancapar adresindeki KURULUM.md dosyasının "Yapay zekaya kurdurma" bölümünü oku ve programı bu bilgisayara kur. Bitince çalıştığını göster, sonra karar arşivinin kurulumunu başlat.
-
-Claude her komuttan önce izninizi sorabilir; onaylayarak ilerleyin.
+Eklenti kendiliğinden güncellenmez. Yeni sürümde dosyayı yeniden indirip aynı yere sürükleyin ya da kurulum cümlesini yeniden yapıştırın; arşiv yeniden inmez.
 
 ## Bir meslektaşınıza nasıl anlatırsınız
 > "Olayı normal cümlelerle yazıyorsun. Benzer kararları ve dayanacağın maddeyi buluyor, yanına resmi sitenin bağlantısını koyuyor. En çok hoşuma giden şu: bir kararın gerçekten var olup olmadığını ve alıntının metinde geçip geçmediğini söylüyor. Emin değilse 'belirsiz' diyor. Son okuma yine sende."

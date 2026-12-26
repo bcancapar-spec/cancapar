@@ -4,22 +4,28 @@ Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MC
 
 **Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
 
-Sürüm 0.5.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
+Sürüm 0.6.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
 
 ## Aynı sistemi kurun
-Windows 11 ve bir Claude hesabı gerekir.
+Windows 11 ve şu uygulamalardan biri gerekir: Claude, ChatGPT masaüstü, Google Antigravity ya da Gemini CLI.
 
+**Tek cümleyle.** Claude Desktop'ın Code sekmesine, ChatGPT masaüstünde Codex'e, Antigravity'ye ya da Gemini CLI'ye yapıştırın:
+
+> https://github.com/bcancapar-spec/cancapar/blob/main/KURULUM.md sayfasındaki "Yapay zekaya kurdurma" bölümünü izleyerek programı bu bilgisayara kur. Bitince çalıştığını göster, sonra karar arşivinin kurulumunu başlat.
+
+Komutlar için izin sorulur; onaylayın. Bitince uygulamayı kapatıp açın.
+
+**Claude Desktop'ta komutsuz.**
 1. [hukuk-mcp.mcpb](https://github.com/bcancapar-spec/cancapar/releases/latest/download/hukuk-mcp.mcpb) dosyasını indirin (çift tıklamayın). [Claude Desktop](https://claude.com/download)'ta Settings, Extensions sayfasına sürükleyin, Install'a basın.
 2. Birkaç dakika sonra yeni bir sohbette yazın: **Karar arşivini kur.**
-3. Olayınızı isim vermeden, bir meslektaşınıza anlatır gibi yazın. Örnek:
+
+**Kullanım.** Olayınızı isim vermeden, bir meslektaşınıza anlatır gibi yazın. Örnek:
 
 > Müvekkilimin üst katındaki dairenin banyosundan iki yıldır su sızıyor, tavanı ve parkeleri çürüdü. Üst kat maliki "tesisat eski, bina ortak giderinden yapılsın" diyor, tamir ettirmiyor. Hem sızıntının giderilmesini hem zararını istiyoruz. Hangi maddelere dayanabiliriz? Benzer Yargıtay kararlarını bul, kullanacaklarımızı teyit et, bağlantılarını da ver.
 
 Bu örnek karar arşivinde denendi (25 Aralık 2026): gelen ilk 10 kararın en az dokuzu üst kattan su sızmasıyla ilgiliydi, önerilen maddelerin başında Kat Mülkiyeti Kanunu 19 ve 23 vardı.
 
-Claude Code kullanıyorsanız tek cümle yeter: *"https://github.com/bcancapar-spec/cancapar adresindeki sistemi KURULUM.md'ye göre bu bilgisayara kur, karar arşivini de başlat."*
-
-İkinci adım geliştiricinin kullandığı sistemi kurar: 11 milyon kararlık arşiv, arama dizinleri, Türk hukuku için eğitilmiş anlam modeli, 205 temel kanun ve Intel grafik birimi olan bilgisayarda BİLGE. Program GitHub'dan, arşiv ve modeller Hugging Face'ten, kanunlar resmi siteden iner. Yaklaşık 10 GB indirme, 33 GB boş disk ve en az 16 GB bellek ister; birkaç saat sürebilir. Bu adımı atlarsanız karar ve kanunlar resmi siteden aranır.
+Karar arşivi geliştiricinin kullandığı sistemi kurar: 11 milyon kararlık arşiv, arama dizinleri, Türk hukuku için eğitilmiş anlam modeli, 205 temel kanun ve Intel grafik birimi olan bilgisayarda BİLGE. Program GitHub'dan, arşiv ve modeller Hugging Face'ten, kanunlar resmi siteden iner. Yaklaşık 10 GB indirme, 33 GB boş disk ve en az 16 GB bellek ister; birkaç saat sürebilir. Arşivi kurmazsanız karar ve kanunlar resmi siteden aranır.
 
 Adım adım anlatım ve örnek sorular: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md).
 
@@ -33,7 +39,7 @@ Adım adım anlatım ve örnek sorular: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.m
 - **Yeni kararlar.** Arşivde olmayan yeni kararlar aynı aramada resmi siteden de aranır. Arşivin sonucu hazırsa cevap beklemez; yeni kararların kalanı arka planda okunur ve arama tekrarlanınca gelir.
 - **Güncel karar tercihi.** Yakınlığı benzer kararlardan yeni tarihli Yargıtay ve Danıştay kararı öne alınır. Eski karar elenmez.
 - **Mevzuat uyarısı.** Kararın dayandığı madde karardan sonra değişmiş ya da kanun kalkmışsa sonuçta yazılır. Emin olunamayan yerde "belirlenemedi" denir; karar elenmez.
-- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir. Yönetmelik, tebliğ, Cumhurbaşkanı kararı ve genelge adıyla ya da resmi site bağlantısıyla istenir ve metni resmi siteden alınır. Madde numarası bilinmiyorsa belge içinde konuyla aranır ("maaş haczi oranı"). Kanun numarasıyla, adıyla ya da kısaltmasıyla istenir ("6098", "Türk Medeni Kanunu", "TMK"). Yürürlükten kalkmış kanunlar da atıftaki yazımıyla bulunur ("818 sayılı Borçlar Kanunu", "765 sayılı TCK", "556 sayılı KHK") ve yürürlükte olmadıkları cevapta yazılır. Maddeden yapılan alıntı sınanır; olay tarihi verilirse maddenin o gün aynı olup olmadığı söylenir.
+- **Mevzuat.** Kanun, KHK ve Cumhurbaşkanlığı Kararnamesi maddeleri fıkra ve bent düzeyinde, yürürlük bilgisiyle gelir. Yönetmelik, tebliğ, Cumhurbaşkanı kararı ve genelge adıyla ya da resmi site bağlantısıyla, Cumhurbaşkanlığı genelgesi sayısıyla da ("2026/9 sayılı genelge") istenir ve metni resmi siteden alınır. Madde numarası bilinmiyorsa belge içinde konuyla aranır ("maaş haczi oranı"). Kanun numarasıyla, adıyla ya da kısaltmasıyla istenir ("6098", "Türk Medeni Kanunu", "TMK"). Yürürlükten kalkmış kanunlar da atıftaki yazımıyla bulunur ("818 sayılı Borçlar Kanunu", "765 sayılı TCK", "556 sayılı KHK") ve yürürlükte olmadıkları cevapta yazılır. Maddeden yapılan alıntı sınanır; olay tarihi verilirse maddenin o gün aynı olup olmadığı söylenir.
 - **Resmi bağlantı.** Bedesten kimliği taşıyan her kararın yanında `mevzuat.adalet.gov.tr` adresi bulunur.
 
 ## Nasıl çalışır
@@ -71,7 +77,7 @@ Araçların tam sözleşmesi: [`docs/arac-sozlesmesi.json`](docs/arac-sozlesmesi
 ## Kurulum
 Üç yol var:
 - **Claude Desktop, tek dosya:** `hukuk-mcp.mcpb` dosyasını Settings, Extensions sayfasına sürükleyin. Python kurmanız gerekmez.
-- **Claude Code, tek cümle:** kurulumu Claude'a yaptırın; cümle [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.md) dosyasındadır.
+- **Tek cümle:** kurulumu Claude Code'a, ChatGPT masaüstüne (Codex), Google Antigravity'ye ya da Gemini CLI'ye yaptırın; cümle yukarıdadır.
 - **Elle:** [`KURULUM.md`](KURULUM.md).
 
 Karar arşivi ve modeller pakette yoktur. Kurulumdan sonra sohbete "karar arşivini kur" yazınca kaynaklarından iner ve arka planda hazırlanır.
@@ -79,7 +85,7 @@ Karar arşivi ve modeller pakette yoktur. Kurulumdan sonra sohbete "karar arşiv
 ## Gizlilik
 - Olay anlatımı resmi siteye gönderilmez; yalnız hukuki terimler gider. T.C. kimlik numarası, e-posta, telefon veya IBAN içeren sorgu hiç gönderilmez.
 - Sorgular günlüğe yazılmaz. Teyit defteri alıntının metnini değil, yalnız özetini (SHA-256) tutar.
-- **Sohbet uygulamanız ayrıdır.** Yazdığınız metin ve araç sonuçları, kullandığınız sohbet uygulamasının (örneğin Claude) sağlayıcısına gider. Müvekkil adı ve dosya numarası yazmayın.
+- **Sohbet uygulamanız ayrıdır.** Yazdığınız metin ve araç sonuçları, kullandığınız sohbet uygulamasının sağlayıcısına (Anthropic, OpenAI ya da Google) gider. Müvekkil adı ve dosya numarası yazmayın.
 
 ## Resmi siteye karşı kurallar
 İstekler 6 saniye arayla yapılır. Site 429 ya da 403 verirse veya doğrulama sayfası gösterirse sistem durur ve bunu söyler. Engel aşılmaya çalışılmaz; vekil sunucu ve tarayıcı taklidi yoktur.
@@ -117,6 +123,8 @@ Mevzuat alıntı sınaması 212 kanun metninde ölçüldü (`tools/teyit_olc.py`
 - "Ek Geçici Madde" başlıklı maddeler (en çok 5434 ve eski 506 sayılı Kanunda) tek tek getirilemez. Başka maddeye karıştırılmaz; metin uyarı taşır.
 - Yönetmelik, tebliğ ve genelgenin metni pakette yoktur; istenince resmi siteden alınır. Tebliğ adlarının yerel listesi eksiktir, listede olmayan ad sitede aranır. Yalnız sayfa görüntüsü olan belgeler yazı tanımayla okunur ve uyarı taşır.
 - "Karar bulunamadı" kararın olmadığını göstermez.
+- ChatGPT'nin ve Gemini'nin tarayıcı ve telefon uygulamalarında kullanılamaz; onlar bilgisayardaki programı başlatmaz.
+- Codex (ChatGPT masaüstüyle aynı ayarı kullanır) ve Gemini CLI kendi programlarıyla denendi: ilkinde arama ve madde getirme çalıştı, ikincisi sunucuya bağlandı. Antigravity'nin kendi programı kaydı okudu; hesapla giriş gerektirdiği için araç çağrısı denenmedi. ChatGPT ve Antigravity pencerelerinde baştan sona deneme yapılmadı.
 - Testler yalnız Windows'ta, Python 3.13 ve 3.14 ile çalıştırıldı.
 
 ## Emek ve atıf
