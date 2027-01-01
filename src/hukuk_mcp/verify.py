@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Optional
 
-from .normalize import birim_norm, canonical_birim, esas_uyumu, fmt_tr, no_equal, fold_with_map, parse_date
+from .normalize import birim_norm, canonical_birim, esas_uyumu, fmt_tr, no_equal, fold_with_map, parse_date, tr_lower
 
 MIN_QUOTE_CHARS = 12
 
@@ -69,6 +69,65 @@ def _kesik_sozcuk(text: str, quote: str) -> str:
         if _bitisik(sol, sag):
             return (sol + sag).strip(".,")
     return ""
+
+
+# Alinti metinde var, ama cumle bitmeden kesilmis: "... hakli oldugu kabul" + "edilemez". Turkcede yuklem sondadir, bu yuzden cumlenin
+# sonuna kadar bakilir. Olcum 2026-12-28 (677 gercek karar, 10.520 cumle, rastgele yerden kesik): 160 harfe bakmak yuzde 32'sini,
+# 640 harfe bakmak yuzde 38'ini engeller; 640 cumlelerin yuzde 97'sini sonuna kadar gorur.
+DEVAM_BOYU, DEVAM_GOSTER = 640, 160
+# Nokta, ardindan kucuk harf ya da rakam geliyorsa cumleyi bitirmez ("352. maddesindeki", "HMK. hukumlerine"); rakamdan ve kisaltmadan
+# sonra buyuk harf gelse de bitirmez ("352. Maddesi", "Ltd. Sti."). Fazla bakmak gereksiz uyari, az bakmak yanlis teyit verir.
+_SON_ADAYI = re.compile(r"[.!?]|\n\s*\n")
+_NOKTALI_KISALTMA = re.compile(
+    r"(?:^|\W)(?:[^\W\d]{1,2}|[A-ZÇĞİÖŞÜ]{3,4}|(?<![.,\d])\d{1,3}|Ltd|Şti|San|Tic|Müh|Prof|Doç|[Bb]kz|[Mm]ad|Mah|Cad|Sok)$")
+_YENI_CUMLE = re.compile(r"[”\"'’)*]*(?:\s+[^\sa-zçğıöşü\d]|\s*$)")
+_ISTISNA = re.compile(r"\b(?:ancak|fakat|lakin|meğer\w*|yeter ki|şu kadar ki|ne var ki|hariç|müstesna)\b")
+_OLUMSUZ = re.compile(
+    r"\b(?:değil\w*|yok(?:tur|sa|ken)?|yokluğ\w*|ne de|şüphelidir|kuşkulu\w*|tartışmalı\w*"
+    r"|\w+m[ae]z(?!\w*(?:lık|lığ))\w*"                          # edilemez, olmaz, gerekmez, tutulamazlar
+    r"|\w+m[ae]m(?:[ıi]ş|[ae](?:s|k|l))\w*"                      # yapilmamis, edilmemesi, edilmemekte, olmamali
+    r"|\w+m[ae]d[ıi](?!r)\w*"                                     # ispatlanmadi, gerekmedigi (sozlesmedir degil)
+    r"|\w+m[ae]y(?:[ae](?:n|c[ae]|r[ae]k)|[ıi]p)\w*"             # olmayan, olmayacagi, yapilmayarak, olmayip (mahkemeye degil)
+    r"|\w+m[ıiuü]yor\w*|\w+m[ae]ks[ıi]z[ıi]n"                      # bulunmuyor, aranmaksizin
+    r"|(?:isabet|yer|geçer|hüküm|dayanak|temel|yeter|imk[a\u00e2]n|olanak)s[ıiuü]z\w*)")
+_TERS_YA_DA_AKTARMA = re.compile(
+    r"\b(?:hatalı\w*|yanlış\w*|yanılgı\w*|aykırı\w*|boz(?:ma|ul)\w*|redd\w*|ret|kaldırıl\w*|aksi\w*|ise de|ne var ki"
+    r"|ileri sür\w*|iddia\w*|savun\w*)\b")
+# Olumsuz gorunen adlar ve fiiller (olcum 2026-12-28, 317 gercek karar): tasinmaz, hukmedilmesi, is goremezlik, soyadlari.
+_OLUMSUZ_SANILAN = re.compile(r"taşınmaz|hükmed|göremezlik|kaçınılmaz|ayrılmaz|(?:yıl|kork|sol|dur|na|te)maz\b")
+
+
+def cumle_sonu(text: str, bas: int, son: Optional[int] = None) -> int:
+    """`bas`tan sonra biten ilk cumlenin sonu; `son`a kadar bitmiyorsa -1."""
+    for m in _SON_ADAYI.finditer(text, bas, len(text) if son is None else min(son, len(text))):
+        if m[0][0] == "\n" or (_YENI_CUMLE.match(text, m.end()) and not (
+                m[0] == "." and _NOKTALI_KISALTMA.search(text[max(0, m.start() - 12):m.start()]))):
+            return m.end()
+    return -1
+
+
+def cumle_devami(text: str, qr: QuoteResult, *, karar: bool = True) -> str:
+    """Alinti cumlenin ortasinda bitiyor ve cumlenin devami anlami cevirebilecek bir soz tasiyorsa o devam; yoksa bos.
+    karar=False (kanun metni): yalniz olumsuzluk ve istisna aranir; 'bozma', 'iddia', 'ret' kanunda konunun kendisi olabilir."""
+    if qr.offset is None or qr.durum not in ("birebir", "normalize"):
+        return ""
+    son = qr.offset + (qr.uzunluk or 0)
+    son_isaret = re.search(r"[.!?;]\W*$", text[qr.offset:son])
+    if son_isaret and son_isaret[0][0] != ";" and cumle_sonu(text, qr.offset + son_isaret.start(), son + 1) > 0:
+        return ""
+    # Cumle sonu butun metinde aranir ki alintinin son sozcugu de gorulsun: "352" + ". maddesindeki" cumleyi bitirmez.
+    bitis = cumle_sonu(text, son, son + 2 * DEVAM_BOYU)
+    devam = " ".join(text[son:bitis if bitis > 0 else son + 2 * DEVAM_BOYU].split())[:DEVAM_BOYU]
+    kucuk = tr_lower(devam)
+    istisna = _ISTISNA.search(kucuk)
+    if (devam.startswith(";") or son_isaret and son_isaret[0][0] == ";") and not istisna:  # noktali virgul yargiyi bitirir; istisna geliyorsa bitirmez
+        return ""
+    m = istisna or next((x for x in _OLUMSUZ.finditer(kucuk) if not _OLUMSUZ_SANILAN.match(x[0])), None) or (karar and _TERS_YA_DA_AKTARMA.search(kucuk))
+    if not m:
+        return ""
+    if m.end() <= DEVAM_GOSTER:
+        return devam[:DEVAM_GOSTER]
+    return f"{devam[:50]} ... {devam[max(50, m.start() - 50):m.end() + 40]}"  # neden, avukatin gozunun onunde dursun
 
 
 def locate(text: str, quote: str) -> QuoteResult:

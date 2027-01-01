@@ -102,6 +102,16 @@ Her adım aynı sırayla yürüdü: önce ihtiyaç ve kural yazıldı, sonra tes
 - **Ne denendi:** Codex 0.180.0 ile arama ve madde getirme; Gemini CLI 0.74.1 ile bağlantı; Antigravity'nin 1.6.4 sürümlü kendi programıyla kaydın okunması. ChatGPT ve Antigravity pencerelerinde, bir kullanıcının hesabıyla baştan sona deneme yapılmadı.
 - **Genelge sayısıyla arama:** "2026/9 sayılı genelge" boş dönüyordu, çünkü sitenin listesinde yalnız sıra sayısı var, yıl yok. Artık kayıt sayıyla bulunur, yıl metnin başındaki sayıdan sınanır. Başka yılın genelgesi sonuç diye verilmez.
 
+### 27-28 Aralık: teyit dili, son 8 yıl, denetim düzeltmeleri (0.7.0)
+- **Teyit dili:** bir atfın kesin teyit edilip edilmediği artık ayrı alanda (`kesin_teyit`) yazılıyor; edilmediyse nedeni de söyleniyor (`teyit_engelleri`). Kanıtın ilk satırı da aynı şeyi söyler.
+- **Yarım alıntı:** cümle bitmeden kesilen alıntı "doğrulandı" diye geçmiyor; cümlenin devamı gösteriliyor. "Kabul" sözünden sonra "edilemez" geliyor olabilir.
+- **Daire:** karar yalnız numarasıyla bulunduysa "dairesi sınanmadı" denir; aynı numarayı başka dairenin kararı da taşıyabilir.
+- **Mevzuat:** bütünüyle yürürlükten kalkmış mevzuat, geçici madde ve olay tarihi verilmeden sınanan değişmiş madde ayrı ayrı uyarılıyor.
+- **Son 8 yıl:** avukatın kuralıyla son 8 yılın kararları öne alınıyor, liste en yeniden eskiye diziliyor. Olaya en yakın karar ayrı bir sırayla (`ilgi_sirasi`) gösteriliyor. Daha eski karar çıkarsa kaç tane olduğu yazılıyor.
+- **Arşivin sınırı:** bilgisayardaki arşivin hangi aydan sonra eksik olduğu cevapta yazılıyor; boş sonuç, kararın yokluğu gibi sunulmuyor.
+- **İndirilen dosyalar:** model ve verilerin tam sürümü, özeti ve lisansı tek listede (`tedarik.json`); inen dosya bu özete göre denetleniyor.
+- **Bilinen sınır:** üst mahkemenin bozduğu bir istinaf kararı ayrıca işaretlenmez, aynı metnin birden çok künyeyle yayımlandığı istinaf kararları ayıklanmaz. Yönetmelik ve tebliğde maddenin olay tarihindeki hali çoğu kez "belirsiz" döner. İstinaf kararına dayanmadan önce resmi kaynaktan doğrulayın.
+
 ## 5. Kanıt nasıl çalışır
 
 Sohbetteki model bir kararı ya da maddeyi kullanmadan önce sınar. Kararda `ictihat_dogrula`, maddede `mevzuat_getir` (alıntı ve gerekirse olay tarihiyle) çağrılır. Cevaptaki `kanit` alanı avukata olduğu gibi gösterilebilir. Gerçek bir örnek:

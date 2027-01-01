@@ -191,7 +191,7 @@ async def test_arac_hangi_modelin_siraladigini_soyler(ysrv):
 
     r = await call(ysrv(kodlayici=Anlam, yeniden=yok), "ictihat_onbellekte_ara", **a)
     assert r["dilim"]["siralama"] == "anlam" and r["dilim"]["yeniden_siralama"] == {"durum": "kapali", "sebep": "bos bellek az"}
-    assert r["sonuclar"][0]["esas_no"] == "2020/1"
+    assert next(x["esas_no"] for x in r["sonuclar"] if x["ilgi_sirasi"] == 1) == "2020/1"
 
 
 # ---------------------------------------------------------------- model secimi

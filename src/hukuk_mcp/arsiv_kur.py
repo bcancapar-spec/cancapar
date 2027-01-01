@@ -29,6 +29,7 @@ from typing import Any, Callable, Iterable, Optional
 
 import httpx
 
+from . import tedarik
 from .config import Settings
 from .indir import indir
 
@@ -384,34 +385,23 @@ def _yerinde(manifest: dict, hedef: Path) -> bool:
 
 def _model_manifesti() -> dict:
     """Hukuk icin egitilmis E5; anlam dizini bu modelle kurulur, bu yuzden asil E5'i olan bilgisayara da iner."""
-    from .gomme import E5_HUKUK
-
-    boy = {"model.onnx": 470268510, "tokenizer.json": 17082730}
-    return {"model": "Cancapar/cancapar", "commit": "v2",
-            "dosyalar": [{"path": f"e5-hukuk/{ad}", "size": boy[ad], "sha256": h} for ad, h in E5_HUKUK.dosyalar.items()]}
+    return tedarik.manifest("e5_hukuk")
 
 
 def _bilge_manifesti() -> dict:
     """Cevrilmis BILGE; lisansi geregi lisans, bildirim ve marka metniyle birlikte iner."""
-    return {"model": "Cancapar/cancapar", "commit": "v1", "dosyalar": [{"path": ad, "size": boy, "sha256": h} for ad, boy, h in (
-        ("int8.bin", 1269688488, "79137c5b7502930bf7c7369c3ba854e7091a1771da8654caceea0cf29e11781d"),
-        ("int8.xml", 1249540, "3526ca328017593b188e8d1d8fad305f3256b3f75d2ab3527b60870e5ef7870c"),
-        ("tokenizer.json", 10857680, "14c464852f93d493f7a0814a28c62f3fecedfcc987ee2e6a3714266fb72cff88"),
-        ("donusum.json", 561, "19ce6f861327c53ac92cc7d79c283407035b8ba1614e7a64382a065ac2c6c9fe"),
-        ("LICENSE", 21631, "0911928bed66a7f6e1961ae61c55db611468006add1e6855fccc7b5677fd2531"),
-        ("NOTICE", 708, "0706bdc938ac952cf80910b6063ef43dfd03fadc5d51629df0dd4385b06452b7"),
-        ("TRADEMARK.md", 5644, "6e37d1786cd14142b469ed01714ca2794d91755752eef0a4e30dbde75f738fba"))]}
+    return tedarik.manifest("bilge")
 
 
 def _anlam_manifesti() -> dict:
     """Her kararin anlam vektoru; bu projede uretildi (tools/anlam_dizini_kur.py)."""
-    return {"dataset": "Cancapar/cancapar", "commit": "v2", "dosyalar": [{"path": ad, "size": boy, "sha256": h} for ad, boy, h in ANLAM_DOSYALARI]}
+    return tedarik.manifest("anlam_dizini") | {"dosyalar": [{"path": ad, "size": boy, "sha256": h} for ad, boy, h in ANLAM_DOSYALARI]}
 
 
-ANLAM_DOSYALARI: tuple[tuple[str, int, str], ...] = (  # (ad, boy, ozet); bosken kurulum adimi yoktur
-    ("veriseti_anlam.bin", 530164080, "b864a53202cd2427b4b09844ca68a15136f63bc80da658fb0b7538f9b109cdc0"),
-    ("veriseti_anlam_ince.bin", 2120656320, "1b1d90e22f4e025f426423257cfb29169710c6cb95af880046db0199fbaa60b4"),
-    ("veriseti_anlam.json", 20395, "ab253a75a7736de30bc45ad180a945fa3ece1a5cedc5911728ccb008bdbe5169"))
+ANLAM_DOSYALARI: tuple[tuple[str, int, str], ...] = tuple(  # (ad, boy, ozet); bosken kurulum adimi yoktur
+    (f["path"], f["size"], f["sha256"]) for f in tedarik.KAYNAKLAR["anlam_dizini"]["dosyalar"])
+
+
 MODEL_GECICI, BILGE_GECICI, ANLAM_GECICI = "e5-indirme", "bilge-indirme", "anlam-indirme"
 
 
@@ -488,6 +478,11 @@ def _bilge_kur(log: Callable[[str], None]) -> None:
     hedef.mkdir(parents=True, exist_ok=True)
     for f in _bilge_manifesti()["dosyalar"]:
         os.replace(gecici / f["path"], hedef / f["path"])
+    b = tedarik.KAYNAKLAR["bilge"]
+    (hedef / "lisans_kaydi.json").write_text(json.dumps({
+        "lisans": b["lisans"], "lisans_sha256": next(f["sha256"] for f in b["dosyalar"] if f["path"] == "LICENSE"), "depo": b["depo"], "commit": b["commit"],
+        "zaman": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
+        "aciklama": "Kurulumu baslatan kisi, kurulumdan once gosterilen bildirimle bu lisansi kabul etmis sayildi."}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     shutil.rmtree(gecici, ignore_errors=True)  # yalniz bu islevin actigi klasor
 
 
@@ -667,6 +662,10 @@ def calistir(ayar: Settings, adimlar: Optional[list[Adim]] = None, log: Callable
             return 1
 
 
+LISANS_BILDIRIMI = ("Bu bilgisayarda Intel grafik birimi varsa TÜBİTAK BİLGE modelinin çevrilmiş hali de iner (Built with Bilge). "
+                    "Kurulumu sürdüren, lisansını kabul eder: https://bilge.gov.tr/license")
+
+
 def main(argv: list[str] | None = None) -> int:
     for akis in (sys.stdout, sys.stderr):  # cikti bir programa aktarilinca Turkce harf bozulmasin
         if akis is not None and hasattr(akis, "reconfigure"):
@@ -688,6 +687,7 @@ def main(argv: list[str] | None = None) -> int:
     store = Store(ayar.db_path)
     yerlestir(ayar, store)  # kanun listesi ve resmi baglanti kaydi arsivle birlikte gerekir
     store.close()
+    print(LISANS_BILDIRIMI, flush=True)
     if a.arka_planda:
         d = baslat(ayar)
         print(d["aciklama"])

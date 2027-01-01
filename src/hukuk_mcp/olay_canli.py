@@ -141,7 +141,8 @@ def arsive_gore_sira(puan: Optional[tuple[str, float]], arsiv: Sequence[tuple[st
 
 def sirala(arayici: OlayArayici, olay: str, kararlar: list[tuple[Any, str]],
            arsiv: Sequence[tuple[str, float]] = ()) -> tuple[list[tuple[Any, dict]], str]:
-    """([(Decision, satir parcalari)], 'anlam' | 'kelime'). Yakin olan once; model yoksa sitenin ilgi sirasi kalir.
+    """([(Decision, satir parcalari)], 'anlam' | 'kelime'). En yeni once; arsiv listesindekilerin hepsinden uzak olanlar sona.
+    ilgi_sirasi yakinliktir; model yoksa sitenin ilgi sirasidir.
     arsiv: arsiv listesindeki kararlarin puanlari."""
     # Onek: arsivde kimlik satir numarasidir; ayni sayi vektor belleginde karismasin.
     karar = {f"resmi:{d.doc_id}": (d, m) for d, m in kararlar}
@@ -152,12 +153,14 @@ def sirala(arayici: OlayArayici, olay: str, kararlar: list[tuple[Any, str]],
         siralama = "kelime"
         sirali = [ayir(m) | {"kimlik": k, "benzer": []} for k, (_, m) in karar.items()]
     out = []
-    for x in sirali:
-        s = gosterim(x)
+    for i, x in enumerate(sirali, 1):
+        s = {"ilgi_sirasi": i} | gosterim(x)
         if siralama == "anlam" and arsiv:
             s = {"arsive_gore_sira": arsive_gore_sira(x["puan"], arsiv)} | s
         if x["benzer"]:
             s["benzer_karar_sayisi"] = len(x["benzer"])
             s["benzer_kararlar"] = [f"{karar[b][0].esas_no} E., {karar[b][0].karar_no} K." for b in x["benzer"]]
         out.append((karar[x["kimlik"]][0], s))
+    out.sort(key=lambda c: c[0].karar_tarihi or "", reverse=True)
+    out.sort(key=lambda c: c[1].get("arsive_gore_sira", 0) is None)
     return out, siralama

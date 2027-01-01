@@ -192,7 +192,7 @@ def test_kelimesi_tutmayan_karar_anlam_dizininden_aday_olur(kurulu, tmp_path):
     assert "2020/2" not in [s["esas_no"] for s in once["sonuclar"]]
     assert "2020/2" in [s["esas_no"] for s in sonra["sonuclar"]]
     assert sonra["anlam_dizini"]["durum"] == "acik" and sonra["anlam_dizini"]["aday"] >= 1
-    assert sonra["sonuclar"][0]["esas_no"] == "2020/2", "yalniz anlamdan gelen karar en one de cikabilir"
+    assert next(s["esas_no"] for s in sonra["sonuclar"] if s["ilgi_sirasi"] == 1) == "2020/2", "yalniz anlamdan gelen karar en one de cikabilir"
     v.close()
 
 
@@ -316,3 +316,20 @@ def test_satir_numaralari_tutmayan_dizin_acilmaz(kurulu, tmp_path):
     v = _ac(kok, db, tmp_path)
     assert v.anlam is None and "satir" in v.anlam_sebep
     v.close()
+
+
+def test_genis_havuz_dar_havuzun_devamidir():
+    """Aday sayisi buyutulunce bugunku adaylar ve sirasi degismez: havuz deneyi geriye donuk guvenlidir."""
+    r = np.random.default_rng(5)
+    V = r.normal(size=(800, 64)).astype(np.float32)
+    V /= np.linalg.norm(V, axis=1, keepdims=True)
+    d = ad.AnlamDizini.bellekten(V, orta=np.zeros(64, np.float32))
+    listeler, anlam = [list(range(1, 300)), list(range(500, 150, -1))], d.ara(V[3], 300)
+    dar = d.birlesik_sira(V[3], listeler, anlam, vs.HAVUZ_RRF, 190)
+    assert len(dar) == 190 == len(set(dar)) and d.birlesik_sira(V[3], listeler, anlam, vs.HAVUZ_RRF, 600)[:190] == dar
+
+
+def test_havuz_ayarlari_olculen_degerdedir():
+    """Bu sayilar docs/olay-olcum-5.json ve inceleme 2026-12-26 ile olculdu. Degistiren, tools/aday_olc.py ciktisini da yeniler."""
+    assert (vs.HAVUZ_DAIRESI, vs.HAVUZ_DERINLIGI, vs.HAVUZ_RRF, vs.HAVUZ_ADAYI) == (5, 1000, 120, 190)
+    assert (vs.YEREL_DERINLIK, vs.YEREL_RRF, ol.YENIDEN) == (400, 10, 40)

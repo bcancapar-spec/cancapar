@@ -90,7 +90,7 @@ async def test_arsivde_olmayan_karar_resmi_siteden_gelir_ve_anlamca_siralanir(ca
     assert s["kaynak"] == "bedesten" and s["teyit"] is False and s["kaynak_url"].endswith("/800001")
     assert (s["esas_no"], s["karar_no"], s["karar_tarihi"], s["birim_kodu"]) == ("2025/10", "2026/20", "2026-05-10", "H3")
     assert "tahliye" in s["parca"]
-    assert {s["esas_no"] for s in r["sonuclar"][:2]} == {"2020/1", "2019/3"}  # arsiv kolu ayni
+    assert {s["esas_no"] for s in r["sonuclar"] if s["ilgi_sirasi"] <= 2} == {"2020/1", "2019/3"}  # arsiv kolu ayni
 
 
 async def test_anlatim_disari_gitmez_arama_ilgi_sirasiyla_ve_arsivin_sonundan_baslar(canli):
@@ -312,6 +312,8 @@ async def test_tekrar_hazir_kararlari_verir_fazlasi_ancak_yeniden_istenince_okun
         _izin(srv, 1)
         await asyncio.sleep(0.5)
         assert fake.doc_calls == 4  # cevaptan sonra fazladan istek yok
+        # Dorduncu metnin kaydi bitmeden sorulursa suren okumaya katilinir ve hakki bu arama kullanir: sureye degil kayda bakilir.
+        await _bekle(lambda: sum(st.get_doc(i) is not None for i in fake.belgeler) == 4)
         await srv.kapi.acquire()
         r = await _kira(c)
         assert r["resmi"]["durum"] == "suruyor" and r["resmi"]["okunan"] == 4 and any("arka planda" in n for n in r["notlar"])
@@ -446,6 +448,18 @@ async def test_yeni_kararin_arsiv_listesindeki_yeri_yazilir(canli, monkeypatch):
     assert [s["id"] for s in x] == ["800001", "800003"]  # sitede once gelen uzak karar sona iner
     assert x[0]["arsive_gore_sira"] == 1 and x[1]["arsive_gore_sira"] is None
     assert any("arsive_gore_sira" in n for n in r["notlar"]) and "yakinlik" not in r["dilim"]
+
+
+async def test_yeni_kararlar_da_en_yeniden_eskiye_dizilir_uzak_olan_yeniyse_de_sonda_kalir(canli, monkeypatch):
+    srv, _, fake, _ = canli
+    monkeypatch.setattr(conftest, "DECISIONS", [_yeni(f"80000{i}", "3. Hukuk Dairesi", 10 + i, 20 + i, t) for i, t in
+                                                ((1, "2026-05-10"), (3, "2026-07-10"), (5, "2026-06-10"))])
+    fake.belgeler["800001"] = _html("3. Hukuk Dairesi", 11, 21, "I. DAVA Davacı; kira yeri boşaltılmamıştır.")
+    fake.belgeler["800003"] = _html("3. Hukuk Dairesi", 13, 23, "I. DAVA Zeplin hangarı.")
+    fake.belgeler["800005"] = _html("3. Hukuk Dairesi", 15, 25, "I. DAVA Davacı; kiracı kira yerini tahliye etmemiştir, tanık dinlenmiştir.")
+    x = (await ara(srv, daire="H3", limit=2))["resmi"]["sonuclar"]
+    assert [s["id"] for s in x] == ["800005", "800001", "800003"]
+    assert sorted(s["ilgi_sirasi"] for s in x[:2]) == [1, 2] and x[2]["ilgi_sirasi"] == 3 and x[2]["arsive_gore_sira"] is None
 
 
 async def test_modelsiz_sirada_arsive_gore_yer_soylenmez(canli):

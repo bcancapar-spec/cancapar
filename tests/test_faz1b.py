@@ -386,7 +386,7 @@ async def test_filtre_kapsami_and_codes(server):
     r = await call(server, "ictihat_ara", phrase="x", daire="H11")
     assert r["filtre_kapsami"] == "sunucu" and "filtre_istemci_tarafi" not in r["uyari_kodlari"]
     r = await call(server, "ictihat_ara", phrase="x")
-    assert "filtre_kapsami" not in r and r["uyari_kodlari"] == []
+    assert "filtre_kapsami" not in r and r["uyari_kodlari"] == ["eski_karar"]  # HGK 2007
 
 
 async def test_unwanted_type_and_partial_result_codes(server):

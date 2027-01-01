@@ -93,8 +93,9 @@ def test_parcalar_olay_bolumunu_ve_gerekceyi_ayirir():
 async def test_olay_anlatimi_kelimesi_tutmayan_karari_one_alir(osrv):
     srv, k, fake, _ = osrv
     r = await call(srv, "ictihat_onbellekte_ara", sorgu="tahliye taahhüdü, kira", olay=OLAY, daire="3. Hukuk Dairesi", yil=2021)
-    assert [x["esas_no"] for x in r["sonuclar"]][0] == "2020/1"  # anlatimda 'tahliye' ve 'kiraci' kelimesi yok
-    x = r["sonuclar"][0]
+    assert [x["esas_no"] for x in r["sonuclar"]] == ["2020/2", "2020/1"]  # en yeni once
+    x = next(x for x in r["sonuclar"] if x["ilgi_sirasi"] == 1)
+    assert x["esas_no"] == "2020/1"  # anlatimda 'tahliye' ve 'kiraci' kelimesi yok
     assert x["kaynak"] == "veriseti" and x["teyit"] is False and "id" not in x  # kopru kapali
     assert "tahliye" in x["parca"] and "gerekce" not in x and "govde" not in x  # gerekce yok; govde ayni metin
     assert "anlamsal_aday" in r["uyari_kodlari"] and "veriseti_kopru_kapali" in r["uyari_kodlari"]
@@ -107,7 +108,8 @@ async def test_olay_anlatimi_kelimesi_tutmayan_karari_one_alir(osrv):
 async def test_olay_yilsiz_daire_butun_yillari_tarar(osrv):
     srv, *_ = osrv
     r = await call(srv, "ictihat_onbellekte_ara", sorgu="tahliye", olay=OLAY, daire="H3")
-    assert {x["esas_no"] for x in r["sonuclar"][:2]} == {"2020/1", "2019/3"}
+    assert {x["esas_no"] for x in r["sonuclar"] if x["ilgi_sirasi"] <= 2} == {"2020/1", "2019/3"}
+    assert [x["karar_tarihi"] for x in r["sonuclar"]] == ["01.04.2021", "01.03.2021", "01.05.2020"]
     assert r["dilim"]["yillar"] == [2020, 2021] and r["dilim"]["kapsam_disi_yil"] == 0
 
 
@@ -155,7 +157,8 @@ async def test_model_yoksa_kelimeyle_siralar_ve_soyler(osrv):
 
     srv = create_server(ayar, store=st, client=cl, kodlayici=yok)
     r = await call(srv, "ictihat_onbellekte_ara", sorgu="tahliye taahhüde, kira", olay=OLAY, daire="H3", yil=2021)
-    assert r["sonuclar"][0]["esas_no"] == "2020/1" and r["dilim"]["siralama"] == "kelime"
+    assert {x["esas_no"]: x["ilgi_sirasi"] for x in r["sonuclar"]}["2020/1"] == 1 and r["dilim"]["siralama"] == "kelime"
+    assert [x["esas_no"] for x in r["sonuclar"]] == ["2020/2", "2020/1"]  # model olmasa da en yeni once
     assert "anlamsal_kapali" in r["uyari_kodlari"] and "anlamsal_aday" not in r["uyari_kodlari"]
 
 
@@ -208,6 +211,54 @@ async def test_aramada_ayni_yakinliktaki_yeni_karar_once_gelir(tmp_path, fake, m
     assert ara(olay_gunu=date(2024, 1, 1)) == ["2024/2"]
     monkeypatch.setattr(vs, "guncellik", lambda *a: 1 / 0)  # olay eskiyse donemin karari geri itilmez: carpan hic sorulmaz
     ara(olay_gunu=date(2004, 1, 1))
+
+
+# ------------------------------------------------ dizilis: son 8 yil once, secilenler en yeniden eskiye (kullanici 2026-12-26)
+def _kunye(**tarih):
+    return {k: {"mahkeme": "3. Hukuk Dairesi", "karar_tarihi": t} for k, t in tarih.items()}
+
+
+def test_dizilis_sekiz_yildan_eskiyi_arkaya_alir_secileni_en_yeniden_eskiye_dizer():
+    from datetime import date
+    k = _kunye(a="2012-05-01", b="2020-05-01", c="2025-05-01", d="2018-12-26", e="2018-12-25")
+    ilgi, dizi = vs.guncel_dizilis(list("abcde"), k, date(2026, 12, 26), 4)
+    assert ilgi == ["b", "c", "d", "a"]  # tam 8 yillik karar guncel, bir gun eskisi degil
+    assert dizi == ["c", "b", "d", "a"]
+
+
+def test_dizilis_ictihadi_birlestirmeyi_eski_saymaz_ve_eski_olayda_donemin_kararini_itmez():
+    from datetime import date
+    k = _kunye(a="1996-05-01", b="2020-05-01") | {"i": {"mahkeme": "Yargıtay İçtihatları Birleştirme Hukuk Genel Kurulu", "karar_tarihi": "1996-01-01"},
+                                                  "g": {"mahkeme": "Büyük Genel Kurulu", "karar_tarihi": "2014-11-21"}, "x": {"mahkeme": None, "karar_tarihi": None}}
+    g = date(2026, 12, 26)
+    assert vs.guncel_dizilis(["i", "a", "g", "x", "b"], k, g, 5)[0] == ["i", "g", "b", "a", "x"]
+    ilgi, dizi = vs.guncel_dizilis(["a", "x", "b"], k, g, 5, eskiyi_it=False)
+    assert ilgi == ["a", "x", "b"] and dizi == ["b", "a", "x"]  # tarihsiz karar sona
+
+
+def test_dizilis_uzun_listede_onar_onar_dizer():
+    """Yirmi karar birden tarihe dizilince ilgili karar ilk 10'dan dusuyor (olcum: 24 soru yerine 19)."""
+    from datetime import date
+    k = _kunye(**{f"k{i:02}": f"2024-01-{i + 1:02}" for i in range(12)})
+    dizi = vs.guncel_dizilis(sorted(k), k, date(2026, 12, 26), 12)[1]
+    assert dizi == [f"k{i:02}" for i in (*range(9, -1, -1), 11, 10)]
+
+
+async def test_olay_aramasi_en_yeniden_eskiye_dizer_ve_ilgi_sirasini_yazar(tmp_path, fake, monkeypatch):
+    s = [("1", "3. Hukuk Dairesi", "2011/1", "2012/1", "2012-03-01", "I. DAVA Kiracı kira yerini taahhüde rağmen tahliye etmemiştir. Kiralanan dükkandır."),
+         ("2", "3. Hukuk Dairesi", "2019/2", "2020/2", "2020-03-01", "I. DAVA Kiracı kira yerini tahliye etmemiştir. Bilirkişi raporu alınmış, tanıklar dinlenmiştir."),
+         ("3", "3. Hukuk Dairesi", "2024/3", "2025/3", "2025-03-01", "I. DAVA Davacı ücret alacağı ve fazla mesai istemiş, tahliye istemi olmayan dosyada işyeri kayıtları getirtilmiştir.")]
+    monkeypatch.setattr(dl, "SATIRLAR", s)
+    monkeypatch.setattr(vs, "guncellik", lambda *_: 1.0)  # yalniz dizilis sinanir
+    kok, db = dl._kur(tmp_path)
+    v, _ = vs.Veriseti.ac(kok, db, tmp_path / "yok.json")
+    r = v.olay_tara(kok, OLAY, "tahliye", ol.OlayArayici(lambda: Anlam()), birim_kodu="H3")
+    assert [x["esas_no"] for x in r["sonuclar"]] == ["2024/3", "2019/2", "2011/1"]
+    assert [x["ilgi_sirasi"] for x in r["sonuclar"]] == [2, 1, 3]
+    assert r["yakinlik"][0] >= r["yakinlik"][1]  # canli kol ilgi sirasina gore yerlestirilir
+    esas = {k: v._sonuc(dict(v._oku("SELECT * FROM kunye WHERE rowid=?", (int(k),))[0]))["esas_no"] for k in r["gosterilen"]}
+    assert [esas[k] for k in r["gosterilen"]] == [x["esas_no"] for x in r["sonuclar"]]  # uyarilar satirlarla ayni sirada eslenir
+    v.close()
 
 
 def test_gerekce_parcasi_olaya_en_yakin_gerekcedir():
@@ -267,11 +318,12 @@ def test_olay_seti_donmus_bicimde():
 
 
 async def test_eski_karar_varsa_guncel_arama_onerilir(tmp_path, fake, monkeypatch):
-    """Avukat notu (2026-12-22): "Ama karar eski". On yildan eski satir sayilir ve en_eski_yil hatirlatilir."""
+    """Avukat notu (2026-12-22): "Ama karar eski". Sekiz yildan eski satir sayilir ve en_eski_yil hatirlatilir."""
     kira = "I. DAVA Davacı vekili; kiracının kira yerini tahliye etmediğini ileri sürmüştür. Sayı "
-    yil = __import__("datetime").datetime.now().year
+    from datetime import date, timedelta
+    yil, sekiz = date.today().year, date.today() - timedelta(days=8 * 365 + 5)  # 8 yili birkac gun gecmis: siralama da uyari da gune bakar
     monkeypatch.setattr(dl, "SATIRLAR", [
-        ("720001", "3. Hukuk Dairesi", f"{yil - 12}/1", f"{yil - 11}/1", f"{yil - 11}-03-01", kira + "polis"),
+        ("720001", "3. Hukuk Dairesi", f"{yil - 12}/1", f"{yil - 11}/1", sekiz.isoformat(), kira + "polis"),
         ("720002", "3. Hukuk Dairesi", f"{yil - 3}/2", f"{yil - 2}/2", f"{yil - 2}-03-01", kira + "ücret")])
     kok, db = dl._kur(tmp_path)
     ayar = Settings(home=db.parent, veriseti_dir=kok, rate_refill_s=0.001, rate_max_wait_s=5.0, retry_backoff_s=0.0, retries=2)
@@ -279,7 +331,9 @@ async def test_eski_karar_varsa_guncel_arama_onerilir(tmp_path, fake, monkeypatc
     srv = create_server(ayar, store=st, client=BedestenClient(ayar, transport=httpx.MockTransport(fake.handler), sleep=_nosleep), kodlayici=Anlam)
     a = dict(sorgu="tahliye", olay=OLAY, daire="H3")
     r = await call(srv, "ictihat_onbellekte_ara", **a)
-    assert len(r["sonuclar"]) == 2 and any(n.startswith("1 karar 10 yildan eski") and "en_eski_yil" in n for n in r["notlar"])
+    assert len(r["sonuclar"]) == 2 and any(n.startswith("1 karar 8 yildan eski") and "en_eski_yil" in n for n in r["notlar"])
+    r = await call(srv, "ictihat_onbellekte_ara", **a, olay_tarihi=f"01.03.{yil - 15}")  # donemin karari aranirken guncel arama onerilmez
+    assert len(r["sonuclar"]) == 2 and not any("yildan eski" in n for n in r["notlar"])
     r = await call(srv, "ictihat_onbellekte_ara", **a, en_eski_yil=yil - 5)
     assert len(r["sonuclar"]) == 1 and not any("yildan eski" in n for n in r["notlar"])
     st.close()

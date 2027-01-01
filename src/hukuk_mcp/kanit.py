@@ -11,9 +11,29 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import mevzuat_madde as mm
 from .normalize import fold_with_map
+from .envelope import TEYIT_ENGELI
 from .verify import QuoteResult, _find, locate
 
 SONUC_ADI = {"TEYIT_EDILDI": "DOĞRULANDI", "KISMI": "KISMEN DOĞRULANDI", "HATALI": "HATALI", "BELIRSIZ": "BELİRSİZ"}
+# Sonuc TEYIT_EDILDI iken kesin teyidi engelleyen nedenler, avukat diliyle. Baslik en agir nedene gore yazilir.
+ENGEL_SOZU = {
+    "alinti_yarim": "alıntı cümlenin ortasında bitiyor, cümlenin devamı anlamı değiştirebilir",
+    "alinti_gerekce_disinda": "alıntı kararı veren dairenin kendi gerekçesinden değil",
+    "kunye_daire_verilmedi": "daire yazılmadı; aynı numarayı taşıyan başka bir daire kararı olabilir, daireyi yazıp yeniden sınayın",
+    "mevzuat_gecici_madde": "geçici madde yalnız kendi yazdığı dönem ve olaylara uygulanır; dönemi metinden okuyun",
+    "mevzuat_mulga": "bu mevzuat yürürlükten kalkmış",
+    "mevzuat_tarihsel_surum_yok": "olay tarihindeki metin elde yok ya da kesin belirlenemedi",
+    "mevzuat_tarih_verilmedi": "madde sonradan değişmiş, olay tarihi verilmediği için bugünkü metin sınandı",
+    "mevzuat_uygulama_kaydi": "maddenin uygulanmasını sınırlayan ya da erteleyen kayıt var",
+    "mevzuat_yerel_kopya": "resmi site yanıt vermedi, daha önce alınmış metin kullanıldı",
+    "mevzuat_goruntuden_okundu": "belge görüntüden okundu, harf hatası olabilir",
+    "mevzuat_dogrulanmadi": "maddelere ayırma bu belge türünde canlı denenmedi",
+    "kismi_sonuc": "kaynak eksik yanıt verdi",
+    "resmi_kol_eksik": "resmi sitedeki yeni kararlar eksik alındı",
+    "resmi_kol_suruyor": "resmi sitedeki yeni kararlar henüz okunuyor"}
+_ENGEL_BASLIGI = {"alinti_yarim": "ALINTI YARIM, KESİN TEYİT YOK", "alinti_gerekce_disinda": "METİNDE VAR, AMA DAİRENİN GÖRÜŞÜ DEĞİL",
+                  "kunye_daire_verilmedi": "KARAR BULUNDU, DAİRESİ SINANMADI"}
+assert set(ENGEL_SOZU) == set(TEYIT_ENGELI)
 TR_SAATI = timezone(timedelta(hours=3))  # Turkiye saati (2016'dan beri yil boyu UTC+3)
 _DIPNOT_REF = re.compile(r"\[\d{1,4}\]")
 _UYGULAMA = re.compile(r"uygulan(?:maz|mayacak|maya|ır|acak|ma)|süreyle|ertelen", re.I)
@@ -39,6 +59,25 @@ def zaman(iso: str | None) -> str:
     if t.tzinfo is None:
         t = t.replace(tzinfo=timezone.utc)
     return t.astimezone(TR_SAATI).strftime("%d.%m.%Y %H:%M")
+
+
+def _engeller(kodlar) -> list[str]:
+    return [k for k in ENGEL_SOZU if k in kodlar]
+
+
+def kanit_basligi(sonuc: str, kodlar) -> str:
+    """Kanitin ilk satiri `kesin_teyit` ile ayni seyi soyler: engel varken "DOĞRULANDI" yazmaz."""
+    engel = _engeller(kodlar) if sonuc == "TEYIT_EDILDI" else []
+    return f"KANIT: {_ENGEL_BASLIGI.get(engel[0], 'METİNDE VAR, KESİN TEYİT YOK') if engel else SONUC_ADI[sonuc]}"
+
+
+def _engel_satiri(sonuc: str, kodlar) -> str:
+    engel = _engeller(kodlar) if sonuc in ("TEYIT_EDILDI", "KISMI") else []
+    return f"Kesin teyit verilmedi: {'; '.join(ENGEL_SOZU[k] for k in engel)}." if engel else ""
+
+
+def _yarim_satiri(devam: str) -> str:
+    return f"Dikkat: Alıntı cümlenin ortasında bitiyor. Cümlenin devamı: \"{devam}\" Cümlenin tamamını alıntılayın." if devam else ""
 
 
 def pasaj(metin: str, qr: QuoteResult) -> str:
@@ -196,6 +235,8 @@ def madde_sonucu(s: MaddeAlintisi, *, yururlukte: str, bugun: dict | None, tarih
             return "KISMI", f"Alıntı bugünkü metinde var; ancak madde {tarihte['tarih']} tarihinden sonra değişti, o tarihte de aynı olduğu gösterilemiyor."
         if iptal:
             return "KISMI", iptal
+        if hal == "BELIRSIZ" and "yürürlükten kal" in tarihte["aciklama"]:
+            return "KISMI", f"Alıntı kaldırılmış mevzuatın resmi metninde var. {tarihte['aciklama']}"
         if hal == "BELIRSIZ":
             return "KISMI", f"Alıntı bugünkü metinde var; maddenin {tarihte['tarih']} tarihinde de aynı olduğu resmi belgeden gösterilemiyor."
         if yururlukte != "evet":
@@ -251,9 +292,11 @@ def madde_kaniti(out: dict, *, sonuc: str, neden: str, s: MaddeAlintisi | None, 
     dikkat = [kirp(d, 600) for d in uygulama_kayitlari(dipnotlar)]
     eski = next((d for d in dipnotlar if s and s.eski and s.eski["dipnot"] and d.startswith(f"[{s.eski['dipnot']}]")), "")
     return _satirlar(
-        f"KANIT: {SONUC_ADI[sonuc]}",
+        kanit_basligi(sonuc, out.get("uyari_kodlari", ())),
+        _engel_satiri(sonuc, out.get("uyari_kodlari", ())),
         f"Dayanak: {ad}, {yer}",
         f"Alıntı: {ALINTI_SOZU[s.qr.durum]}" if s else "",
+        _yarim_satiri(out.get("cumlenin_devami", "")),
         f"Neden: {neden}",
         f"Resmi metinden: {p}" if s and (p := pasaj(s.metin, s.qr)) else "",
         f"Maddenin eski metninden: {s.onceki}" if s and s.onceki else "",
@@ -294,7 +337,8 @@ def karar_kaniti(out: dict, *, metin: str = "", qr: QuoteResult | None = None, b
     p = pasaj(metin, qr) if qr else ""
     celisti = out.get("kimlik_capraz_kontrol") == "celisti" or out.get("baslik_farkli")
     return _satirlar(
-        f"KANIT: {SONUC_ADI[out['sonuc']]}",
+        kanit_basligi(out["sonuc"], out.get("uyari_kodlari", ())),
+        _engel_satiri(out["sonuc"], out.get("uyari_kodlari", ())),
         f"Karar: {out['kunye']}" if out.get("kunye") else "",
         f"Aranan: {aranan}" if aranan else "",
         f"Künye: {kunye}" + (f" ({ayrinti})" if ayrinti else "") if kunye else "",
@@ -302,6 +346,7 @@ def karar_kaniti(out: dict, *, metin: str = "", qr: QuoteResult | None = None, b
          "Kararı mahkemesinden ya da UYAP'tan teyit edin.") if celisti else "",
         (f"Alıntı: {ALINTI_SOZU[qr.durum]}" + (f"; geçtiği bölüm: {ROL_ADI[rol]}" if rol in ROL_ADI and p else "")) if qr else ("Alıntı: sınanamadı (kararın metni elde edilemedi)" if alinti_verildi else "Alıntı: sınanmadı (alıntı verilmedi)"),
         f"Dikkat: Alıntı sözcüğün ya da sayının ortasından kesilmiş; resmi metinde \"{qr.kesik}\" yazıyor." if qr and qr.kesik else "",
+        _yarim_satiri(out.get("cumlenin_devami", "")),
         "Dikkat: Bu bölüm kararı veren dairenin kendi görüşü değildir." if "alinti_gerekce_disinda" in out.get("uyari_kodlari", ()) else "",
         "Dikkat: Kararda bölüm başlığı yok; alıntının mahkemenin görüşü mü, taraf iddiası mı olduğu ayırt edilemedi. Pasajı okuyun."
         if p and rol in ("govde", "diger") else "",

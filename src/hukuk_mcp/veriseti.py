@@ -24,10 +24,10 @@ import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from itertools import zip_longest
 from pathlib import Path
-from typing import Any, Iterator, Optional, Sequence
+from typing import Any, Iterator, Mapping, Optional, Sequence
 
 from . import madde_atif
 from .normalize import canonical_birim, fmt_tr, parse_date, parse_no, tr_lower
@@ -117,6 +117,10 @@ def _terim_deseni(t: str) -> re.Pattern:
 # gercek davalarda ilk sira 14'ten 10'a dusuyor. Anlam diziniyle yeniden olculdu (2026-12-26, 150 soru): ilk 1/5/10 8/42/62'den 11/45/66'ya.
 GUNCEL_PAY, GUNCEL_YARI_YIL = 0.2, 5.0
 ESKI_OLAY_YIL = 10  # bundan eski olayda donemin karari geri itilmez
+# Dizilis (kullanici, 2026-12-26: guncellik siniri 8 yil, sira her zaman en yeniden eskiye): model ilgili kararlari secer, son 8 yildan
+# olmayanlar arkaya alinir, secilenler onar onar en yeniden eskiye dizilir. Olcum (100 acik soru): ayni emsale dayanan guncel karar ilk
+# 10'da 22 yerine 24 soruda; 10 yerine 20 karar birden tarihe dizilirse 19'a, 40'ta 9'a duser.
+GUNCEL_YIL, DIZI = 8, 10
 
 
 def guncellik(alt_kume: str, karar_tarihi: Optional[str], bugun: date) -> float:
@@ -126,6 +130,27 @@ def guncellik(alt_kume: str, karar_tarihi: Optional[str], bugun: date) -> float:
     except ValueError:
         return 1.0
     return 1.0 + GUNCEL_PAY * 2 ** (-max(0.0, yas - 1) / GUNCEL_YARI_YIL) if alt_kume in ("yargitay", "danistay") else 1.0
+
+
+def guncellik_siniri(bugun: date) -> str:
+    """Bu gunden (ISO) once verilen karar guncel sayilmaz."""
+    return (bugun - timedelta(days=1) if (bugun.month, bugun.day) == (2, 29) else bugun).replace(year=bugun.year - GUNCEL_YIL).isoformat()
+
+
+def guncel_dizilis(kimlikler: Sequence[str], kunye: Mapping[str, Any], bugun: date, limit: int, *,
+                   eskiyi_it: bool = True) -> tuple[list[str], list[str]]:
+    """(ilgi sirasiyla secilenler, ayni kararlar gosterilecek sirayla). kimlikler yakinlik sirasindadir. Ictihadi birlestirme karari
+    baglayici oldugu icin yasina bakilmadan guncel sayilir; tarihsiz karar guncel sayilmaz ve sona dizilir."""
+    sinir = guncellik_siniri(bugun)
+
+    def tarih(k: str) -> str:
+        return (kunye[k]["karar_tarihi"] or "")[:10]
+
+    def guncel(k: str) -> bool:
+        ad = tr_lower(kunye[k]["mahkeme"] or "")
+        return tarih(k) >= sinir or "birleştirme" in ad or "büyük genel kurul" in ad
+    secilen = (sorted(kimlikler, key=lambda k: not guncel(k)) if eskiyi_it else list(kimlikler))[:max(0, limit)]
+    return secilen, [k for i in range(0, len(secilen), DIZI) for k in sorted(secilen[i:i + DIZI], key=tarih, reverse=True)]
 
 
 class VerisetiHatasi(RuntimeError):
@@ -558,11 +583,13 @@ class Veriseti:
                                     YEREL_SIRA_RRF if kapsam.get("kelime_agirligi") in ("daire_ici", "birlesik") else RRF_K, tercih=tercih)
         except ModelYok as e:
             siralama, sebep = "kelime", str(e)
-            sirali = [ayir(m) | {"kimlik": str(s["rowid"]), "benzer": []}
-                      for s, m in aday[:max(0, int(limit))]]
+            sirali = [{"kimlik": str(s["rowid"]), "benzer": []} for s, _ in aday]
+        ilgi, dizi = guncel_dizilis([x["kimlik"] for x in sirali], kunye, bugun, int(limit), eskiyi_it=not eski_olay)
+        satir = {x["kimlik"]: x for x in sirali}
         sonuclar = []
-        for x in sirali[:max(0, int(limit))]:
-            s = self._sonuc(kunye[x["kimlik"]]) | gosterim(x)
+        for kimlik in dizi:
+            x = satir[kimlik] if siralama == "anlam" else ayir(metinler[kimlik]) | satir[kimlik]
+            s = self._sonuc(kunye[kimlik]) | {"ilgi_sirasi": ilgi.index(kimlik) + 1} | gosterim(x)
             if x["benzer"]:
                 s["benzer_karar_sayisi"] = len(x["benzer"])
                 s["benzer_kararlar"] = [f"{b['esas_no']} E., {b['karar_no']} K."
@@ -570,16 +597,15 @@ class Veriseti:
             sonuclar.append(s)
         out = {"birim_kodu": birim_kodu, "alt_kume": list(alt_kumeler) if alt_kumeler else None, "yil": yil,
                "en_eski_yil": en_eski_yil} | kapsam | {
-            "aday": len(aday), "siralama": siralama, "guncel_tercihi": "" if siralama != "anlam" else
-            "eski_olay" if eski_olay else "uygulandi" if any(c > 1 for c in tercih.values()) else "",
+            "aday": len(aday), "siralama": siralama, "guncel_tercihi": "eski_olay" if eski_olay else "uygulandi",
             "sonuclar": sonuclar, "madde_oylari": oylar.result(),
-            "gosterilen": [x["kimlik"] for x in sirali[:max(0, int(limit))]],
+            "gosterilen": dizi,
             "madde_kararlari": lambda kimlik: (self._sonuc(kunye[kimlik]), metinler[kimlik])}
         out["sure_sn"] = round(time.perf_counter() - t0, 3)
         if sebep:
             out["siralama_sebebi"] = sebep
         else:
-            out["yakinlik"] = [x["puan"] for x in sirali[:max(0, int(limit))]]  # canli kolun kararlari bu listeye gore yerlestirilir
+            out["yakinlik"] = [satir[k]["puan"] for k in ilgi]  # canli kolun kararlari bu listeye gore yerlestirilir
             out["yeniden_siralama"] = arayici.yeniden_durumu()
         return out
 

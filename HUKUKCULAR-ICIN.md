@@ -51,7 +51,7 @@ Sohbete şunu yazın:
 Yaklaşık 11 milyon karar, arama modelleri ve temel kanunlar bilgisayarınıza iner ve hazırlanır (yaklaşık 10 GB indirme). Böylece programı yazanın kullandığı sistemin aynısı kurulur. Bundan sonra anahtar kelime aramadan, olayı anlatarak karar bulursunuz.
 
 - Gereken: en az 16 GB bellek, 33 GB boş disk. Yetmiyorsa program başlamadan söyler.
-- İkinci sıralama modeli (TÜBİTAK BİLGE) yalnız Intel grafik birimi olan bilgisayara iner. Olmayanda arama küçük modelle çalışır. Kuran, modelin [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
+- İkinci sıralama modeli (TÜBİTAK BİLGE) yalnız Intel grafik birimi olan bilgisayara iner ve arama sırasında 5 GB boş bellek ister. Biri yoksa arama küçük modelle çalışır. Kuran, modelin [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
 - Süre internetinize ve bilgisayarınıza bağlıdır; birkaç saat sürebilir. Güçlü bir bilgisayarda (16 çekirdek, 32 GB bellek) indirmeden sonraki hazırlık 25 dakika, kanun metinlerinin alınması yaklaşık 35 dakika sürer. Bu sırada çalışmaya devam edebilirsiniz.
 - Bilgisayar kapanır ya da internet kesilirse iş, uygulamayı sonraki açışınızda kaldığı yerden sürer.
 - Ne durumda olduğunu görmek için: "Karar arşivi ne durumda?"
@@ -124,4 +124,4 @@ Gösterirken sırayla şu üçünü yapın; beş dakika yeter:
 3. TBK 344 örneğini yapıştırın; maddenin 2018'deki haliyle bugünkü hali arasındaki farkı gösterir.
 
 ---
-hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/cancapar
+hukuk-mcp © 2026 Av.Bayram Can ÇAPAR (MIT LİSANSI), https://github.com/bcancapar-spec/cancapar

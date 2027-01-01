@@ -1,0 +1,455 @@
+{
+ "tarih": "2026-12-26",
+ "surum": "0.6.0",
+ "aciklama": "Aday havuzu olcumu: aranan karar, siralama modellerinden once kurulan aday listesine giriyor mu (Recall@N)? Ag yok.",
+ "ozet": {
+  "soru": 72,
+  "bulunan": {
+   "190": 40,
+   "260": 42,
+   "400": 46,
+   "600": 48,
+   "1000": 50
+  },
+  "siniflar": {
+   "aday": 40,
+   "ilk_1000_disinda": 19,
+   "sirada_geride": 9,
+   "daire_secilmedi": 4
+  }
+ },
+ "sorular": [
+  {
+   "kimlik": "olay-seti/gelistirme/site_yonetimi",
+   "sira": 48,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/eczane_kesinti",
+   "sira": 317,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/kaza_danismanlik",
+   "sira": null,
+   "daire_secildi": false,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/egitim_farki",
+   "sira": 319,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/kadro_ucret",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/cocuk_soyadi",
+   "sira": 74,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/nafaka_arastirma",
+   "sira": 96,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/tahkim_vekalet",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/sakatlik_raporlari",
+   "sira": 56,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/istifa_emeklilik",
+   "sira": 2,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/yetim_ek_gosterge",
+   "sira": 1,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/gelistirme/emniyet_emekli",
+   "sira": 554,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/tevzi_tapu",
+   "sira": 71,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/eski_calisan",
+   "sira": 3,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/celiskili_istinaf",
+   "sira": null,
+   "daire_secildi": false,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/muteahhit_ipotek",
+   "sira": 18,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/is_kazasi_olum",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/karsilikli_bosanma",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/tahkim_ucret2",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/eksik_alan_kira",
+   "sira": 1,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/isyeri_hirsizlik",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/hagb_teblig",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/masaj_kapatma",
+   "sira": 39,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/sinama/arac_trafikten_men",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s01",
+   "sira": 18,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s02",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s03",
+   "sira": 753,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s04",
+   "sira": 18,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s05",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s06",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s07",
+   "sira": 3,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s08",
+   "sira": 30,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s09",
+   "sira": 11,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s10",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s11",
+   "sira": 1,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti/teyit/s12",
+   "sira": 247,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d01",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d02",
+   "sira": null,
+   "daire_secildi": false,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d03",
+   "sira": 61,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d04",
+   "sira": 210,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d05",
+   "sira": 70,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d06",
+   "sira": 21,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d07",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d08",
+   "sira": 76,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d09",
+   "sira": 107,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d10",
+   "sira": 3,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d11",
+   "sira": 39,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-2/dairesiz/d12",
+   "sira": 372,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n01",
+   "sira": 21,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n02",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n03",
+   "sira": 1,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n04",
+   "sira": 889,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n05",
+   "sira": 21,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n06",
+   "sira": 22,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n07",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n08",
+   "sira": 390,
+   "daire_secildi": false,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n09",
+   "sira": 118,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n10",
+   "sira": 1,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n11",
+   "sira": 173,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/ayar/n12",
+   "sira": 44,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n13",
+   "sira": 76,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n14",
+   "sira": 1,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n15",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n16",
+   "sira": 43,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n17",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n18",
+   "sira": 7,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n19",
+   "sira": 443,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n20",
+   "sira": 2,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n21",
+   "sira": 76,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n22",
+   "sira": null,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n23",
+   "sira": 4,
+   "daire_secildi": true,
+   "vektor": true
+  },
+  {
+   "kimlik": "olay-seti-3/teyit/n24",
+   "sira": 65,
+   "daire_secildi": false,
+   "vektor": true
+  }
+ ]
+}

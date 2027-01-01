@@ -3,6 +3,7 @@
 Markdown ve sikistirilmis ham bayt decision_doc'ta kalir; arama dizini metnin ikinci kopyasini TUTMAZ
 (icerksiz FTS5, rowid = decision_doc.rowid). Sema 3; v2 dosyasi ilk acilista yerinde donusur.
 """
+import hashlib
 import sqlite3
 
 from hukuk_mcp.store import SCHEMA_VERSION, Store, fts_fold
@@ -46,7 +47,7 @@ def _v2_dosyasi(yol):
     CREATE VIRTUAL TABLE decision_fts USING fts5(doc_id UNINDEXED, markdown, tokenize='unicode61 remove_diacritics 0');
     """)
     for did, md in (("10", METIN_A), ("11", METIN_B)):
-        db.execute("INSERT INTO decision_doc VALUES(?,?,?,?,?,?,?,?)", (did, "text/html", md, b"", "s", "m", "t", "u"))
+        db.execute("INSERT INTO decision_doc VALUES(?,?,?,?,?,?,?,?)", (did, "text/html", md, b"", "s", hashlib.sha256(md.encode()).hexdigest(), "t", "u"))
         db.execute("INSERT INTO decision_fts VALUES(?,?)", (did, fts_fold(md)))
     db.execute("INSERT INTO meta VALUES('schema_version','2')")
     db.execute("PRAGMA user_version=2")

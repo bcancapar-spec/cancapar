@@ -21,7 +21,7 @@ $env:Path += ";" + [Environment]::GetEnvironmentVariable("Path", "User")
 $env:UV_PYTHON_INSTALL_DIR="$env:USERPROFILE\.hukuk-mcp\python"; uv venv --managed-python --python 3.13 "$env:USERPROFILE\.venvs\hukuk-mcp"
 ```
 ```powershell
-uv pip install --python "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" "hukuk-mcp[veriseti,gomme,grafik] @ https://github.com/bcancapar-spec/cancapar/archive/refs/tags/v0.6.0.zip"
+uv pip install --python "$env:USERPROFILE\.venvs\hukuk-mcp\Scripts\python.exe" "hukuk-mcp[veriseti,gomme,grafik] @ https://github.com/bcancapar-spec/cancapar/archive/refs/tags/v0.7.0.zip"
 ```
 
 **2. Tanıtma.** Yalnız içinde çalıştığınız uygulamanın komutunu çalıştırın.
@@ -110,7 +110,7 @@ Dokuz adımı vardır: arşiv indirilir (5,5 GB) ve her dosya özetiyle doğrula
 Arşivi başka bir klasörde tutmak için `HUKUK_VERISETI_DIR` ortam değişkenini hem bu komuta hem uygulamadaki sunucu tanımına verin. Tanıtma komutu değişkeni o pencerede tanımlı görürse kayda kendisi yazar. Dizinler ve veriler `HUKUK_MCP_HOME` klasöründedir (varsayılan `%USERPROFILE%\.hukuk-mcp`).
 
 ## 4. BİLGE
-İkinci sıralama modelidir; Intel grafik birimi ve arama sırasında 5 GB boş bellek ister. 3. bölümdeki kurulum, 8 bite çevrilmiş halini [`Cancapar/cancapar`](https://huggingface.co/Cancapar/cancapar) deposundan indirir. Kuran, [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
+İkinci sıralama modelidir. Intel grafik birimi olmayan ya da arama sırasında 5 GB boş bellek bulunmayan bilgisayarda bu adım atlanır, arama küçük modelle sürer; `kaynak_durumu` hangi modelin çalıştığını ve nedenini yazar. 3. bölümdeki kurulum, 8 bite çevrilmiş halini [`Cancapar/cancapar`](https://huggingface.co/Cancapar/cancapar) deposundan indirir. Kuran, [lisansını](https://bilge.gov.tr/license) kabul etmiş olur.
 
 Hazır dosya yerine modeli kendiniz çevirmek isterseniz önce [model sayfasında](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) koşulları kendi hesabınızla kabul edin, sonra giriş yapıp indirin (2,5 GB):
 ```powershell
@@ -124,7 +124,7 @@ Modeli 8 bite çevirmek için ayrı bir ortam kurulur:
 uv venv --python 3.14 "$env:USERPROFILE\.venvs\hukuk-model"
 ```
 ```powershell
-uv pip install --python "$env:USERPROFILE\.venvs\hukuk-model\Scripts\python.exe" torch transformers openvino nncf
+uv pip install --python "$env:USERPROFILE\.venvs\hukuk-model\Scripts\python.exe" torch==2.16.0 transformers==5.27.1 openvino==2026.5.1 nncf==3.5.0
 ```
 ```powershell
 & "$env:USERPROFILE\.venvs\hukuk-model\Scripts\python.exe" tools/bilge_cevir.py

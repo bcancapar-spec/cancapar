@@ -287,7 +287,7 @@ def main(argv: Optional[list[str]] = None, ev: Optional[Path] = None) -> int:
         print(f"SUNUCU AÇILMADI ({type(e).__name__}): {_komut()[0]}. Programı yeniden kurun, sonra bu komutu yineleyin.")
         return 1
     print(f"DENEME: sunucu {sure:.0f} saniyede açıldı, {n} araç hazır.")
-    print("Uygulamayı kapatıp açın ve yeni bir sohbet başlatın.\nhukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/cancapar")
+    print("Uygulamayı kapatıp açın ve yeni bir sohbet başlatın.\nhukuk-mcp © 2026 Av.Bayram Can ÇAPAR (MIT LİSANSI), https://github.com/bcancapar-spec/cancapar")
     return 0
 
 

@@ -4,7 +4,7 @@ Avukatın kendi bilgisayarında çalışan Türk hukuku araştırma sunucusu (MC
 
 **Hazırlayan: Av. Bayram Can Çapar.** © 2026, MIT lisansı.
 
-Sürüm 0.6.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
+Sürüm 0.7.0. Windows 11'de geliştirildi ve denendi. Projenin amacı, kararları, ölçümleri ve yanlış çıkanları: [`SUREC.md`](SUREC.md).
 
 ## Aynı sistemi kurun
 Windows 11 ve şu uygulamalardan biri gerekir: Claude, ChatGPT masaüstü, Google Antigravity ya da Gemini CLI.
@@ -45,7 +45,7 @@ Adım adım anlatım ve örnek sorular: [`HUKUKCULAR-ICIN.md`](HUKUKCULAR-ICIN.m
 ## Nasıl çalışır
 1. Aday kararlar iki yoldan aranır: hukuki terimlerle kelime dizininde, olay anlatımıyla 5,8 milyon gerekçeli kararın anlam dizininde. İki liste tek sırada birleşir, ilk 190 karar aday olur.
 2. Adaylar, Türk hukuku için eğitilmiş küçük bir modelle anlatıma yakınlığa göre sıralanır.
-3. Öne çıkan 40 kararı daha büyük Türkçe model (BİLGE) de okur; iki modelin puanı birlikte sayılır. Bu adım Intel grafik birimi ve 5 GB boş bellek ister; yoksa atlanır.
+3. Öne çıkan 40 kararı daha büyük Türkçe model (BİLGE) de okur; iki modelin puanı birlikte sayılır. Bu adım Intel grafik birimi ve 5 GB boş bellek ister; yoksa atlanır, arama küçük modelle sürer.
 4. Bulunan kararların andığı maddeler sayılır, resmi madde metinleriyle birlikte sıralanır ve en çok 8 madde önerilir. Metni yerelde olmayan kanun aynı aramada resmi siteden alınır (en çok iki kanun).
 5. Sohbetteki model kararları okur, ilgisizleri eler; dilekçeye girecek olanlar resmi metinle teyit edilir.
 
@@ -131,7 +131,7 @@ Mevzuat alıntı sınaması 212 kanun metninde ölçüldü (`tools/teyit_olc.py`
 Bu çalışma Av. Bayram Can Çapar'ın eseridir; kod onun yönetiminde yapay zeka aracıyla yazıldı (ayrıntı [`SUREC.md`](SUREC.md)). Sunucunun başarılı her cevabı `yapimci` alanında şu satırı taşır ve sohbetteki modelden bunu cevabın sonunda bir kez göstermesi istenir:
 
 ```
-hukuk-mcp © 2026 Bayram Can Çapar (MIT), https://github.com/bcancapar-spec/cancapar
+hukuk-mcp © 2026 Av.Bayram Can ÇAPAR (MIT LİSANSI), https://github.com/bcancapar-spec/cancapar
 ```
 
 Satır dilekçe metnine yazılmaz. Atıf bilgisi [`CITATION.cff`](CITATION.cff), yapay zeka araçlarına not [`AGENTS.md`](AGENTS.md) dosyasındadır.

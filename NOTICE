@@ -47,3 +47,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+------------------------------------------------------------------------------
+Kurulumda inen model ve veriler (bu depoda dagitilmaz; tam surum ve ozetler: src/hukuk_mcp/tedarik.json)
+------------------------------------------------------------------------------
+
+  - Cancapar/cancapar (Hugging Face, ana klasor): BILGEM-AI/Bilge-embedding-1B modelinin OpenVINO int8 bicimine cevrilmis hali.
+    Lisans: TUBITAK Bilge Community License (bilge-community-1.0), https://bilge.gov.tr/license
+    Built with Bilge. TUBITAK bu projeyi hazirlamamis, denetlememis ve onaylamamistir.
+  - Cancapar/cancapar (Hugging Face, e5-hukuk): intfloat/multilingual-e5-small modelinin acik karar arsiviyle egitilmis hali.
+    Lisans: MIT. Kaynak model sayfasi lisansi MIT olarak bildirir; kaynak depoda ayri lisans dosyasi yoktur (2026-12-26).
+  - Cancapar/cancapar (Hugging Face veri seti): karar vektorleri; karar metni icermez.
+    Lisans: CC-BY-4.0, Bayram Can Çapar.
+  - mrfg/turkish-court-decisions (Hugging Face veri seti): karar metinleri; kullanicinin bilgisayarina kaynagindan iner. Lisans: CC0-1.0.

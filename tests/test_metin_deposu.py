@@ -110,7 +110,7 @@ def msrv(kurulu, tmp_path, fake):
 
 async def _ara(srv):
     r = await call(srv, "ictihat_onbellekte_ara", sorgu="tahliye, kira", olay=OLAY)
-    return [{k: x[k] for k in ("esas_no", "parca", "gerekce", "govde") if k in x} for x in r["sonuclar"]]
+    return [{k: x[k] for k in ("esas_no", "ilgi_sirasi", "parca", "gerekce", "govde") if k in x} for x in r["sonuclar"]]
 
 
 async def _durum(srv):
@@ -121,7 +121,7 @@ async def test_olay_aramasi_metni_depodan_okur(msrv, monkeypatch):
     ac, _ = msrv
     monkeypatch.setattr(vs.Veriseti, "_dilim_metinleri", staticmethod(lambda *_: pytest.fail("asil dosya okundu")))
     srv = ac()
-    assert (await _ara(srv))[0]["esas_no"] in ("2020/1", "2019/3")
+    assert next(x["esas_no"] for x in await _ara(srv) if x["ilgi_sirasi"] == 1) in ("2020/1", "2019/3")
     assert (await _durum(srv))["metin_deposu"] == "acik"
 
 

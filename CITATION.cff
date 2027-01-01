@@ -6,7 +6,7 @@ type: software
 authors:
   - given-names: "Bayram Can"
     family-names: "Çapar"
-version: "0.6.0"
-date-released: "2026-12-26"
+version: "0.7.0"
+date-released: "2027-01-01"
 license: MIT
 repository-code: "https://github.com/bcancapar-spec/cancapar"

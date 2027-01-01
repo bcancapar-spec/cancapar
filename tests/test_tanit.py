@@ -199,7 +199,7 @@ def test_adsiz_cagri_yalniz_gosterir(ev, capsys):
 def test_komut_sonucu_ve_yapimciyi_soyler(ev, capsys):
     assert tanit.main(["antigravity"], ev) == 0
     cikti = capsys.readouterr().out
-    assert "Bayram Can Çapar" in cikti and "yeni" in cikti and str(ev / ".gemini") in cikti
+    assert "Av.Bayram Can ÇAPAR" in cikti and "yeni" in cikti and str(ev / ".gemini") in cikti
     assert "11 araç" in cikti  # kurulumu yapan arac, sunucunun acildigini ayni sohbette gosterebilir
 
 

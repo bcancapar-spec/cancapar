@@ -490,7 +490,7 @@ def test_buyuk_model_lisansiyla_birlikte_yerine_konur(ayar, modeller, monkeypatc
     a.yap(lambda m: None)
     assert a.hazir()
     dizin = gomme.bilge_dizini_bul()
-    assert {p.name for p in dizin.iterdir()} == set(icerik) and [p.name for p in modeller.iterdir()] == [dizin.name]
+    assert {p.name for p in dizin.iterdir()} == set(icerik) | {"lisans_kaydi.json"} and [p.name for p in modeller.iterdir()] == [dizin.name]
 
 
 def test_buyuk_modelin_lisansi_kurmadan_once_soylenir():

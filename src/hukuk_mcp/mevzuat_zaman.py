@@ -457,6 +457,20 @@ def _sonradan_eklendi(m: mm.Madde) -> str:
     return ""
 
 
+def kalkmis_hal(hal: dict, no: str, kalkis: dict | None, t: date) -> dict:
+    """Butunuyle kalkmis mevzuatta `tarihte` sonucu. Belgenin tablosu kanunun kendi kalkisini gostermez: "sonraki degisiklik yok"
+    demek o gun yururlukte oldugu anlamina gelmez. Hukum "yoktu" da denmez: gecis hukmu eski kanunu bir sure daha uygulatabilir."""
+    gun = date.fromisoformat(kalkis["tarih"]) if kalkis and kalkis.get("tarih") else None
+    if hal["durum"] == "YURURLUKTE_DEGIL" or (gun and t < gun):
+        return hal
+    if gun is None:
+        return hal | {"durum": "BELIRSIZ", "aciklama": "Mevzuat yürürlükten kaldırılmış; kalkış günü yerel belgelerden okunamadı, "
+                                                       "o tarihte yürürlükte olduğu söylenemez."}
+    yeni = f" Yerine {kalkis['yeni']} sayılı düzenleme geldi." if kalkis.get("yeni") else ""
+    return hal | {"durum": "BELIRSIZ", "aciklama": f"{no} sayılı mevzuat {tr(gun)} tarihinde yürürlükten kalktı.{yeni} Bu tarihteki olaya "
+                                                   "ancak bir geçiş hükmü varsa uygulanır."}
+
+
 def tarihte(m: mm.Madde, b: Belge, t: date) -> dict:
     """durum: AYNI (bugunku metin o tarihte de gecerli) | DEGISMIS | YURURLUKTE_DEGIL | BELIRSIZ."""
     etiket = m.etiket.anahtar()

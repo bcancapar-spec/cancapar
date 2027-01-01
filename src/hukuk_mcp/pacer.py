@@ -15,11 +15,15 @@ import time
 from pathlib import Path
 from typing import Awaitable, Callable, Optional
 
+from .kayit_dosyasi import ac_ya_da_yenile
 from .ratelimit import RateLimited
 
 _DDL = """CREATE TABLE IF NOT EXISTS rate_state(
   host TEXT PRIMARY KEY, next_at REAL NOT NULL DEFAULT 0, frozen_until REAL NOT NULL DEFAULT 0,
   frozen_reason TEXT NOT NULL DEFAULT '', last_429 REAL)"""
+
+YENI_DOSYA_DURUSU_SN = 300.0  # sitenin istedigi en uzun durus (guard.py: 403/captcha 300 sn, 429 120 sn)
+HEPSI = "*"  # dosyayi kullanan butun kaynaklari durduran satir
 
 
 class SharedPacer:
@@ -39,23 +43,38 @@ class SharedPacer:
         self._clock = clock
         self._sleep = sleep
         self._mu = threading.Lock()
-        self._db = sqlite3.connect(str(p), timeout=15, isolation_level=None, check_same_thread=False)
+        self._db, yenilendi = ac_ya_da_yenile(p, lambda: self._ac(p))
+        if yenilendi:  # kaybolan kayitta bir "dur" suresi olabilir: dosyayi kullanan butun kaynaklar en uzun durus kadar bekler
+            self._write(0.0, self._clock() + YENI_DOSYA_DURUSU_SN, "hiz-kaydi-yenilendi", None, host=HEPSI)
+
+    @staticmethod
+    def _ac(p: Path) -> sqlite3.Connection:
+        db = sqlite3.connect(str(p), timeout=15, isolation_level=None, check_same_thread=False)
         try:
-            self._db.execute("PRAGMA journal_mode=WAL")
-        except sqlite3.DatabaseError:
-            pass
-        self._db.execute(_DDL)
+            try:
+                db.execute("PRAGMA journal_mode=WAL")
+            except sqlite3.DatabaseError:
+                pass
+            db.execute(_DDL)
+        except BaseException:
+            db.close()
+            raise
+        return db
 
     def _row(self) -> tuple[float, float, str, Optional[float]]:
-        r = self._db.execute("SELECT next_at, frozen_until, frozen_reason, last_429 FROM rate_state WHERE host=?", (self.host,)).fetchone()
-        return (r[0], r[1], r[2], r[3]) if r else (0.0, 0.0, "", None)
+        r = {h[0]: h[1:] for h in self._db.execute(
+            "SELECT host, next_at, frozen_until, frozen_reason, last_429 FROM rate_state WHERE host IN (?,?)", (self.host, HEPSI))}
+        next_at, frozen_until, reason, last_429 = r.get(self.host, (0.0, 0.0, "", None))
+        if HEPSI in r and r[HEPSI][1] > frozen_until:
+            frozen_until, reason = r[HEPSI][1:3]
+        return next_at, frozen_until, reason, last_429
 
-    def _write(self, next_at: float, frozen_until: float, reason: str, last_429: Optional[float]) -> None:
+    def _write(self, next_at: float, frozen_until: float, reason: str, last_429: Optional[float], host: str = "") -> None:
         self._db.execute(
             "INSERT INTO rate_state(host,next_at,frozen_until,frozen_reason,last_429) VALUES(?,?,?,?,?) "
             "ON CONFLICT(host) DO UPDATE SET next_at=excluded.next_at, frozen_until=excluded.frozen_until, "
             "frozen_reason=excluded.frozen_reason, last_429=excluded.last_429",
-            (self.host, next_at, frozen_until, reason, last_429),
+            (host or self.host, next_at, frozen_until, reason, last_429),
         )
 
     def _reserve(self, max_wait: Optional[float]) -> float:

@@ -70,7 +70,7 @@ async def test_snippet_butcesi_404_atlanir_digerine_gecilir(server, fake):
     await call(server, "ictihat_getir", belge_id="100002")
     r = await call(server, "ictihat_ara", phrase="temyiz", snippet_butcesi=1)
     by = {x["id"]: x for x in r["sonuclar"]}
-    assert "parca" not in by["100003"] and r["uyari_kodlari"] == [] and "kismi_sonuc" not in r["uyari_kodlari"]
+    assert "parca" not in by["100003"] and r["uyari_kodlari"] == ["eski_karar"] and "kismi_sonuc" not in r["uyari_kodlari"]
 
 
 async def test_snippet_butcesi_429da_durur_kismi_sonuc(server, fake):

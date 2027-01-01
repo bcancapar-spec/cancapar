@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import shutil
 import subprocess
@@ -39,7 +40,10 @@ Hem sızıntının giderilmesini hem zararını istiyoruz. Hangi maddelere dayan
 (yaklaşık 10 GB indirme, 33 GB boş disk, en az 16 GB bellek).
 
 **Sınırlar.** Hukuki görüş vermez; bulunan karar ve madde avukatın denetiminden geçmelidir. Sohbete yazılanlar kullandığınız yapay zeka \
-hizmetine gider: müvekkil adı ve kimlik bilgisi yazmayın."""
+hizmetine gider: müvekkil adı ve kimlik bilgisi yazmayın.
+
+**Lisans.** Program MIT lisanslıdır. Karar arşivi kurulursa Intel grafik birimi olan bilgisayara TÜBİTAK BİLGE modeli de iner. \
+Built with Bilge: https://bilge.gov.tr/license"""
 ARACLAR = {
     "ictihat_ara": "Resmi sitede karar arar.",
     "ictihat_ara_coklu": "Aynı konuyu birkaç ifadeyle birlikte arar.",
@@ -121,6 +125,13 @@ def paketle(klasor: Path, dosya: Path) -> None:
             z.writestr(bilgi, p.read_bytes())
 
 
+def ozet_yaz(dosya: Path) -> Path:
+    """Indirenin denetleyecegi ozet; surum sayfasina uzantiyla birlikte yuklenir."""
+    yol = dosya.with_name("SHA256SUMS")
+    yol.write_text(f"{hashlib.sha256(dosya.read_bytes()).hexdigest()}  {dosya.name}\n", encoding="utf-8", newline="\n")
+    return yol
+
+
 async def sunucu_araclari() -> set[str]:
     from fastmcp import Client
     from hukuk_mcp.config import Settings
@@ -148,9 +159,10 @@ def main(argv: list[str] | None = None) -> int:
         klasor_kur(klasor)
         dosya = a.cikti / DOSYA
         paketle(klasor, dosya)
+        ozet = ozet_yaz(dosya)
         if a.acik:
             shutil.copytree(klasor, a.cikti / "acik")
-    print(f"HAZIR: {dosya} ({dosya.stat().st_size / 1024:.0f} KB)")
+    print(f"HAZIR: {dosya} ({dosya.stat().st_size / 1024:.0f} KB)\n{ozet.read_text(encoding='utf-8').strip()}")
     return 0
 
 

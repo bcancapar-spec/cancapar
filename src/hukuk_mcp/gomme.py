@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import sqlite3
 import threading
@@ -20,7 +21,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional, Protocol, Sequence
 
+from . import tedarik
 from .parca import PARCA_SURUMU, parcala
+
+log = logging.getLogger("hukuk_mcp")
 
 GOMME_SURUMU = 1
 MODELLER = Path.home() / ".hukuk-mcp" / "modeller"
@@ -67,6 +71,7 @@ BILGE_1B = ModelBilgisi(
     sorgu_oneki="Yönerge: Bir soru verildiğinde, soruyu yanıtlayan pasajları getirin\nSorgu: ", belge_oneki="",
     dolgu=(2, "<|pad|>"))
 BILGE_DOSYASI, DONUSUM = "int8.xml", "donusum.json"
+DONUSUM_DOSYALARI = ("int8.xml", "int8.bin", "tokenizer.json")  # ucunun de ozeti yazili olmali
 
 
 class GommeHatasi(RuntimeError):
@@ -114,17 +119,25 @@ def model_tani(dizin: Path | str) -> ModelBilgisi:
     raise GommeHatasi("model dosyalari taninmadi (hash tutmuyor). Dosya kullanilmadi.")
 
 
-def donusum_dogrula(dizin: Path | str, bilgi: ModelBilgisi) -> None:
-    """Bu bilgisayarda cevrilen model: kaynak surum ve cikti ozetleri cevirme sirasinda donusum.json'a yazilir."""
+def donusum_dogrula(dizin: Path | str, bilgi: ModelBilgisi) -> str:
+    """donusum.json'daki kaynak surum ve ozetler dosyalari tutuyor mu. Kayit dosyalarla ayni klasorde durdugundan tek basina kaynagi
+    ispatlamaz; donus degeri bunu soyler: "yayimlanan" (agirliklar tedarik.json'daki ozetle ayni) ya da "yerel_cevirme"."""
     p = Path(dizin) / DONUSUM
     if not p.is_file():
         raise GommeHatasi(f"{DONUSUM} yok: model tools/bilge_cevir.py ile cevrilmemis.")
     k = json.loads(p.read_text(encoding="utf-8"))
     if k.get("surum") != bilgi.surum:
         raise GommeHatasi("cevrilen modelin kaynak surumu tutmuyor. Dosya kullanilmadi.")
-    for ad, beklenen in k["dosyalar"].items():
+    ozet = k.get("dosyalar") or {}
+    if eksik := [ad for ad in DONUSUM_DOSYALARI if ad not in ozet]:
+        raise GommeHatasi(f"{DONUSUM} eksik, ozeti yazilmamis dosya: {', '.join(eksik)}. Model kullanilmadi.")
+    for ad, beklenen in ozet.items():
         if not (Path(dizin) / ad).is_file() or _sha256(Path(dizin) / ad) != beklenen:
             raise GommeHatasi(f"model dosyasi eksik ya da hash'i tutmuyor: {ad}. Dosya kullanilmadi.")
+    yayin = {f["path"]: f["sha256"] for f in tedarik.KAYNAKLAR["bilge"]["dosyalar"]}
+    kaynak = "yayimlanan" if all(ozet[ad] == yayin.get(ad) for ad in ("int8.xml", "int8.bin")) else "yerel_cevirme"
+    log.info("BILGE dogrulandi: kaynak surum %s, int8.bin %s, %s", bilgi.surum[:7], ozet["int8.bin"][:12], kaynak)
+    return kaynak
 
 
 def is_parcacigi() -> int:

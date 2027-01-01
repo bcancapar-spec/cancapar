@@ -46,6 +46,8 @@ UYARI_KODLARI: tuple[str, ...] = (
     "veriseti_yalniz_numara",     # veri setinde metin sorgusu icin daire/yil dilimi gerekir; verilmedi, sorgu yerelde kaldi
     "mevzuat_katalog_eksik",      # yerel mevzuat katalogu kurulmadi ya da yarim; "sonuc yok" kesin degil
     "mevzuat_tarihsel_surum_yok", # tarih istendi ama kaynak yalniz guncel metni verir; o tarihteki metin iddia edilmez
+    "mevzuat_tarih_verilmedi",    # madde degismis, olay tarihi verilmedi: sinanan metin bugunkudur, olay gunundeki degil
+    "mevzuat_mulga",              # mevzuat butunuyle yururlukten kalkmis; ancak kendi donemindeki olaya ya da gecis hukmuyle uygulanir
     "mevzuat_dogrulanmadi",       # madde ayristirici gercek belgelerde henuz canli dogrulanmadi
     "mevzuat_uygulama_kaydi",     # maddenin dipnotu uygulanmasini sinirliyor (erteleme, sureyle uygulanmama); dipnotlar alanini okuyun
     "mevzuat_yerel_kopya",        # resmi site o an yanit vermedi; daha once alinmis resmi metin verildi, guncelligi denetlenmedi
@@ -56,8 +58,31 @@ UYARI_KODLARI: tuple[str, ...] = (
     "madde_onerisi_yok",          # olay aramasinda uygulanacak madde onerisi uretilemedi; kararlar etkilenmez
     "resmi_kol_eksik",            # olay aramasinda resmi siteden yeni kararlar alinamadi ya da yarim kaldi
     "resmi_kol_suruyor",          # resmi siteden yeni kararlarin kalani arka planda okunuyor; ayni arama tekrarlaninca gelir
+    "alinti_yarim",               # alinti cumle bitmeden kesilmis, cumlenin devami anlami cevirebilir ("... kabul" + "edilemez")
+    "kunye_daire_verilmedi",      # karar yalniz numarasiyla bulundu; ayni numarayi tasiyan baska daire karari olabilir
+    "mevzuat_gecici_madde",       # gecici madde yalniz kendi yazdigi donem ve olaylara uygulanir; donem metinden okunur
+    "eski_karar",                 # sonuclarda son 8 yildan eski karar var; bilgi verir, teyidi engellemez
     "alinti_gerekce_disinda",     # alinti karari veren dairenin gerekce/sonuc bolumu disinda (taraf, alt mahkeme, karsi oy)
 )
+
+
+# Teyitle karistirilabilecek cevaplar `kesin_teyit` tasir: ust katman "teyitli" sozunu yalniz bu alan True ise kullanir.
+TEYIT_ARACLARI: tuple[str, ...] = ("ictihat_dogrula", "ictihat_onbellekte_ara", "mevzuat_getir", "mevzuat_durum", "teyit_defteri")
+# Bu kodlardan biri varken sonuc TEYIT_EDILDI olsa bile kesin dil kullanilmaz.
+TEYIT_ENGELI = frozenset({
+    "kismi_sonuc", "alinti_gerekce_disinda", "alinti_yarim", "kunye_daire_verilmedi", "mevzuat_gecici_madde", "mevzuat_tarihsel_surum_yok", "mevzuat_tarih_verilmedi", "mevzuat_mulga",
+    "mevzuat_dogrulanmadi", "mevzuat_uygulama_kaydi", "mevzuat_yerel_kopya", "mevzuat_goruntuden_okundu", "resmi_kol_eksik",
+    "resmi_kol_suruyor"})
+
+
+def teyit_alani(arac: str, cevap: dict) -> dict:
+    """{"kesin_teyit": bool, "teyit_engelleri": [...]}; teyitle karismayacak aracta bos."""
+    if arac not in TEYIT_ARACLARI:
+        return {}
+    sonuc = cevap.get("sonuc")
+    engel = [] if sonuc == "TEYIT_EDILDI" else [f"sonuc_{sonuc.lower()}" if sonuc else "atif_sinanmadi"]
+    engel += [k for k in cevap.get("uyari_kodlari", ()) if k in TEYIT_ENGELI]
+    return {"kesin_teyit": False, "teyit_engelleri": engel} if engel else {"kesin_teyit": True}
 
 
 def _ek(kod: str, kaynak: Any = None) -> str:

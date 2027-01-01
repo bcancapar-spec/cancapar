@@ -1,5 +1,5 @@
 {
-  "surum": 4,
+  "surum": 5,
   "basarili_cevap_ortak_alanlari": [
     "yapimci"
   ],
@@ -388,6 +388,8 @@
     "veriseti_yalniz_numara",
     "mevzuat_katalog_eksik",
     "mevzuat_tarihsel_surum_yok",
+    "mevzuat_tarih_verilmedi",
+    "mevzuat_mulga",
     "mevzuat_dogrulanmadi",
     "mevzuat_uygulama_kaydi",
     "mevzuat_yerel_kopya",
@@ -398,6 +400,10 @@
     "madde_onerisi_yok",
     "resmi_kol_eksik",
     "resmi_kol_suruyor",
+    "alinti_yarim",
+    "kunye_daire_verilmedi",
+    "mevzuat_gecici_madde",
+    "eski_karar",
     "alinti_gerekce_disinda"
   ],
   "zarf_degismezleri": [
@@ -410,13 +416,63 @@
   "kanit_alanlari": {
     "ictihat_dogrula": [
       "sonuc",
-      "kanit"
+      "kanit",
+      "defter_no",
+      "kesin_teyit"
     ],
     "mevzuat_getir (alinti verildiginde)": [
       "sonuc",
       "alinti_durumu",
       "kanit",
-      "defter_no"
+      "defter_no",
+      "kesin_teyit"
+    ]
+  },
+  "teyit_dili": {
+    "kural": "Ust katman 'teyitli', 'dogrulandi' sozunu yalniz kesin_teyit true ise kullanir; false ise teyit_engelleri nedeni soyler.",
+    "sonuc_degerleri": [
+      "TEYIT_EDILDI",
+      "KISMI",
+      "BELIRSIZ",
+      "HATALI"
+    ],
+    "araclar": [
+      "ictihat_dogrula",
+      "ictihat_onbellekte_ara",
+      "mevzuat_getir",
+      "mevzuat_durum",
+      "teyit_defteri"
+    ],
+    "engelleyen_kodlar": [
+      "kismi_sonuc",
+      "mevzuat_tarihsel_surum_yok",
+      "mevzuat_tarih_verilmedi",
+      "mevzuat_mulga",
+      "mevzuat_dogrulanmadi",
+      "mevzuat_uygulama_kaydi",
+      "mevzuat_yerel_kopya",
+      "mevzuat_goruntuden_okundu",
+      "resmi_kol_eksik",
+      "resmi_kol_suruyor",
+      "alinti_yarim",
+      "kunye_daire_verilmedi",
+      "mevzuat_gecici_madde",
+      "alinti_gerekce_disinda"
+    ]
+  },
+  "ust_alanlar": {
+    "ictihat_onbellekte_ara (olay ile)": [
+      "arsiv_kesiti"
+    ],
+    "ictihat_dogrula (bulunamadi)": [
+      "arsiv_kesiti"
+    ],
+    "mevzuat_getir (kalkmis mevzuat, tarih ile)": [
+      "tarihteki_hal",
+      "kalkis"
+    ],
+    "teyit_defteri (her kayit)": [
+      "teyit"
     ]
   }
 }

@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Iterable, Optional
 
 from .errors import SchemaTooNew
+from .kayit_dosyasi import ac_ya_da_yenile, kenardakiler
 from .normalize import ascii_katla, fold_with_map, parse_date
 
 SCHEMA_VERSION = 3  # 2: mevzuat tablolari (S12); 3: icerksiz FTS5 (S11). Eski dosya ilk acilista yerinde yukselir
@@ -105,6 +106,7 @@ class Store:
     # S11 (kullanici karari 2026-12-19): uclu saklama, FTS5 dis icerikli. Dizin metnin ikinci kopyasini tutmaz;
     # FTS rowid'i decision_fts_kimlik.no'dur (acik INTEGER PRIMARY KEY: VACUUM'da degismez; decision_doc.rowid degisebilir).
     ICERIKSIZ_DENE = True
+    kenara_konan: list[str] = []  # bozuk bulunup adi degistirilen eski kayit dosyalari
 
     def __init__(self, path: Path | str) -> None:
         self.path = str(path)
@@ -113,6 +115,23 @@ class Store:
         self._lock = threading.RLock()
         self._db = sqlite3.connect(self.path, check_same_thread=False)
         self._db.row_factory = sqlite3.Row
+        try:
+            self._ac()
+        except BaseException:
+            self._db.close()  # acik kalan baglanti Windows'ta bozuk dosyanin kenara konmasini engeller
+            raise
+
+    @classmethod
+    def ac(cls, path: Path | str) -> "Store":
+        """Sunucunun acilisi: dosya bozuksa kenara konur ve bos dosyayla devam edilir; kaynak_durumu bunu soyler."""
+        yol = Path(path)
+        s, ad = ac_ya_da_yenile(yol, lambda: cls(yol))
+        if ad:
+            s.ledger_add(action="kayit_dosyasi_yenilendi", kind="sunucu", ref=ad)
+        s.kenara_konan = kenardakiler(yol)
+        return s
+
+    def _ac(self) -> None:
         with self._lock:
             self._check_schema()  # once: daha yeni semali dosyaya tek bayt yazilmadan reddet
             self._db.execute("PRAGMA busy_timeout=5000")
@@ -204,12 +223,14 @@ class Store:
 
     @staticmethod
     def _fts_query(q: str) -> str:
-        """Kullanici sorgusunu guvenli FTS5 ifadesine cevirir: "tirnakli ifade" korunur, kalanlar AND."""
+        """Kullanici sorgusunu guvenli FTS5 ifadesine cevirir: "tirnakli ifade" korunur, kalanlar AND. Son sozcuk ek almis olabilir
+        ("tahliye taahhüdü" -> taahhüdüne): dort harften uzun sozcukte onek aranir; sayida ve kisa sozcukte aranmaz."""
         parts: list[str] = []
         for m in re.finditer(r'"([^"]+)"|(\S+)', q):
             tok = fts_fold((m.group(1) or m.group(2)).replace('"', " ")).strip()
             if tok:
-                parts.append('"' + tok + '"')
+                son = re.search(r"[^\W\d_]*$", tok)[0]
+                parts.append('"' + tok + '"' + (" *" if len(son) >= 4 else ""))
         return " AND ".join(parts)
 
     # ------------------------------------------------------------------ meta
@@ -256,9 +277,17 @@ class Store:
     def get_doc(self, doc_id: str) -> Optional[StoredDoc]:
         with self._lock:
             r = self._db.execute("SELECT * FROM decision_doc WHERE doc_id=?", (doc_id,)).fetchone()
-        if not r:
+        if not r or not self._saglam("ictihat", doc_id, r["markdown"].encode("utf-8"), r["md_sha256"]):
             return None
         return StoredDoc(r["doc_id"], r["mime"], r["markdown"], r["raw_sha256"], r["md_sha256"], r["fetched_at"], r["source_url"])
+
+    def _saglam(self, tur: str, ref: str, icerik: bytes, beklenen: str) -> bool:
+        """Saklanan metin kendi ozetini tutuyor mu. Tutmuyorsa kullanilmaz (yok sayilir, resmi site yeniden okunur) ve deftere yazilir:
+        kanitta yazan SHA-256, sinanan metnin ozeti olmak zorundadir."""
+        if (bulunan := sha256_hex(icerik)) == beklenen:
+            return True
+        self.ledger_add(action="ozet_uyusmazligi", kind=tur, ref=ref, sha256=beklenen, detail={"bulunan": bulunan})
+        return False
 
     def put_doc(self, doc_id: str, mime: str, raw: bytes, markdown: str, source_url: str) -> StoredDoc:
         raw_sha = sha256_hex(raw)
@@ -483,8 +512,8 @@ class Store:
             no = self._db.execute("SELECT COALESCE(MAX(gozlem_no), 0) + 1 FROM mevzuat_doc").fetchone()[0]
             var = self._db.execute("SELECT ilk_gozlem FROM mevzuat_doc WHERE mevzuat_id=? AND raw_sha256=?", (mevzuat_id, h)).fetchone()
             if var:
-                self._db.execute("UPDATE mevzuat_doc SET son_gozlem=?, gozlem_no=? WHERE mevzuat_id=? AND raw_sha256=?",
-                                 (simdi, no, mevzuat_id, h))
+                self._db.execute("UPDATE mevzuat_doc SET son_gozlem=?, gozlem_no=?, raw_z=? WHERE mevzuat_id=? AND raw_sha256=?",
+                                 (simdi, no, zlib.compress(raw, 6), mevzuat_id, h))
                 ilk = var["ilk_gozlem"]
             else:
                 self._db.execute("INSERT INTO mevzuat_doc(mevzuat_id, raw_z, raw_sha256, kodlama, ilk_gozlem, son_gozlem, gozlem_no) "
@@ -498,7 +527,13 @@ class Store:
             r = self._db.execute("SELECT * FROM mevzuat_doc WHERE mevzuat_id=? ORDER BY gozlem_no DESC LIMIT 1", (mevzuat_id,)).fetchone()
         if not r:
             return None
-        return {"mevzuat_id": mevzuat_id, "raw": zlib.decompress(r["raw_z"]), "raw_sha256": r["raw_sha256"], "kodlama": r["kodlama"],
+        try:
+            raw = zlib.decompress(r["raw_z"])
+        except zlib.error:
+            raw = b""
+        if not self._saglam("mevzuat", f"mevzuat:{mevzuat_id}", raw, r["raw_sha256"]):
+            return None
+        return {"mevzuat_id": mevzuat_id, "raw": raw, "raw_sha256": r["raw_sha256"], "kodlama": r["kodlama"],
                 "ilk_gozlem": r["ilk_gozlem"], "son_gozlem": r["son_gozlem"]}
 
     def mevzuat_doc_ozetleri(self) -> list[tuple[str, str]]:

@@ -1,0 +1,125 @@
+{
+ "surum": 1,
+ "aciklama": "Disaridan inen her seyin tek kaydi: depo, tam commit, boyut, SHA-256, lisans. Etiket (v1, v2) yazilmaz; etiket sonradan baska commit'e tasinabilir.",
+ "kaynaklar": {
+  "karar_arsivi": {
+   "depo": "mrfg/turkish-court-decisions",
+   "tur": "dataset",
+   "commit": "e9062174adcdee8386b94cebd01df7264268e86b",
+   "lisans": {
+    "kimlik": "CC0-1.0",
+    "adres": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "bildirim": "Karar metinleri; bu projece dagitilmaz"
+   },
+   "dosya_listesi": "arsiv_dosyalari.json",
+   "dosyalar": []
+  },
+  "e5_hukuk": {
+   "depo": "Cancapar/cancapar",
+   "tur": "model",
+   "etiket": "v2",
+   "commit": "0d0b253e3da55ad7983cad63d55b03ebfc23f753",
+   "lisans": {
+    "kimlik": "MIT",
+    "adres": "https://huggingface.co/intfloat/multilingual-e5-small",
+    "bildirim": "multilingual-e5-small (MIT), Liang Wang ve digerleri; acik karar arsiviyle egitilmis turev"
+   },
+   "kaynak_model": {
+    "depo": "intfloat/multilingual-e5-small",
+    "commit": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+   },
+   "dosyalar": [
+    {
+     "path": "e5-hukuk/model.onnx",
+     "size": 470268510,
+     "sha256": "8330e6572e9803ab27daa3641e4f8b0070d3b92f128f959b7a86462ee40ffcbd"
+    },
+    {
+     "path": "e5-hukuk/tokenizer.json",
+     "size": 17082730,
+     "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    }
+   ]
+  },
+  "anlam_dizini": {
+   "depo": "Cancapar/cancapar",
+   "tur": "dataset",
+   "etiket": "v2",
+   "commit": "3eb26eff7846eeabe6cf9be942dc44c0e14eb5ac",
+   "lisans": {
+    "kimlik": "CC-BY-4.0",
+    "adres": "https://creativecommons.org/licenses/by/4.0/",
+    "bildirim": "Av. Bayram Can Çapar; yalniz vektor, karar metni icermez"
+   },
+   "dosyalar": [
+    {
+     "path": "veriseti_anlam.bin",
+     "size": 530164080,
+     "sha256": "b864a53202cd2427b4b09844ca68a15136f63bc80da658fb0b7538f9b109cdc0"
+    },
+    {
+     "path": "veriseti_anlam_ince.bin",
+     "size": 2120656320,
+     "sha256": "1b1d90e22f4e025f426423257cfb29169710c6cb95af880046db0199fbaa60b4"
+    },
+    {
+     "path": "veriseti_anlam.json",
+     "size": 20395,
+     "sha256": "ab253a75a7736de30bc45ad180a945fa3ece1a5cedc5911728ccb008bdbe5169"
+    }
+   ]
+  },
+  "bilge": {
+   "depo": "Cancapar/cancapar",
+   "tur": "model",
+   "etiket": "v1",
+   "commit": "e7864555459d37fad302bfe2adf0bbe3697758d3",
+   "lisans": {
+    "kimlik": "bilge-community-1.0",
+    "adres": "https://bilge.gov.tr/license",
+    "bildirim": "Built with Bilge"
+   },
+   "kaynak_model": {
+    "depo": "BILGEM-AI/Bilge-embedding-1B",
+    "commit": "fe80faa4a8fbf0844916e9e6933da7984f9ec229"
+   },
+   "dosyalar": [
+    {
+     "path": "int8.bin",
+     "size": 1269688488,
+     "sha256": "79137c5b7502930bf7c7369c3ba854e7091a1771da8654caceea0cf29e11781d"
+    },
+    {
+     "path": "int8.xml",
+     "size": 1249540,
+     "sha256": "3526ca328017593b188e8d1d8fad305f3256b3f75d2ab3527b60870e5ef7870c"
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 10857680,
+     "sha256": "14c464852f93d493f7a0814a28c62f3fecedfcc987ee2e6a3714266fb72cff88"
+    },
+    {
+     "path": "donusum.json",
+     "size": 561,
+     "sha256": "19ce6f861327c53ac92cc7d79c283407035b8ba1614e7a64382a065ac2c6c9fe"
+    },
+    {
+     "path": "LICENSE",
+     "size": 21631,
+     "sha256": "0911928bed66a7f6e1961ae61c55db611468006add1e6855fccc7b5677fd2531"
+    },
+    {
+     "path": "NOTICE",
+     "size": 708,
+     "sha256": "0706bdc938ac952cf80910b6063ef43dfd03fadc5d51629df0dd4385b06452b7"
+    },
+    {
+     "path": "TRADEMARK.md",
+     "size": 5644,
+     "sha256": "6e37d1786cd14142b469ed01714ca2794d91755752eef0a4e30dbde75f738fba"
+    }
+   ]
+  }
+ }
+}

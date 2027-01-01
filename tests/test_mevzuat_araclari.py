@@ -239,7 +239,8 @@ async def test_maddede_alinti_sinanir_ve_kanit_sunulur(dsrv, store):
                    alinti="tüketici fiyat endeksindeki değişim oranını geçmemek koşuluyla")
     assert r["sonuc"] == "TEYIT_EDILDI" and r["alinti_durumu"] in ("birebir", "normalize")
     kanit = r["kanit"]
-    for parca in ("DOĞRULANDI", "9901", "madde 2", r["belge"]["raw_sha256"], str(r["defter_no"]), "değişim oranını"):
+    assert "mevzuat_tarih_verilmedi" in r["teyit_engelleri"]  # madde degismis, tarih yok: baslik da "DOĞRULANDI" demez
+    for parca in ("METİNDE VAR, KESİN TEYİT YOK", "olay tarihi verilmediği", "9901", "madde 2", r["belge"]["raw_sha256"], str(r["defter_no"]), "değişim oranını"):
         assert parca in kanit, parca
     son = store.ledger_list("mevzuat:777001")[0]
     assert son["id"] == r["defter_no"] and son["sha256"] == r["belge"]["raw_sha256"]

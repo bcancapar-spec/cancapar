@@ -49,8 +49,8 @@ def dsrv(settings, store):
 
 
 async def test_madde_kaniti_uygulama_kaydini_ve_sinirini_soyler(dsrv):
-    k = (await call(dsrv, "mevzuat_getir", mevzuat="9901", madde="2", tarih="01.06.2020", alinti="tüketici fiyat endeksindeki değişim oranını"))["kanit"]
-    assert k.startswith("KANIT: DOĞRULANDI\n") and "8 yıl süreyle uygulanmaz" in k and "01.06.2020 tarihindeki hal" in k
+    k = (await call(dsrv, "mevzuat_getir", mevzuat="9901", madde="2", tarih="01.06.2020", alinti="tüketici fiyat endeksindeki değişim oranını geçmemek koşuluyla"))["kanit"]
+    assert k.startswith("KANIT: METİNDE VAR, KESİN TEYİT YOK\n") and "8 yıl süreyle uygulanmaz" in k and "01.06.2020 tarihindeki hal" in k
     assert "https://mevzuat.adalet.gov.tr/mevzuat/777001" in k and "geçiş hükümlerini" in k
 
 

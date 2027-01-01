@@ -114,7 +114,7 @@ def ksrv(kurulu, tmp_path, fake):
 async def test_olay_daire_vermeden_butun_dairelerde_arar(ksrv):
     srv, fake = ksrv
     r = await call(srv, "ictihat_onbellekte_ara", sorgu="tahliye, kira", olay=OLAY)
-    assert {x["esas_no"] for x in r["sonuclar"][:2]} == {"2020/1", "2019/3"}
+    assert {x["esas_no"] for x in r["sonuclar"] if x["ilgi_sirasi"] <= 2} == {"2020/1", "2019/3"}
     d = r["dilim"]
     assert d["birim_kodu"] is None and d["satir"] == len(SATIRLAR) + len(dl.AYM) and d["kaynak"] == "kelime_dizini"
     assert d["kapsam_disi_yil"] == 0
