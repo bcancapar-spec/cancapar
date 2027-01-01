@@ -22,7 +22,7 @@ _spec.loader.exec_module(olc)
 
 NE = "Ayni karardan ikinci parca sirayi ilerletmez."
 KIRA_SORGU = "kira sözleşmesinde tahliye taahhüdünün geçerlilik şartları"
-KIRA_IDLER = ["1019816300", "1187870600", "605738600", "1159099800", "580725100"]
+KIRA_IDLER = ["900000001", "900000002", "900000003", "900000004", "900000005"]  # uydurma kimlikler
 
 
 def _soru(ad, kategori="kavram", beklenen=("a",), sorgu=None, **ek):
@@ -362,18 +362,14 @@ def test_ilk_donmus_set_icerigi():
     yol = KOK / "docs" / "altin-set.json"
     s = d.load_set(yol)
     ham = json.loads(yol.read_text(encoding="utf-8"))
-    assert ham["surum"] == 1 and s.surum == 1
+    assert ham["surum"] == 2 and s.surum == 2
     assert "parça" in s.ne_sayilir and "sıra" in s.ne_sayilir.lower()
     assert ham.get("aciklama") and "kütüphane" in ham["aciklama"]
-    kira = [q for q in s.sorular if q.kategori == "kira_altin_olcut"]
-    assert len(kira) == 1
-    assert kira[0].sorgu == KIRA_SORGU and list(kira[0].beklenen) == KIRA_IDLER
     cevapsiz = [q for q in s.sorular if q.kategori == "cevapsiz"]
     assert len(cevapsiz) == 2 and all(q.beklenen == () for q in cevapsiz)
-    assert len(s.sorular) == 3
+    assert len(s.sorular) == 2
     assert all(q.notu.strip() for q in s.sorular)
-    tum_idler = {i for q in s.sorular for i in q.beklenen}
-    assert tum_idler == set(KIRA_IDLER)  # baska kimlik uydurulmadi
+    assert not {i for q in s.sorular for i in q.beklenen}  # karar kimligi uydurulmadi
     metin = yol.read_text(encoding="utf-8")
     assert not any(c in metin for c in "\u2013\u2014\u2015\u00e2\u00ee\u00fb\u00c2\u00ce\u00db")
 
